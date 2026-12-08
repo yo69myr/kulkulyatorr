@@ -1165,6 +1165,12 @@
         @media (min-width: 901px) {
             .header-mobile-actions { display: none; }
         }
+        /* вузькі екрани комп'ютера: кнопки в шапці — тільки іконки */
+        @media (min-width: 901px) and (max-width: 1320px) {
+            .header-actions .btn-text { display: none; }
+            .header-actions .btn, .header-actions .logout-btn-desktop { padding: 10px 14px; }
+            .header-title .title-text small { display: none; }
+        }
 
         @media (max-width: 640px) {
             .main-container {
@@ -1229,10 +1235,10 @@
                 <i class="fas fa-copy"></i> <span class="exact-value" id="exactSumDisplay">0,00</span> грн
             </button>
             <button class="btn btn-primary" id="previewBtn" title="Попередній перегляд розрахунку">
-                <i class="fas fa-eye"></i> Попередній перегляд
+                <i class="fas fa-eye"></i> <span class="btn-text">Попередній перегляд</span>
             </button>
             <button class="btn btn-split" id="splitBtn" title="Розподілити витрати між сторонами">
-                <i class="fas fa-people-arrows"></i> Розділити витрати
+                <i class="fas fa-people-arrows"></i> <span class="btn-text">Розділити витрати</span>
             </button>
         </div>
 
