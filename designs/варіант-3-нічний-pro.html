@@ -1,0 +1,3071 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a0b0d">
+    <title>Нотаріальний калькулятор · Нічний Pro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css">
+    <style>
+        /* ==============================
+           DESIGN TOKENS
+           ============================== */
+        :root {
+            --primary: #1e5b8a;
+            --primary-hover: #164a71;
+            --primary-soft: #e8f0f9;
+            --primary-fg: #ffffff;
+            --accent: #3b82c4;
+
+            --bg: #eef3f9;
+            --bg-gradient: radial-gradient(circle at 20% 0%, #dbe7f4 0%, #eef3f9 45%, #f4f7fb 100%);
+            --surface: #ffffff;
+            --surface-2: #f7faff;
+            --surface-3: #eef4fb;
+            --border: #dde6f0;
+            --border-strong: #c5d5e6;
+            --text: #16283d;
+            --text-muted: #5a6b82;
+            --text-soft: #7d8ea3;
+
+            --success: #16a34a;
+            --success-soft: #dcfce7;
+            --danger: #dc2626;
+            --danger-soft: #fee2e2;
+
+            --shadow-sm: 0 1px 2px rgba(15, 30, 55, 0.06);
+            --shadow-md: 0 6px 16px -6px rgba(15, 30, 55, 0.12);
+            --shadow-lg: 0 20px 40px -18px rgba(15, 30, 55, 0.22);
+            --shadow-primary: 0 10px 24px -10px rgba(30, 91, 138, 0.5);
+
+            --radius-sm: 10px;
+            --radius: 16px;
+            --radius-lg: 22px;
+            --radius-xl: 28px;
+            --radius-pill: 999px;
+
+            --transition: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        [data-theme="dark"] {
+            --primary: #5aa5dc;
+            --primary-hover: #7cb8e5;
+            --primary-soft: rgba(90, 165, 220, 0.14);
+            --primary-fg: #0b1725;
+            --accent: #7cb8e5;
+
+            --bg: #0b131e;
+            --bg-gradient: radial-gradient(circle at 20% 0%, #142235 0%, #0f1a29 45%, #0b131e 100%);
+            --surface: #131f2e;
+            --surface-2: #1a2637;
+            --surface-3: #223045;
+            --border: #263447;
+            --border-strong: #354862;
+            --text: #e6edf6;
+            --text-muted: #a3b3c9;
+            --text-soft: #8093ac;
+
+            --success: #4ade80;
+            --success-soft: rgba(74, 222, 128, 0.15);
+            --danger: #f87171;
+            --danger-soft: rgba(248, 113, 113, 0.15);
+
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+            --shadow-md: 0 6px 16px -6px rgba(0, 0, 0, 0.5);
+            --shadow-lg: 0 20px 40px -18px rgba(0, 0, 0, 0.6);
+            --shadow-primary: 0 10px 24px -10px rgba(90, 165, 220, 0.4);
+        }
+
+        /* ==============================
+           BASE
+           ============================== */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            background-image: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text);
+            line-height: 1.5;
+            min-height: 100vh;
+            padding-bottom: 40px;
+            -webkit-font-smoothing: antialiased;
+            transition: background-color var(--transition), color var(--transition);
+        }
+
+        button { font-family: inherit; }
+
+        /* ==============================
+           HEADER
+           ============================== */
+        .main-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: color-mix(in oklab, var(--surface) 92%, transparent);
+            backdrop-filter: saturate(180%) blur(14px);
+            -webkit-backdrop-filter: saturate(180%) blur(14px);
+            border-bottom: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+            transition: background-color var(--transition), border-color var(--transition);
+        }
+
+        .header-inner {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 14px 24px;
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .header-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: var(--text);
+            min-width: 0;
+        }
+        .header-title .logo {
+            width: 42px; height: 42px;
+            flex-shrink: 0;
+            display: grid; place-items: center;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            font-size: 1.15rem;
+            box-shadow: var(--shadow-primary);
+        }
+        .header-title .title-text {
+            display: flex; flex-direction: column;
+            line-height: 1.2;
+            min-width: 0;
+        }
+        .header-title .title-text strong {
+            font-size: 1rem; font-weight: 700;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .header-title .title-text small {
+            font-size: 0.75rem; color: var(--text-muted); font-weight: 500;
+        }
+
+        .header-actions {
+            display: flex; align-items: center;
+            gap: 10px;
+            justify-content: center;
+            min-width: 0;
+        }
+
+        .header-right {
+            display: flex; align-items: center; gap: 10px;
+            justify-content: flex-end;
+        }
+
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: var(--radius-pill);
+            border: 1px solid transparent;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform var(--transition), background-color var(--transition), border-color var(--transition), box-shadow var(--transition), color var(--transition);
+            white-space: nowrap;
+            user-select: none;
+            color: var(--text);
+            background: transparent;
+        }
+        .btn:active { transform: scale(0.96); }
+        .btn i { font-size: 0.95em; }
+
+        .btn-ghost {
+            background: var(--surface-2);
+            border-color: var(--border);
+            color: var(--text);
+        }
+        .btn-ghost:hover {
+            background: var(--surface-3);
+            border-color: var(--border-strong);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--primary-fg);
+            box-shadow: var(--shadow-primary);
+        }
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 14px 28px -12px color-mix(in oklab, var(--primary) 60%, transparent);
+        }
+
+        .btn-icon {
+            width: 42px; height: 42px;
+            padding: 0;
+            border-radius: 12px;
+        }
+
+        .exact-sum-btn { font-variant-numeric: tabular-nums; }
+        .exact-sum-btn .exact-value { font-weight: 700; color: var(--primary); }
+        [data-theme="dark"] .exact-sum-btn .exact-value { color: var(--primary); }
+
+        .total-chip {
+            display: flex; align-items: center; gap: 14px;
+            padding: 8px 18px 8px 20px;
+            border-radius: var(--radius-pill);
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            cursor: pointer;
+            box-shadow: var(--shadow-primary);
+            transition: transform var(--transition), box-shadow var(--transition);
+            font-variant-numeric: tabular-nums;
+        }
+        .total-chip:hover { transform: translateY(-1px) scale(1.02); }
+        .total-chip .total-label {
+            font-size: 0.7rem; font-weight: 500; letter-spacing: 0.4px;
+            text-transform: uppercase; opacity: 0.85;
+        }
+        .total-chip .total-value {
+            font-size: 1.5rem; font-weight: 800; line-height: 1;
+        }
+        .total-chip .copy-hint {
+            font-size: 0.9rem; opacity: 0.75;
+        }
+
+        .theme-toggle {
+            position: relative; width: 44px; height: 44px;
+            border-radius: 12px;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            display: grid; place-items: center;
+            cursor: pointer; color: var(--text);
+            transition: all var(--transition);
+            overflow: hidden;
+        }
+        .theme-toggle:hover {
+            background: var(--surface-3);
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: rotate(-8deg);
+        }
+        .theme-toggle i {
+            font-size: 1.1rem;
+            transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55), opacity 0.3s;
+            position: absolute;
+        }
+        .theme-toggle .icon-sun { opacity: 0; transform: rotate(90deg) scale(0.5); }
+        .theme-toggle .icon-moon { opacity: 1; transform: rotate(0) scale(1); }
+        [data-theme="dark"] .theme-toggle .icon-sun { opacity: 1; transform: rotate(0) scale(1); }
+        [data-theme="dark"] .theme-toggle .icon-moon { opacity: 0; transform: rotate(-90deg) scale(0.5); }
+
+        /* ==============================
+           MAIN LAYOUT
+           ============================== */
+        .main-container {
+            max-width: 1100px;
+            margin: 32px auto;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-lg);
+            padding: 32px 36px;
+            animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ==============================
+           MODE SWITCHER
+           ============================== */
+        .mode-switch {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            padding: 6px;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-pill);
+            margin: 22px 0 26px 0;
+        }
+        .mode-btn {
+            background: transparent;
+            border: none;
+            padding: 12px 14px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: var(--radius-pill);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: all var(--transition);
+            color: var(--text-muted);
+        }
+        .mode-btn:hover:not(.active) {
+            background: var(--surface-3);
+            color: var(--text);
+        }
+        .mode-btn.active {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            box-shadow: var(--shadow-primary);
+        }
+        .mode-btn i { font-size: 1rem; }
+
+        /* ==============================
+           TYPOGRAPHY
+           ============================== */
+        h2, h3 {
+            color: var(--text);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        h3.section-title {
+            font-size: 1.05rem;
+            padding: 20px 0 10px 0;
+            margin-top: 28px;
+            border-top: 1px solid var(--border);
+            color: var(--primary);
+        }
+        h3.section-title i { color: var(--primary); }
+
+        /* ==============================
+           FORM
+           ============================== */
+        .form-group { margin-bottom: 18px; }
+
+        label, .checkbox-label {
+            font-weight: 600;
+            font-size: 0.92rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+        label i, .checkbox-label i { color: var(--text-muted); font-size: 0.95em; }
+
+        input[type="text"], input[type="number"], select, textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: var(--radius);
+            border: 1.5px solid var(--border);
+            font-size: 0.95rem;
+            font-family: inherit;
+            font-variant-numeric: tabular-nums;
+            background: var(--surface);
+            color: var(--text);
+            transition: border-color var(--transition), box-shadow var(--transition), background-color var(--transition);
+        }
+        textarea { resize: vertical; min-height: 60px; line-height: 1.5; }
+        input::placeholder, textarea::placeholder { color: var(--text-soft); }
+        input:hover, select:hover, textarea:hover { border-color: var(--border-strong); }
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 4px color-mix(in oklab, var(--primary) 20%, transparent);
+        }
+        select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%235a6b82'%3E%3Cpath fill-rule='evenodd' d='M5.23 7.21a.75.75 0 011.06.02L10 11.06l3.71-3.83a.75.75 0 111.08 1.04l-4.25 4.4a.75.75 0 01-1.08 0l-4.25-4.4a.75.75 0 01.02-1.06z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+            background-size: 18px;
+            padding-right: 42px;
+        }
+        [data-theme="dark"] select {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%23a3b3c9'%3E%3Cpath fill-rule='evenodd' d='M5.23 7.21a.75.75 0 011.06.02L10 11.06l3.71-3.83a.75.75 0 111.08 1.04l-4.25 4.4a.75.75 0 01-1.08 0l-4.25-4.4a.75.75 0 01.02-1.06z'/%3E%3C/svg%3E");
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        input[type="checkbox"] {
+            width: 20px; height: 20px;
+            cursor: pointer;
+            accent-color: var(--primary);
+            flex-shrink: 0;
+        }
+        .checkbox-group label { margin-bottom: 0; cursor: pointer; }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-small {
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            width: 40px;
+            height: 40px;
+            min-width: 40px;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all var(--transition);
+            color: var(--text);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .btn-small:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: var(--primary-fg);
+            transform: scale(0.97);
+        }
+        .btn-small:active { transform: scale(0.9); }
+
+        /* ==============================
+           SECTIONS / CARDS
+           ============================== */
+        .property-section, .inheritance-object {
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 22px 24px;
+            margin-bottom: 22px;
+            transition: border-color var(--transition), box-shadow var(--transition);
+            animation: fadeInUp 0.3s ease;
+        }
+        .property-section:hover, .inheritance-object:hover {
+            border-color: var(--border-strong);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* ==============================
+           TAX BUTTONS
+           ============================== */
+        .tax-buttons {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 6px;
+        }
+        .tax-option {
+            background: var(--surface);
+            border: 1.5px solid var(--border);
+            padding: 8px 16px;
+            border-radius: var(--radius-pill);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition);
+            color: var(--text);
+            font-family: inherit;
+        }
+        .tax-option:hover:not(.active) {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        .tax-option.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: var(--primary-fg);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .custom-name-input {
+            flex: 1;
+            min-width: 0;
+            margin-left: 4px;
+        }
+
+        /* ==============================
+           CERTIFICATE
+           ============================== */
+        .certificate-row {
+            background: var(--surface);
+            padding: 16px;
+            border-radius: var(--radius);
+            margin-bottom: 14px;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--primary);
+        }
+        .certificate-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+        }
+        .certificate-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 10px;
+        }
+        .quantity-control, .price-control {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--surface-2);
+            padding: 6px 12px;
+            border-radius: var(--radius-pill);
+            border: 1px solid var(--border);
+        }
+        .quantity-control span, .price-control span {
+            font-weight: 500;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        .quantity-control input, .price-control input {
+            border: none;
+            background: transparent;
+            padding: 4px 0;
+            font-weight: 700;
+        }
+        .quantity-control input:focus, .price-control input:focus {
+            box-shadow: none;
+        }
+
+        /* ==============================
+           BUTTONS
+           ============================== */
+        .add-object-btn {
+            background: transparent;
+            border: 2px dashed var(--border-strong);
+            width: 100%;
+            padding: 16px;
+            border-radius: var(--radius-lg);
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 20px 0 10px;
+            transition: all var(--transition);
+            color: var(--primary);
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .add-object-btn:hover {
+            background: var(--primary-soft);
+            border-color: var(--primary);
+            border-style: solid;
+        }
+
+        .remove-object-btn {
+            background: var(--danger-soft);
+            border: none;
+            color: var(--danger);
+            font-size: 1rem;
+            cursor: pointer;
+            float: right;
+            width: 36px; height: 36px;
+            border-radius: 10px;
+            margin: -6px -6px 0 0;
+            transition: all var(--transition);
+            display: inline-grid; place-items: center;
+        }
+        .remove-object-btn:hover { background: var(--danger); color: white; transform: scale(1.05); }
+
+        /* ==============================
+           NOTIFICATION
+           ============================== */
+        #copy-notification {
+            position: fixed;
+            bottom: 25px;
+            left: 50%;
+            transform: translate(-50%, 20px);
+            background: var(--text);
+            color: var(--surface);
+            padding: 14px 28px;
+            border-radius: var(--radius-pill);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            pointer-events: none;
+            z-index: 300;
+            font-weight: 600;
+            font-size: 0.9rem;
+            box-shadow: var(--shadow-lg);
+        }
+        #copy-notification.show {
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+        #copy-notification i { color: var(--success); }
+
+        /* ==============================
+           DODROZ
+           ============================== */
+        .dodroz-row {
+            background: var(--surface);
+            border: 1.5px dashed var(--border-strong);
+            border-radius: var(--radius);
+            padding: 18px 20px 16px;
+            margin-top: 14px;
+            position: relative;
+            animation: fadeInUp 0.25s ease;
+        }
+        .dodroz-row .remove-dodroz-btn {
+            position: absolute;
+            top: 10px; right: 12px;
+            background: var(--danger-soft);
+            border: none;
+            color: var(--danger);
+            font-size: 0.9rem;
+            cursor: pointer;
+            width: 30px; height: 30px;
+            border-radius: 50%;
+            display: grid; place-items: center;
+            transition: all var(--transition);
+        }
+        .dodroz-row .remove-dodroz-btn:hover { background: var(--danger); color: white; }
+
+        .dodroz-row .dodroz-note-input {
+            flex: 1;
+            min-width: 140px;
+            padding: 10px 14px;
+            border-radius: var(--radius-pill);
+            border: 1.5px solid var(--border);
+            font-size: 0.9rem;
+            background: var(--surface);
+            color: var(--text);
+        }
+        .dodroz-row .dodroz-note-input:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px color-mix(in oklab, var(--primary) 20%, transparent);
+        }
+        .dodroz-row .dodroz-amount-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+        .dodroz-row .dodroz-amount-wrap label {
+            margin-bottom: 0;
+            white-space: nowrap;
+        }
+        .dodroz-row .dodroz-amount-wrap input[type="text"].dodroz-amount-input {
+            width: 180px;
+            flex-shrink: 0;
+        }
+        .dodroz-row .dodroz-tax-buttons .tax-option {
+            font-size: 0.78rem;
+            padding: 6px 12px;
+        }
+        .dodroz-row .dodroz-checkboxes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin: 10px 0 6px;
+        }
+
+        .btn-add-dodroz {
+            background: transparent;
+            border: 1.5px dashed var(--border-strong);
+            padding: 10px 20px;
+            border-radius: var(--radius-pill);
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition);
+            color: var(--primary);
+            margin-top: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: inherit;
+        }
+        .btn-add-dodroz:hover {
+            background: var(--primary-soft);
+            border-color: var(--primary);
+            border-style: solid;
+        }
+
+        /* ==============================
+           MAIN NOTE
+           ============================== */
+        .main-note-input {
+            flex: 1;
+            min-width: 150px;
+            padding: 10px 16px;
+            border-radius: var(--radius-pill);
+            border: 1.5px solid var(--border);
+            font-size: 0.9rem;
+            background: var(--surface);
+            color: var(--text);
+            transition: all 0.25s ease;
+            display: none;
+        }
+        .main-note-input:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px color-mix(in oklab, var(--primary) 20%, transparent);
+        }
+        .main-note-input.visible { display: inline-block; }
+
+        .property-header-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+        .property-header-row h3 {
+            margin: 0;
+            font-size: 1.05rem;
+        }
+
+        /* ==============================
+           INHERITANCE TOGGLE
+           ============================== */
+        .inheritance-toggle-wrap { margin: 6px 0 16px 0; }
+        .inheritance-toggle-btn {
+            width: 100%;
+            background: var(--surface-2);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 16px 22px;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text);
+            cursor: pointer;
+            transition: all var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            text-align: left;
+            font-family: inherit;
+        }
+        .inheritance-toggle-btn:hover {
+            background: var(--surface-3);
+            border-color: var(--primary);
+        }
+        .inheritance-toggle-btn i { font-size: 1.1rem; color: var(--primary); transition: transform 0.3s ease; }
+        .inheritance-toggle-btn.collapsed i.fa-chevron-down { transform: rotate(-90deg); }
+        .inheritance-collapsible {
+            overflow: hidden;
+            transition: max-height 0.45s ease, opacity 0.35s ease, margin 0.3s ease;
+            max-height: 0;
+            opacity: 0;
+            margin-top: 0;
+        }
+        .inheritance-collapsible.open {
+            max-height: 8000px;
+            opacity: 1;
+            margin-top: 12px;
+        }
+
+        /* ==============================
+           PREVIEW MODAL
+           ============================== */
+        .preview-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 20, 35, 0.55);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            z-index: 300;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: fadeIn 0.25s ease;
+        }
+        .preview-overlay.open { display: flex; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .preview-modal {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            max-width: 720px;
+            width: 100%;
+            max-height: 85vh;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.4);
+            display: flex;
+            flex-direction: column;
+            animation: slideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .preview-modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 22px;
+            border-bottom: 1px solid var(--border);
+            background: var(--surface-2);
+            flex-shrink: 0;
+        }
+        .preview-modal-header .preview-close-btn {
+            background: transparent;
+            border: none;
+            font-size: 1.6rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 4px 10px;
+            line-height: 1;
+            transition: all var(--transition);
+            border-radius: 10px;
+        }
+        .preview-modal-header .preview-close-btn:hover { background: var(--danger-soft); color: var(--danger); }
+
+        .preview-modal-body {
+            padding: 24px 26px 30px;
+            overflow-y: auto;
+            flex: 1;
+            white-space: pre-wrap;
+            font-family: 'JetBrains Mono', 'Courier New', monospace;
+            font-size: 0.9rem;
+            line-height: 1.7;
+            background: var(--surface);
+            color: var(--text);
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* ==============================
+           NOTE ACTIONS
+           ============================== */
+        .note-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-shrink: 0;
+        }
+        .btn-undo-note {
+            background: var(--success-soft);
+            border: 1.5px solid transparent;
+            border-radius: 12px;
+            width: 44px; height: 44px;
+            color: var(--success);
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all var(--transition);
+            display: grid; place-items: center;
+            flex-shrink: 0;
+        }
+        .btn-undo-note:hover { background: var(--success); color: white; transform: scale(1.05); }
+        .btn-clear-note {
+            background: var(--danger-soft);
+            border: 1.5px solid transparent;
+            border-radius: 12px;
+            padding: 0 16px;
+            height: 44px;
+            color: var(--danger);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.88rem;
+            white-space: nowrap;
+            font-family: inherit;
+        }
+        .btn-clear-note:hover { background: var(--danger); color: white; }
+        .note-row {
+            display: flex;
+            gap: 10px;
+            align-items: stretch;
+        }
+        .note-row textarea { flex: 1; }
+
+        /* ==============================
+           SPLIT COSTS (РОЗПОДІЛ ВИТРАТ) — тільки для комп'ютера
+           ============================== */
+        :root {
+            --seller: #d97706;
+            --seller-soft: #fef3c7;
+            --buyer: #0d9488;
+            --buyer-soft: #ccfbf1;
+        }
+        [data-theme="dark"] {
+            --seller: #fbbf24;
+            --seller-soft: rgba(251, 191, 36, 0.14);
+            --buyer: #2dd4bf;
+            --buyer-soft: rgba(45, 212, 191, 0.14);
+        }
+        .btn-split {
+            background: linear-gradient(135deg, var(--seller), var(--buyer));
+            color: #fff;
+            box-shadow: 0 10px 24px -12px rgba(13, 148, 136, 0.6);
+        }
+        .btn-split:hover { transform: translateY(-1px); filter: brightness(1.06); }
+        .btn-split[hidden] { display: none; }
+
+        .split-overlay {
+            position: fixed; inset: 0;
+            background: rgba(10, 20, 35, 0.6);
+            backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+            z-index: 250;
+            display: none;
+            align-items: center; justify-content: center;
+            padding: 24px;
+        }
+        .split-overlay.open { display: flex; animation: fadeIn 0.25s ease; }
+        .split-modal {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            width: min(1280px, 100%);
+            max-height: calc(100vh - 48px);
+            display: flex; flex-direction: column;
+            box-shadow: 0 40px 90px rgba(0, 0, 0, 0.45);
+            animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            overflow: hidden;
+        }
+        .split-head {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 16px 24px;
+            border-bottom: 1px solid var(--border);
+            background: var(--surface-2);
+        }
+        .split-head h2 { font-size: 1.15rem; letter-spacing: 0.6px; }
+        .split-head h2 i { color: var(--primary); }
+
+        .split-summary {
+            display: grid;
+            grid-template-columns: 1fr 1.25fr 1fr;
+            gap: 14px;
+            padding: 16px 24px 10px;
+            align-items: start;
+        }
+        .sum-card {
+            border-radius: var(--radius-lg);
+            padding: 14px 18px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+            position: relative;
+            text-align: center;
+            font-variant-numeric: tabular-nums;
+            user-select: none;
+            width: 100%;
+            font-family: inherit;
+        }
+        .sum-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+        .sum-card:active { transform: scale(0.98); }
+        .sum-card .sc-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; opacity: 0.85; display: flex; align-items: center; justify-content: center; gap: 6px; }
+        .sum-card .sc-value { font-size: 1.7rem; font-weight: 800; line-height: 1.15; margin-top: 4px; }
+        .sum-card .sc-hint { font-size: 0.72rem; opacity: 0.7; margin-top: 2px; }
+        .sum-card.seller { background: var(--seller-soft); color: var(--seller); border-color: color-mix(in oklab, var(--seller) 35%, transparent); }
+        .sum-card.buyer { background: var(--buyer-soft); color: var(--buyer); border-color: color-mix(in oklab, var(--buyer) 35%, transparent); }
+        .sum-card.total { background: linear-gradient(135deg, var(--primary), var(--accent)); color: #fff; box-shadow: var(--shadow-primary); }
+        .sum-card.flash { animation: cardFlash 0.5s ease; }
+        @keyframes cardFlash { 0% { transform: scale(1); } 40% { transform: scale(1.04); } 100% { transform: scale(1); } }
+
+        .btn-combined {
+            margin-top: 8px; width: 100%;
+            border-radius: var(--radius);
+            padding: 10px 14px;
+            font-size: 0.86rem;
+        }
+
+        .btn-party-preview.seller:hover { border-color: var(--seller); color: var(--seller); }
+        .btn-party-preview.buyer:hover { border-color: var(--buyer); color: var(--buyer); }
+        .preview-title { font-weight: 700; font-size: 0.95rem; display: flex; align-items: center; gap: 8px; margin-left: 12px; flex: 1; }
+        .split-progress {
+            margin: 6px 24px 4px;
+            height: 10px;
+            border-radius: var(--radius-pill);
+            background: var(--surface-3);
+            display: flex; overflow: hidden;
+        }
+        .split-progress .sp-seller { background: var(--seller); transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
+        .split-progress .sp-rest { flex: 1; }
+        .split-progress .sp-buyer { background: var(--buyer); transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
+        .split-unassigned {
+            text-align: center; font-size: 0.82rem; color: var(--text-muted);
+            padding: 4px 24px 8px; min-height: 26px;
+        }
+        .split-unassigned.done { color: var(--success); font-weight: 600; }
+
+        .split-cols-head {
+            display: grid;
+            grid-template-columns: 1fr 1.25fr 1fr;
+            gap: 14px;
+            padding: 8px 24px 12px;
+            border-bottom: 1px solid var(--border);
+        }
+        .side-head { border-radius: var(--radius); padding: 10px 12px; }
+        .side-head.seller { background: var(--seller-soft); }
+        .side-head.buyer { background: var(--buyer-soft); }
+        .side-head h3 { font-size: 0.95rem; margin-bottom: 8px; justify-content: center; }
+        .side-head.seller h3 { color: var(--seller); }
+        .side-head.buyer h3 { color: var(--buyer); }
+        .quick-btns { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+        .quick-btn {
+            border: 1.5px solid var(--border);
+            background: var(--surface);
+            color: var(--text);
+            border-radius: var(--radius-pill);
+            padding: 5px 11px;
+            font-size: 0.76rem; font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition);
+            font-family: inherit;
+            white-space: nowrap;
+        }
+        .seller .quick-btn:hover { border-color: var(--seller); color: var(--seller); }
+        .buyer .quick-btn:hover { border-color: var(--buyer); color: var(--buyer); }
+        .quick-btn.clear:hover { border-color: var(--danger); color: var(--danger); }
+        .center-head { display: flex; flex-direction: column; gap: 6px; align-items: center; justify-content: center; }
+        .center-head .info-line { font-size: 0.82rem; font-weight: 700; color: var(--text); text-align: center; }
+        .center-head .quick-btns .quick-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+        .split-body { overflow-y: auto; padding: 10px 24px 24px; flex: 1; }
+        .split-row {
+            display: grid;
+            grid-template-columns: 1fr 1.25fr 1fr;
+            gap: 14px;
+            align-items: center;
+            padding: 6px 0;
+            animation: fadeInUp 0.3s ease both;
+        }
+        .split-row + .split-row { border-top: 1px dashed var(--border); }
+        .side-cell { display: flex; align-items: center; gap: 8px; border-radius: var(--radius); padding: 4px; transition: background-color var(--transition); }
+        .side-cell.seller { flex-direction: row-reverse; }
+        .side-cell.drop-hover.seller { background: var(--seller-soft); outline: 2px dashed var(--seller); }
+        .side-cell.drop-hover.buyer { background: var(--buyer-soft); outline: 2px dashed var(--buyer); }
+        .side-cell input {
+            flex: 1; min-width: 0;
+            text-align: center; font-weight: 700;
+            padding: 9px 12px;
+            border-radius: var(--radius-pill);
+        }
+        .side-cell.seller input.filled { border-color: var(--seller); background: var(--seller-soft); color: var(--seller); }
+        .side-cell.buyer input.filled { border-color: var(--buyer); background: var(--buyer-soft); color: var(--buyer); }
+        .take-btn {
+            flex-shrink: 0;
+            width: 38px; height: 38px;
+            border-radius: 12px;
+            border: 1.5px solid var(--border);
+            background: var(--surface-2);
+            cursor: pointer;
+            transition: all var(--transition);
+            display: grid; place-items: center;
+            color: var(--text-muted);
+        }
+        .side-cell.seller .take-btn:hover, .side-cell.seller .take-btn.on { background: var(--seller); border-color: var(--seller); color: #fff; }
+        .side-cell.buyer .take-btn:hover, .side-cell.buyer .take-btn.on { background: var(--buyer); border-color: var(--buyer); color: #fff; }
+
+        .item-card {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 12px;
+            background: var(--surface-2);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius);
+            padding: 8px 10px 8px 14px;
+            cursor: grab;
+            transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        .item-card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-sm); }
+        .item-card.dragging { opacity: 0.5; cursor: grabbing; }
+        .item-card .ic-title { font-size: 0.86rem; font-weight: 600; line-height: 1.3; }
+        .item-card .ic-sub { font-size: 0.72rem; color: var(--text-muted); }
+        .item-card .ic-amount { font-weight: 800; font-variant-numeric: tabular-nums; font-size: 0.95rem; text-align: right; }
+        .item-card .ic-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; display: flex; }
+        .item-card .ic-bar span { transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+        .item-card .ic-bar .b-s { background: var(--seller); }
+        .item-card .ic-bar .b-b { background: var(--buyer); margin-left: auto; }
+        .item-card.assigned { border-style: solid; }
+        .item-card.unassigned { border-style: dashed; }
+        .half-btn {
+            border: 2px solid color-mix(in oklab, var(--primary) 45%, var(--border));
+            background: var(--surface);
+            border-radius: var(--radius-pill);
+            padding: 9px 20px;
+            min-width: 128px;
+            font-size: 0.9rem; font-weight: 700;
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            box-shadow: var(--shadow-sm);
+            cursor: pointer;
+            color: var(--primary);
+            transition: all var(--transition);
+            font-family: inherit;
+            white-space: nowrap;
+        }
+        .half-btn:hover { transform: translateY(-1px) scale(1.04); }
+        .half-btn:active { transform: scale(0.96); }
+        .half-btn:hover, .half-btn.on { background: var(--primary); border-color: var(--primary); color: var(--primary-fg); }
+        .ic-right { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+        .item-card .ic-amount { font-size: 1rem; }
+
+        .split-group-title {
+            font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px;
+            color: var(--text-soft); text-align: center; padding: 14px 0 4px;
+        }
+        .split-empty { text-align: center; color: var(--text-muted); padding: 40px 0; }
+
+        @media (max-width: 900px) {
+            .btn-split, .split-overlay { display: none !important; }
+        }
+
+        /* ==============================
+           RESPONSIVE
+           ============================== */
+        @media (max-width: 900px) {
+            .header-inner {
+                padding: 12px 16px;
+                gap: 10px;
+                grid-template-columns: auto 1fr auto;
+            }
+            .header-title .title-text small { display: none; }
+            .header-title .title-text strong { font-size: 0.9rem; }
+            .header-actions { display: none; }
+            .header-mobile-actions {
+                display: flex;
+                gap: 8px;
+                padding: 0 16px 12px;
+                max-width: 1180px;
+                margin: 0 auto;
+            }
+            .header-mobile-actions .btn { flex: 1; padding: 12px 14px; font-size: 0.88rem; }
+        }
+
+        @media (min-width: 901px) {
+            .header-mobile-actions { display: none; }
+        }
+        /* вузькі екрани комп'ютера: кнопки в шапці — тільки іконки */
+        @media (min-width: 901px) and (max-width: 1320px) {
+            .header-actions .btn-text { display: none; }
+            .header-actions .btn, .header-actions .logout-btn-desktop { padding: 10px 14px; }
+            .header-title .title-text small { display: none; }
+        }
+
+        @media (max-width: 640px) {
+            .main-container {
+                margin: 16px 12px;
+                padding: 20px 18px;
+                border-radius: var(--radius-lg);
+            }
+            .header-title .logo { width: 38px; height: 38px; font-size: 1rem; }
+            .header-title .title-text strong { font-size: 0.85rem; max-width: 30vw; }
+            .total-chip { padding: 8px 14px 8px 16px; gap: 8px; }
+            .total-chip .total-value { font-size: 1.1rem; }
+            .total-chip .total-label { display: none; }
+            .total-chip .copy-hint { display: none; }
+            .theme-toggle { width: 40px; height: 40px; }
+
+            .mode-switch { grid-template-columns: 1fr; gap: 6px; padding: 6px; border-radius: var(--radius); }
+            .mode-btn { padding: 12px 14px; border-radius: var(--radius); font-size: 0.92rem; justify-content: flex-start; }
+
+            .property-section, .inheritance-object { padding: 18px 16px; border-radius: var(--radius); }
+
+            .dodroz-row .dodroz-amount-wrap input.dodroz-amount-input { width: 100%; }
+
+            .note-row { flex-wrap: wrap; }
+            .note-actions { width: 100%; justify-content: flex-end; }
+
+            .certificate-controls { flex-direction: column; align-items: stretch; }
+            .quantity-control, .price-control { justify-content: space-between; }
+
+            .preview-modal-body { font-size: 0.82rem; padding: 18px; }
+
+            #copy-notification { left: 12px; right: 12px; bottom: 16px; transform: translateY(20px); border-radius: var(--radius); justify-content: center; }
+            #copy-notification.show { transform: translateY(0); }
+        }
+
+        @media (max-width: 380px) {
+            .header-title .title-text strong { max-width: 22vw; }
+        }
+
+        /* Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* ==============================
+           DESIGN VARIANT — СПІЛЬНЕ: панель «наживо», індикатор режимів, хвилі
+           ============================== */
+        .app-layout {
+            max-width: 1440px;
+            margin: 32px auto;
+            padding: 0 24px;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 380px;
+            gap: 28px;
+            align-items: start;
+        }
+        .app-layout > .main-container { margin: 0; max-width: none; }
+        .live-panel {
+            position: sticky;
+            top: 100px;
+            background: var(--surface-solid, var(--surface));
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-lg);
+            padding: 22px 22px 18px;
+            display: flex; flex-direction: column; gap: 12px;
+            max-height: calc(100vh - 124px);
+            animation: lpIn 0.6s 0.15s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+        @keyframes lpIn { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+        .lp-head { display: flex; align-items: center; gap: 8px; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: var(--text-muted); }
+        .lp-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); box-shadow: 0 0 0 0 color-mix(in oklab, var(--success) 60%, transparent); animation: lpPulse 2s infinite; }
+        @keyframes lpPulse { 0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--success) 55%, transparent); } 70% { box-shadow: 0 0 0 9px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+        .lp-total { font-size: 2.5rem; font-weight: 800; line-height: 1.05; font-variant-numeric: tabular-nums; color: var(--text); letter-spacing: -0.5px; }
+        .lp-total .lp-cur { font-size: 1.1rem; font-weight: 700; color: var(--text-muted); }
+        .lp-total.bump { animation: lpBump 0.45s ease; }
+        @keyframes lpBump { 40% { transform: scale(1.04); } }
+        .lp-exact { font-size: 0.8rem; color: var(--text-muted); margin-top: -6px; font-variant-numeric: tabular-nums; }
+        .lp-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .lp-btn {
+            position: relative; overflow: hidden;
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            padding: 11px 12px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            background: var(--surface-2);
+            color: var(--text);
+            font: inherit; font-size: 0.86rem; font-weight: 700;
+            cursor: pointer;
+            transition: transform var(--transition), background-color var(--transition), border-color var(--transition), box-shadow var(--transition);
+        }
+        .lp-btn:hover { transform: translateY(-1px); border-color: var(--border-strong); box-shadow: var(--shadow-sm); }
+        .lp-btn.primary { grid-column: 1 / -1; background: var(--primary); border-color: var(--primary); color: var(--primary-fg); box-shadow: var(--shadow-primary); }
+        .lp-btn.split[hidden] { display: none; }
+        .lp-text { overflow-y: auto; border-top: 1px solid var(--border); padding-top: 10px; margin-right: -8px; padding-right: 8px; font-size: 0.84rem; }
+        .lp-empty { color: var(--text-soft); text-align: center; padding: 28px 8px; line-height: 1.6; }
+        .lp-empty i { display: block; font-size: 1.8rem; margin-bottom: 8px; opacity: 0.6; }
+        .lp-row { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: 5px 0; border-bottom: 1px dashed var(--border); animation: lpRow 0.35s ease both; }
+        .lp-row span:first-child { color: var(--text-muted); }
+        .lp-row b { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--text); }
+        .lp-headline { font-weight: 800; color: var(--primary); padding: 10px 0 4px; font-size: 0.8rem; letter-spacing: 0.3px; animation: lpRow 0.35s ease both; }
+        .lp-note { color: var(--text); font-style: italic; padding: 4px 0 6px; white-space: pre-wrap; }
+        @keyframes lpRow { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+        /* анімований індикатор режиму */
+        .mode-switch { position: relative; }
+        .mode-switch .mode-btn { position: relative; z-index: 1; overflow: hidden; }
+        .mode-switch .mode-btn.active { background: transparent !important; box-shadow: none !important; }
+        .mode-indicator {
+            position: absolute; left: 0; top: 0; z-index: 0;
+            width: var(--iw, 0); height: var(--ih, 0);
+            transform: translate(var(--ix, 0), var(--iy, 0));
+            border-radius: var(--radius-pill);
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            box-shadow: var(--shadow-primary);
+            transition: transform 0.5s cubic-bezier(0.65, 0, 0.2, 1.2), width 0.5s cubic-bezier(0.65, 0, 0.2, 1.2);
+            pointer-events: none;
+        }
+
+        /* хвиля від натискання */
+        .btn, .tax-option, .quick-btn, .half-btn, .add-object-btn, .btn-add-dodroz { position: relative; overflow: hidden; }
+        .ripple {
+            position: absolute; border-radius: 50%;
+            background: currentColor; opacity: 0.22;
+            transform: scale(0); pointer-events: none;
+            animation: rippleAnim 0.6s ease-out forwards;
+        }
+        @keyframes rippleAnim { to { transform: scale(2.4); opacity: 0; } }
+
+        .total-chip.bump { animation: lpBump 0.45s ease; }
+
+        @media (max-width: 1180px) {
+            .app-layout { display: block; padding: 0; margin: 0; }
+            .app-layout > .main-container { margin: 32px auto; max-width: 1100px; }
+            .live-panel { display: none; }
+        }
+        @media (max-width: 640px) {
+            .app-layout > .main-container { margin: 16px 12px; }
+        }
+
+        /* ширша шапка під нову розкладку */
+        .header-inner { max-width: 1440px; }
+        /* поле і кнопки −/+ в один рядок */
+        .input-group { flex-wrap: nowrap; }
+        .input-group > input { flex: 1; min-width: 0; width: auto; }
+        /* послуги — компактні картки у дві колонки */
+        @media (min-width: 900px) {
+            #common-services-container, #inheritanceFixedServices, #inheritanceCustomPayments {
+                display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px;
+            }
+            #common-services-container > h3 { grid-column: 1 / -1; }
+        }
+        #common-services-container > .form-group, #inheritanceFixedServices > .form-group, #inheritanceCustomPayments > .form-group {
+            margin: 0;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 12px 14px;
+            transition: border-color var(--transition), box-shadow var(--transition), opacity var(--transition);
+        }
+        #common-services-container > .form-group:has(input[type="checkbox"]:checked),
+        #inheritanceFixedServices > .form-group:has(input[type="checkbox"]:checked),
+        #inheritanceCustomPayments > .form-group:has(input[type="checkbox"]:checked) {
+            border-color: color-mix(in oklab, var(--primary) 45%, var(--border));
+            box-shadow: 0 0 0 3px color-mix(in oklab, var(--primary) 10%, transparent);
+        }
+        #common-services-container > .form-group:not(:has(input[type="checkbox"]:checked)) .input-group,
+        #inheritanceFixedServices > .form-group:not(:has(input[type="checkbox"]:checked)) .input-group,
+        #inheritanceCustomPayments > .form-group:not(:has(input[type="checkbox"]:checked)) .input-group { opacity: 0.55; }
+        #common-services-container .checkbox-group, #inheritanceFixedServices .checkbox-group, #inheritanceCustomPayments .checkbox-group { margin-bottom: 10px; }
+        #common-services-container .input-group input, #inheritanceFixedServices .input-group input, #inheritanceCustomPayments .input-group input { padding: 9px 14px; }
+        @media (max-width: 640px) {
+            .total-chip .total-value { white-space: nowrap; }
+        }
+
+        /* ==============================
+           ВАРІАНТ 3 — «НІЧНИЙ PRO»: темний, лайм-неон, Unbounded + Onest
+           ============================== */
+        :root {
+            --primary: #4d7c0f; --primary-hover: #3f6212; --primary-soft: #ecfccb; --primary-fg: #ffffff;
+            --accent: #7c3aed;
+            --bg: #f4f5f2; --bg-gradient: none;
+            --surface: #ffffff; --surface-2: #f8f9f6; --surface-3: #eef0ea;
+            --border: #e3e6dd; --border-strong: #cfd4c6;
+            --text: #111311; --text-muted: #5b6157; --text-soft: #8a9085;
+            --shadow-primary: 0 10px 26px -12px rgba(77, 124, 15, 0.55);
+            --radius: 12px; --radius-lg: 16px; --radius-xl: 20px; --radius-pill: 12px;
+        }
+        [data-theme="dark"] {
+            --primary: #c6f432; --primary-hover: #d8ff5c; --primary-soft: rgba(198, 244, 50, 0.1); --primary-fg: #0a0b0d;
+            --accent: #a78bfa;
+            --bg: #08090b;
+            --surface: #111316; --surface-2: #16191d; --surface-3: #1e2227;
+            --border: #22262c; --border-strong: #343a44;
+            --text: #f2f4f6; --text-muted: #9aa3ae; --text-soft: #6b7480;
+            --shadow-lg: 0 30px 60px -30px rgba(0, 0, 0, 0.8);
+            --shadow-primary: 0 0 0 1px rgba(198, 244, 50, 0.35), 0 12px 32px -12px rgba(198, 244, 50, 0.45);
+        }
+        body {
+            font-family: 'Onest', 'Segoe UI', system-ui, sans-serif;
+            background-color: var(--bg);
+            background-image:
+                linear-gradient(color-mix(in oklab, var(--text) 4%, transparent) 1px, transparent 1px),
+                linear-gradient(90deg, color-mix(in oklab, var(--text) 4%, transparent) 1px, transparent 1px);
+            background-size: 36px 36px;
+        }
+        [data-theme="dark"] body {
+            background-image:
+                radial-gradient(ellipse 60% 40% at 70% -10%, rgba(198, 244, 50, 0.09), transparent 70%),
+                radial-gradient(ellipse 50% 40% at 0% 100%, rgba(167, 139, 250, 0.09), transparent 70%),
+                linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+            background-size: auto, auto, 36px 36px, 36px 36px;
+        }
+        h2, h3, .total-chip .total-value, .lp-total, .header-title .title-text strong, .sum-card .sc-value, .mode-btn {
+            font-family: 'Unbounded', 'Onest', sans-serif; letter-spacing: -0.3px;
+        }
+        .header-title .title-text strong { font-size: 0.95rem; font-weight: 600; }
+        .header-title .logo { background: var(--primary); color: var(--primary-fg); border-radius: 12px; }
+        .total-chip { background: var(--primary); color: var(--primary-fg); border-radius: 14px; }
+        .total-chip .total-value { font-size: 1.35rem; font-weight: 600; }
+        .btn-primary { background: var(--primary); color: var(--primary-fg); }
+        .main-container { border-radius: var(--radius-xl); }
+        .mode-switch { border-radius: 16px; padding: 5px; }
+        .mode-btn { border-radius: 12px; font-size: 0.82rem; font-weight: 500; }
+        .mode-indicator { border-radius: 12px; background: var(--primary); }
+        .mode-switch .mode-btn.active { color: var(--primary-fg) !important; }
+        h3.section-title { font-size: 0.85rem; font-weight: 500; text-transform: uppercase; letter-spacing: 1.2px; color: var(--text-muted); border-top: 1px dashed var(--border-strong); }
+        h3.section-title i { color: var(--primary); }
+        .property-header-row h3 { font-size: 0.95rem; font-weight: 500; }
+        label i, .checkbox-label i { color: var(--primary); }
+        .property-section, .inheritance-object { background: var(--surface-2); border-radius: var(--radius-lg); position: relative; overflow: hidden; }
+        .property-section::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: linear-gradient(var(--primary), var(--accent)); }
+        input[type="text"], input[type="number"], select, textarea { border-radius: 10px; border-width: 1px; background: var(--surface); }
+        input:focus, select:focus, textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px color-mix(in oklab, var(--primary) 22%, transparent), 0 0 18px -4px color-mix(in oklab, var(--primary) 50%, transparent); }
+        /* чекбокси-перемикачі */
+        input[type="checkbox"] {
+            appearance: none; -webkit-appearance: none;
+            width: 40px; height: 23px; border-radius: 999px;
+            background: var(--surface-3); border: 1px solid var(--border-strong);
+            position: relative; transition: background 0.3s, border-color 0.3s;
+        }
+        input[type="checkbox"]::after {
+            content: ''; position: absolute; top: 2px; left: 2px;
+            width: 17px; height: 17px; border-radius: 50%;
+            background: var(--text-soft);
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s;
+        }
+        input[type="checkbox"]:checked { background: var(--primary); border-color: var(--primary); }
+        input[type="checkbox"]:checked::after { transform: translateX(17px); background: var(--primary-fg); }
+        .tax-option { border-radius: 10px; border-width: 1px; }
+        .tax-option.active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
+        .btn-small { border-radius: 10px; }
+        .add-object-btn, .btn-add-dodroz { border-radius: var(--radius); }
+        /* панель-термінал */
+        .live-panel { border-radius: 16px; padding-top: 46px; position: sticky; }
+        .live-panel::before {
+            content: ''; position: absolute; top: 16px; left: 18px; width: 11px; height: 11px; border-radius: 50%;
+            background: #ff5f57; box-shadow: 18px 0 0 #febc2e, 36px 0 0 #28c840;
+        }
+        .lp-head { position: absolute; top: 12px; right: 18px; }
+        .lp-total { font-weight: 600; font-size: 2.2rem; color: var(--primary); }
+        [data-theme="dark"] .lp-total { text-shadow: 0 0 24px rgba(198, 244, 50, 0.35); }
+        .lp-row span:first-child { font-size: 0.8rem; }
+        .lp-row b { font-family: 'Unbounded', sans-serif; font-weight: 500; font-size: 0.78rem; }
+        .lp-headline { color: var(--accent); }
+        .lp-btn { border-radius: 10px; }
+        .sum-card { border-radius: 14px; }
+        @media (max-width: 640px) {
+            .total-chip .total-value { font-size: 0.98rem; }
+            .header-title .title-text strong { font-size: 0.78rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="main-header" id="mainHeader">
+    <div class="header-inner">
+        <div class="header-title" id="headerTitle">
+            <div class="logo"><i class="fas fa-calculator"></i></div>
+            <div class="title-text">
+                <strong>Нотаріальний калькулятор</strong>
+                <small>АРМН</small>
+            </div>
+        </div>
+
+        <div class="header-actions" id="headerActions">
+            <button class="btn btn-ghost exact-sum-btn" id="exactSumBtn" title="Скопіювати точну суму">
+                <i class="fas fa-copy"></i> <span class="exact-value" id="exactSumDisplay">0,00</span> грн
+            </button>
+            <button class="btn btn-primary" id="previewBtn" title="Попередній перегляд розрахунку">
+                <i class="fas fa-eye"></i> <span class="btn-text">Попередній перегляд</span>
+            </button>
+            <button class="btn btn-split" id="splitBtn" title="Розподілити витрати між сторонами">
+                <i class="fas fa-people-arrows"></i> <span class="btn-text">Розділити витрати</span>
+            </button>
+        </div>
+
+        <div class="header-right">
+            <div class="total-chip" id="copy-area" title="Клікніть, щоб скопіювати розрахунок">
+                <div>
+                    <div class="total-label">Загальна сума</div>
+                    <div class="total-value" id="total-rounded">0 грн</div>
+                </div>
+                <i class="fas fa-copy copy-hint"></i>
+            </div>
+            <button class="theme-toggle" id="themeToggle" aria-label="Перемкнути тему" title="Перемкнути тему">
+                <i class="fas fa-moon icon-moon"></i>
+                <i class="fas fa-sun icon-sun"></i>
+            </button>
+        </div>
+    </div>
+
+    <div class="header-mobile-actions">
+        <button class="btn btn-ghost exact-sum-btn" id="exactSumBtnMobile">
+            <i class="fas fa-copy"></i> <span class="exact-value" id="exactSumDisplayMobile">0,00</span>
+        </button>
+        <button class="btn btn-primary" id="previewBtnMobile">
+            <i class="fas fa-eye"></i> Перегляд
+        </button>
+    </div>
+</header>
+
+<main class="main-container">
+    <form id="calculator-form">
+        <div class="form-group">
+            <label for="header-text"><i class="fas fa-pen-alt"></i> Поле для заміток</label>
+            <div class="note-row">
+                <textarea id="header-text" rows="2" placeholder="Розрахунок вартості нотаріальних послуг"></textarea>
+                <div class="note-actions">
+                    <button type="button" class="btn-undo-note" id="undoNoteBtn" title="Повернути попередній текст"><i class="fas fa-undo-alt"></i></button>
+                    <button type="button" class="btn-clear-note" id="clearNoteBtn"><i class="fas fa-times"></i> Очистити</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="mode-switch">
+            <button type="button" data-mode="sale" class="mode-btn active" id="modeSaleBtn"><i class="fas fa-hand-holding-usd"></i> Купівля-продаж</button>
+            <button type="button" data-mode="donation" class="mode-btn" id="modeDonationBtn"><i class="fas fa-gift"></i> Дарування</button>
+            <button type="button" data-mode="inheritance" class="mode-btn" id="modeInheritanceBtn"><i class="fas fa-tree"></i> Спадщина</button>
+        </div>
+
+        <!-- Контейнер для купівлі-продажу та дарування -->
+        <div id="saleDonationContainer">
+            <div class="form-group" id="propertyTypeGroup">
+                <label for="property-type"><i class="fas fa-building"></i> Тип об'єкта (нерухомість)</label>
+                <select id="property-type">
+                    <option>квартира</option>
+                    <option>нежитлове приміщення</option>
+                    <option>кімната</option>
+                    <option>гараж</option>
+                    <option>будинок</option>
+                    <option>земля</option>
+                    <option>земля с/г</option>
+                    <option>земля + будинок</option>
+                    <option>земля + гараж (або нп)</option>
+                    <option>земля с/г + садовий будинок</option>
+                    <option>інше нерухоме майно</option>
+                </select>
+            </div>
+            <div id="property-fields-container"></div>
+            <h3 class="section-title"><i class="fas fa-list-ul"></i> Додаткові послуги та платежі</h3>
+            <div id="common-services-container"></div>
+        </div>
+
+        <!-- Контейнер для спадщини -->
+        <div id="inheritanceContainer" style="display: none;">
+            <div class="inheritance-toggle-wrap">
+                <button type="button" class="inheritance-toggle-btn collapsed" id="inheritanceToggleBtn">
+                    <span><i class="fas fa-chevron-down" id="toggleIcon"></i> Заведення, підготовка до видачі спадщини, запити, заяви, платежі</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+            </div>
+            <div class="inheritance-collapsible" id="inheritanceCollapsible">
+                <div id="inheritanceFixedServices"></div>
+                <h3 class="section-title"><i class="fas fa-coins"></i> Інші платежі</h3>
+                <div id="inheritanceCustomPayments"></div>
+            </div>
+            <div id="inheritanceObjectsContainer"></div>
+            <button type="button" id="addInheritanceObjectBtn" class="add-object-btn"><i class="fas fa-plus-circle"></i> Додати ще один спадковий об'єкт</button>
+        </div>
+    </form>
+</main>
+
+<!-- Preview Modal -->
+<div class="preview-overlay" id="previewOverlay">
+    <div class="preview-modal">
+        <div class="preview-modal-header">
+            <button class="btn btn-primary" id="previewCopyBtn"><i class="fas fa-copy"></i> Скопіювати</button>
+            <span class="preview-title" id="previewTitle"></span>
+            <button class="preview-close-btn" id="previewCloseBtn" aria-label="Закрити">&times;</button>
+        </div>
+        <div class="preview-modal-body" id="previewModalBody"></div>
+    </div>
+</div>
+
+<!-- Split Costs Modal (тільки комп'ютер) -->
+<div class="split-overlay" id="splitOverlay">
+    <div class="split-modal" role="dialog" aria-modal="true" aria-labelledby="splitTitle">
+        <div class="split-head">
+            <h2 id="splitTitle"><i class="fas fa-people-arrows"></i> РОЗПОДІЛ ВИТРАТ</h2>
+            <button class="preview-close-btn" id="splitCloseBtn" aria-label="Закрити" style="background:transparent;border:none;font-size:1.6rem;color:var(--text-muted);cursor:pointer;">&times;</button>
+        </div>
+        <div class="split-summary">
+            <div>
+            <button type="button" class="sum-card seller" id="sumSeller" title="Скопіювати розрахунок для сторони">
+                <div class="sc-label"><i class="fas fa-user-tag"></i> <span class="party-s">Продавець</span></div>
+                <div class="sc-value" id="sumSellerVal">0 грн</div>
+                <div class="sc-hint"><i class="fas fa-copy"></i> натисніть, щоб скопіювати</div>
+            </button>
+            <button type="button" class="btn btn-ghost btn-combined btn-party-preview seller" id="previewSeller">
+                <i class="fas fa-eye"></i> Перегляд: <span class="party-s">Продавець</span>
+            </button>
+            </div>
+            <div>
+                <button type="button" class="sum-card total" id="sumTotal" title="Скопіювати загальний розрахунок">
+                    <div class="sc-label"><i class="fas fa-calculator"></i> Загальна сума</div>
+                    <div class="sc-value" id="sumTotalVal">0 грн</div>
+                    <div class="sc-hint"><i class="fas fa-copy"></i> натисніть, щоб скопіювати</div>
+                </button>
+                <button type="button" class="btn btn-ghost btn-combined" id="sumCombined">
+                    <i class="fas fa-layer-group"></i> Загальна сума + окремо для сторін
+                </button>
+            </div>
+            <div>
+            <button type="button" class="sum-card buyer" id="sumBuyer" title="Скопіювати розрахунок для сторони">
+                <div class="sc-label"><i class="fas fa-user-check"></i> <span class="party-b">Покупець</span></div>
+                <div class="sc-value" id="sumBuyerVal">0 грн</div>
+                <div class="sc-hint"><i class="fas fa-copy"></i> натисніть, щоб скопіювати</div>
+            </button>
+            <button type="button" class="btn btn-ghost btn-combined btn-party-preview buyer" id="previewBuyer">
+                <i class="fas fa-eye"></i> Перегляд: <span class="party-b">Покупець</span>
+            </button>
+            </div>
+        </div>
+        <div class="split-progress"><span class="sp-seller" id="spSeller" style="width:0"></span><span class="sp-rest"></span><span class="sp-buyer" id="spBuyer" style="width:0"></span></div>
+        <div class="split-unassigned" id="splitUnassigned"></div>
+        <div class="split-cols-head">
+            <div class="side-head seller">
+                <h3><i class="fas fa-user-tag"></i> <span class="party-s">Продавець</span></h3>
+                <div class="quick-btns" id="quickSeller"></div>
+            </div>
+            <div class="center-head" id="splitCenterHead"></div>
+            <div class="side-head buyer">
+                <h3><i class="fas fa-user-check"></i> <span class="party-b">Покупець</span></h3>
+                <div class="quick-btns" id="quickBuyer"></div>
+            </div>
+        </div>
+        <div class="split-body" id="splitBody"></div>
+    </div>
+</div>
+
+<div id="copy-notification">
+    <i class="fas fa-check-circle"></i> <span id="copyNotifText">Розрахунок скопійовано в буфер обміну!</span>
+</div>
+
+<script>
+    /* =========================================================
+       ТЕМА (світла / темна)
+       ========================================================= */
+    (function initTheme() {
+        const saved = localStorage.getItem('theme_v3');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = saved || 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+        document.addEventListener('DOMContentLoaded', () => {
+            const toggle = document.getElementById('themeToggle');
+            if (!toggle) return;
+            toggle.addEventListener('click', () => {
+                const current = document.documentElement.getAttribute('data-theme');
+                const next = current === 'dark' ? 'light' : 'dark';
+                document.documentElement.setAttribute('data-theme', next);
+                localStorage.setItem('theme_v3', next);
+            });
+        });
+    })();
+
+    /* =========================================================
+       ФОРМАТУВАННЯ ЧИСЕЛ (пробіли як роздільник тисяч, кома для копійок)
+       ========================================================= */
+    const NumberFormat = (function() {
+        function formatDisplay(numStr) {
+            if (numStr === '' || numStr == null) return '';
+            let s = String(numStr).replace(/[^\d.]/g, '');
+            if (s === '') return '';
+            let [intPart, decPart] = s.split('.');
+            intPart = (intPart || '0').replace(/^0+(\d)/, '$1');
+            intPart = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+            if (decPart !== undefined) return intPart + ',' + decPart.slice(0, 2);
+            return intPart;
+        }
+        function toRaw(str) {
+            if (str == null) return '';
+            let s = String(str).replace(/\s|\u00A0/g, '').replace(',', '.');
+            s = s.replace(/[^\d.]/g, '');
+            const parts = s.split('.');
+            if (parts.length > 2) s = parts[0] + '.' + parts.slice(1).join('');
+            return s;
+        }
+        return { formatDisplay, toRaw };
+    })();
+
+    const nativeInputProto = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
+    const nativeInputValueSetter = nativeInputProto.set;
+    const nativeInputValueGetter = nativeInputProto.get;
+
+    function enhanceNumericInput(el) {
+        if (!el || el._enhanced) return;
+        el._enhanced = true;
+        // Read initial value
+        const initialRaw = NumberFormat.toRaw(nativeInputValueGetter.call(el));
+        el.type = 'text';
+        el.setAttribute('inputmode', 'decimal');
+        el.setAttribute('autocomplete', 'off');
+        let raw = initialRaw;
+
+        function setDisplay(fromRaw) {
+            const disp = fromRaw === '' ? '' : NumberFormat.formatDisplay(fromRaw);
+            nativeInputValueSetter.call(el, disp);
+        }
+        setDisplay(raw);
+
+        Object.defineProperty(el, 'value', {
+            configurable: true,
+            get() { return raw; },
+            set(v) {
+                if (v === '' || v === null || v === undefined) {
+                    raw = '';
+                } else {
+                    raw = NumberFormat.toRaw(v);
+                }
+                setDisplay(raw);
+            }
+        });
+
+        el.addEventListener('input', function() {
+            const displayed = nativeInputValueGetter.call(el);
+            const caret = el.selectionStart;
+            const beforeLen = displayed.length;
+            raw = NumberFormat.toRaw(displayed);
+            const formatted = raw === '' ? '' : NumberFormat.formatDisplay(raw);
+            nativeInputValueSetter.call(el, formatted);
+            const afterLen = formatted.length;
+            const delta = afterLen - beforeLen;
+            try {
+                const pos = Math.max(0, (caret || 0) + delta);
+                el.setSelectionRange(pos, pos);
+            } catch (e) { /* ignore */ }
+        });
+
+        el.addEventListener('blur', function() {
+            if (raw === '.' || raw === '') { raw = ''; setDisplay(''); return; }
+            setDisplay(raw);
+        });
+    }
+
+    function enhanceAllNumericInputs(root) {
+        (root || document).querySelectorAll('input[type="number"]').forEach(enhanceNumericInput);
+    }
+
+    // Автоматично покращувати нові інпути через MutationObserver
+    document.addEventListener('DOMContentLoaded', () => {
+        enhanceAllNumericInputs(document);
+        const observer = new MutationObserver((mutations) => {
+            mutations.forEach(m => {
+                m.addedNodes.forEach(node => {
+                    if (node.nodeType !== 1) return;
+                    if (node.matches && node.matches('input[type="number"]')) enhanceNumericInput(node);
+                    if (node.querySelectorAll) node.querySelectorAll('input[type="number"]').forEach(enhanceNumericInput);
+                });
+            });
+        });
+        observer.observe(document.body, { childList: true, subtree: true });
+    });
+
+    /* =========================================================
+       ОСНОВНА ЛОГІКА КАЛЬКУЛЯТОРА (100% збережена)
+       ========================================================= */
+    document.addEventListener('DOMContentLoaded', function() {
+    (function() {
+        let currentMode = "sale";
+        let updateTimer;
+        let calculationTextCache = "";
+        let exactTotal = 0;
+        let inheritanceObjectCounter = 0;
+        let noteBackup = "";
+        let splitData = { items: [], infoLines: [], total: 0, roundedTotal: 0, mode: 'sale' };
+        const splitState = {};   // key -> { mode: 'seller'|'buyer'|'half'|'custom', s: число (частка продавця) }
+        const splitOverlay = document.getElementById('splitOverlay');
+
+        const form = document.getElementById('calculator-form');
+        const totalSpan = document.getElementById('total-rounded');
+        const exactSumSpan = document.getElementById('exactSumDisplay');
+        const exactSumSpanMobile = document.getElementById('exactSumDisplayMobile');
+        const copyArea = document.getElementById('copy-area');
+        const copyNotification = document.getElementById('copy-notification');
+        const copyNotifText = document.getElementById('copyNotifText');
+        const saleDonationDiv = document.getElementById('saleDonationContainer');
+        const inheritanceDiv = document.getElementById('inheritanceContainer');
+        const propertyTypeSelect = document.getElementById('property-type');
+        const propertyContainer = document.getElementById('property-fields-container');
+        const commonContainer = document.getElementById('common-services-container');
+        const inheritanceFixedDiv = document.getElementById('inheritanceFixedServices');
+        const inheritanceCustomDiv = document.getElementById('inheritanceCustomPayments');
+        const inheritanceObjectsDiv = document.getElementById('inheritanceObjectsContainer');
+        const addInheritanceBtn = document.getElementById('addInheritanceObjectBtn');
+        const inheritanceToggleBtn = document.getElementById('inheritanceToggleBtn');
+        const inheritanceCollapsible = document.getElementById('inheritanceCollapsible');
+        const toggleIcon = document.getElementById('toggleIcon');
+        const noteTextarea = document.getElementById('header-text');
+        const clearNoteBtn = document.getElementById('clearNoteBtn');
+        const undoNoteBtn = document.getElementById('undoNoteBtn');
+
+        const bankCommission = amount => amount > 0 ? Math.max(amount * 0.01, 25) : 0;
+
+        // Форматер для чисел у виводі розрахунку (без копійок)
+        function fmt(n) {
+            const rounded = Math.round(n);
+            return String(rounded).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+        }
+        function fmt2(n) {
+            const s = Number(n).toFixed(2);
+            const [i, d] = s.split('.');
+            return i.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ',' + d;
+        }
+
+        // ---------- УТИЛІТИ ----------
+        function createServiceRow(id, labelText, defaultValue, checkedByDefault, step, icon) {
+            const div = document.createElement('div');
+            div.className = 'form-group';
+            const checkboxId = `check-${id}`;
+            const valueId = `value-${id}`;
+            div.innerHTML = `
+                <div class="checkbox-group">
+                    <input type="checkbox" id="${checkboxId}" data-type="service" data-target="${valueId}" ${checkedByDefault ? 'checked' : ''}>
+                    <label for="${checkboxId}" class="checkbox-label"><i class="fas fa-${icon}"></i> ${labelText}</label>
+                </div>
+                <div class="input-group">
+                    <input type="number" id="${valueId}" value="${defaultValue}" min="0" step="${step || 1}">
+                    ${step ? `<button type="button" class="btn-small step-minus" data-step="${step}">−</button>
+                               <button type="button" class="btn-small step-plus" data-step="${step}">+</button>` : ''}
+                </div>
+            `;
+            return div;
+        }
+
+        function createCustomPaymentRow(index, defaultValue, checkedDefault = false, step) {
+            const div = document.createElement('div');
+            div.className = 'form-group';
+            const id = `custom-${index}`;
+            const stepVal = step || 500;
+            div.innerHTML = `
+                <div class="checkbox-group">
+                    <input type="checkbox" id="check-${id}" data-type="custom" data-target-name="name-${id}" data-target-value="value-${id}" ${checkedDefault ? 'checked' : ''}>
+                    <input type="text" id="name-${id}" placeholder="Інший платіж ${index}" class="custom-name-input">
+                </div>
+                <div class="input-group" style="margin-top: 8px;">
+                    <input type="number" id="value-${id}" value="${defaultValue}" min="0" step="${stepVal}">
+                    <button type="button" class="btn-small step-minus" data-step="${stepVal}">−</button>
+                    <button type="button" class="btn-small step-plus" data-step="${stepVal}">+</button>
+                </div>
+            `;
+            return div;
+        }
+
+        // Глобальний делегат для кнопок +/–
+        document.addEventListener('click', function(e) {
+            const btn = e.target.closest('.step-plus, .step-minus, .qty-plus, .qty-minus, .price-plus, .price-minus');
+            if (!btn) return;
+            e.preventDefault();
+            let step = parseInt(btn.dataset.step);
+            if (isNaN(step)) step = 1;
+            const input = btn.closest('.input-group, .quantity-control, .price-control, .dodroz-amount-wrap')?.querySelector('input[type="text"], input[type="number"]');
+            if (input) {
+                let val = parseFloat(input.value) || 0;
+                if (btn.classList.contains('step-plus') || btn.classList.contains('qty-plus') || btn.classList.contains('price-plus')) {
+                    val += step;
+                } else {
+                    val -= step;
+                }
+                if (val < 0) val = 0;
+                input.value = val;
+                scheduleUpdate();
+            }
+        });
+
+        // ---------- РЕЖИМИ КУПІВЛЯ-ПРОДАЖ / ДАРУВАННЯ ----------
+        function generatePropertySections(mode) {
+            const propertyType = propertyTypeSelect.value;
+            const properties = propertyType.includes('+') ? propertyType.split('+').map(p => p.trim()) : [propertyType];
+            propertyContainer.innerHTML = '';
+
+            properties.forEach(prop => {
+                const propId = prop.replace(/[\s()/+-]/g, '-').toLowerCase();
+                const isLand = prop.toLowerCase().includes('земля');
+                let defaultTaxValue = "0";
+                if (mode === "donation") defaultTaxValue = "5_5";
+                else if (mode === "sale") {
+                    if (["нежитлове приміщення", "гараж", "гараж (або нп)"].includes(prop)) defaultTaxValue = "5_5";
+                    else defaultTaxValue = "0";
+                }
+
+                const section = document.createElement('div');
+                section.className = 'property-section';
+                section.dataset.propId = propId;
+
+                const headerRow = document.createElement('div');
+                headerRow.className = 'property-header-row';
+                headerRow.innerHTML = `
+                    <h3><i class="fas fa-tag"></i> Об'єкт: ${prop}</h3>
+                    <input type="text" id="main-note-${propId}" class="main-note-input" placeholder="Опис / частка / ПІБ">
+                `;
+                section.appendChild(headerRow);
+
+                const amountWrap = document.createElement('div');
+                amountWrap.className = 'form-group';
+                amountWrap.id = `main-amount-wrap-${propId}`;
+                amountWrap.innerHTML = `
+                    <label for="amount-${propId}"><i class="fas fa-money-bill-wave"></i> ${mode === 'donation' ? 'Сума дарунку (грн):' : 'Сума продажу (грн):'}</label>
+                    <input type="number" id="amount-${propId}" class="sale-amount-input" value="" min="0" placeholder="Введіть суму">
+                `;
+                section.appendChild(amountWrap);
+
+                const dutyDiv = document.createElement('div');
+                dutyDiv.className = 'checkbox-group';
+                dutyDiv.innerHTML = `
+                    <input type="checkbox" id="duty-${propId}" checked>
+                    <label for="duty-${propId}" class="checkbox-label"><i class="fas fa-receipt"></i> 1% мито</label>
+                `;
+                section.appendChild(dutyDiv);
+
+                if (mode === "sale" && !isLand) {
+                    const pensionDiv = document.createElement('div');
+                    pensionDiv.className = 'checkbox-group';
+                    pensionDiv.innerHTML = `
+                        <input type="checkbox" id="pension-${propId}" checked>
+                        <label for="pension-${propId}" class="checkbox-label"><i class="fas fa-piggy-bank"></i> 1% збір до ПФ</label>
+                    `;
+                    section.appendChild(pensionDiv);
+                }
+
+                const taxBlock = document.createElement('div');
+                taxBlock.className = 'form-group';
+                taxBlock.innerHTML = `<label><i class="fas fa-percent"></i> Податки:</label>`;
+                const taxButtonsDiv = document.createElement('div');
+                taxButtonsDiv.className = 'tax-buttons';
+                const taxOptions = [
+                    { value: "0", label: "Без податків" },
+                    { value: "5_5", label: "5% ПДФО + 5% ВЗ" },
+                    { value: "18_5", label: "18% ПДФО + 5% ВЗ" }
+                ];
+                taxOptions.forEach(opt => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'tax-option';
+                    if (defaultTaxValue === opt.value) btn.classList.add('active');
+                    btn.textContent = opt.label;
+                    btn.dataset.taxValue = opt.value;
+                    btn.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        taxButtonsDiv.querySelectorAll('.tax-option').forEach(b => b.classList.remove('active'));
+                        btn.classList.add('active');
+                        section.dataset.selectedTax = opt.value;
+                        scheduleUpdate();
+                    });
+                    taxButtonsDiv.appendChild(btn);
+                });
+                taxBlock.appendChild(taxButtonsDiv);
+                section.appendChild(taxBlock);
+                section.dataset.selectedTax = defaultTaxValue;
+
+                const addDodrozBtn = document.createElement('button');
+                addDodrozBtn.type = 'button';
+                addDodrozBtn.className = 'btn-add-dodroz';
+                addDodrozBtn.innerHTML = '<i class="fas fa-plus-circle"></i> додати суму / частку майна до розрахунку';
+                addDodrozBtn.addEventListener('click', () => {
+                    addDodrozRow(section, propId, prop, mode);
+                });
+                section.appendChild(addDodrozBtn);
+
+                const dodrozContainer = document.createElement('div');
+                dodrozContainer.className = 'dodroz-container';
+                dodrozContainer.dataset.propId = propId;
+                section.appendChild(dodrozContainer);
+
+                propertyContainer.appendChild(section);
+            });
+            enhanceAllNumericInputs(propertyContainer);
+        }
+
+        function addDodrozRow(section, propId, propName, mode) {
+            const container = section.querySelector('.dodroz-container');
+            if (!container) return;
+            const rowId = 'dodroz_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6);
+            const isLand = propName.toLowerCase().includes('земля');
+
+            const row = document.createElement('div');
+            row.className = 'dodroz-row';
+            row.dataset.dodrozId = rowId;
+
+            row.innerHTML = `
+                <button type="button" class="remove-dodroz-btn" data-row="${rowId}"><i class="fas fa-times"></i></button>
+                <div class="dodroz-amount-wrap">
+                    <label for="dodroz-amount-${rowId}"><i class="fas fa-money-bill-wave"></i> Сума (грн):</label>
+                    <input type="number" id="dodroz-amount-${rowId}" class="dodroz-amount-input" value="" min="0" placeholder="Введіть суму">
+                    <input type="text" id="dodroz-note-${rowId}" class="dodroz-note-input" placeholder="Опис / частка / ПІБ">
+                    <button type="button" class="btn-small step-minus" data-step="500">−</button>
+                    <button type="button" class="btn-small step-plus" data-step="500">+</button>
+                </div>
+                <div class="dodroz-checkboxes">
+                    <div class="checkbox-group" style="margin-bottom:0;">
+                        <input type="checkbox" id="dodroz-duty-${rowId}" checked>
+                        <label for="dodroz-duty-${rowId}" class="checkbox-label" style="font-weight:500;font-size:0.88rem;">1% мито</label>
+                    </div>
+                    ${mode === 'sale' && !isLand ? `
+                    <div class="checkbox-group" style="margin-bottom:0;">
+                        <input type="checkbox" id="dodroz-pension-${rowId}" checked>
+                        <label for="dodroz-pension-${rowId}" class="checkbox-label" style="font-weight:500;font-size:0.88rem;">1% збір до ПФ</label>
+                    </div>` : ''}
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                    <label style="font-weight:500;font-size:0.88rem;"><i class="fas fa-percent"></i> Податки:</label>
+                    <div class="tax-buttons dodroz-tax-buttons">
+                        <button type="button" class="tax-option active" data-tax="0">Без податків</button>
+                        <button type="button" class="tax-option" data-tax="5_5">5% ПДФО + 5% ВЗ</button>
+                        <button type="button" class="tax-option" data-tax="18_5">18% ПДФО + 5% ВЗ</button>
+                    </div>
+                </div>
+            `;
+
+            container.appendChild(row);
+            enhanceAllNumericInputs(row);
+
+            const mainNote = section.querySelector('.main-note-input');
+            if (mainNote) mainNote.classList.add('visible');
+
+            row.querySelector('.remove-dodroz-btn').addEventListener('click', () => {
+                row.remove();
+                const remaining = container.querySelectorAll('.dodroz-row').length;
+                if (remaining === 0) {
+                    const mn = section.querySelector('.main-note-input');
+                    if (mn) mn.classList.remove('visible');
+                }
+                scheduleUpdate();
+            });
+
+            row.querySelectorAll('input, select, .tax-option').forEach(el => {
+                el.addEventListener('change', scheduleUpdate);
+                el.addEventListener('click', scheduleUpdate);
+            });
+
+            const taxBtns = row.querySelectorAll('.tax-option');
+            taxBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    taxBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    scheduleUpdate();
+                });
+            });
+
+            row.querySelectorAll('.step-minus, .step-plus').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const input = this.closest('.dodroz-amount-wrap').querySelector('.dodroz-amount-input');
+                    if (!input) return;
+                    let step = parseInt(this.dataset.step) || 500;
+                    let val = parseFloat(input.value) || 0;
+                    if (this.classList.contains('step-plus')) val += step; else val -= step;
+                    if (val < 0) val = 0;
+                    input.value = val;
+                    scheduleUpdate();
+                });
+            });
+
+            scheduleUpdate();
+        }
+
+        function generateCommonServices(mode) {
+            commonContainer.innerHTML = '';
+            const basePrices = {
+                оформлення: { "земля с/г": 10000, "земля + будинок": 16000, "земля + гараж (або нп)": 12000, "земля с/г + садовий будинок": 18000, "будинок": 10000, default: 11000 },
+                квитанції: 1500,
+                оцінка: 1000,
+                витягДЗК: 1000,
+                заяваСг: 700,
+                згода: 500,
+                заяваРозрахунок: 500,
+                іншийПлатіж: 500
+            };
+            const propertyType = propertyTypeSelect.value;
+            const оформленняPrice = basePrices.оформлення[propertyType] || basePrices.оформлення.default;
+
+            commonContainer.appendChild(createServiceRow('оформлення', 'Оформлення', оформленняPrice, true, 1000, 'file-signature'));
+            commonContainer.appendChild(createServiceRow('квитанції', 'Квитанції', basePrices.квитанції, false, 500, 'receipt'));
+            const properties = propertyType.includes('+') ? propertyType.split('+').map(p => p.trim()) : [propertyType];
+            properties.forEach(prop => {
+                const propKey = prop.replace(/[\s()/+-]/g, '-').toLowerCase();
+                commonContainer.appendChild(createServiceRow(`оцінка-${propKey}`, `Оцінка ${prop}`, basePrices.оцінка, true, 500, 'search-dollar'));
+            });
+            if (propertyType.toLowerCase().includes('земля')) {
+                commonContainer.appendChild(createServiceRow('витяг-дзк', 'Витяг ДЗК', basePrices.витягДЗК, false, 500, 'file-alt'));
+            }
+            if (propertyType.toLowerCase().includes('земля с/г')) {
+                commonContainer.appendChild(createServiceRow('заява-сг', 'Заява с/г', basePrices.заяваСг, false, 0, 'file-signature'));
+            }
+            if (mode === 'donation') {
+                commonContainer.appendChild(createServiceRow('згода-продаж', 'Згода на дарування', basePrices.згода, false, 500, 'handshake'));
+                commonContainer.appendChild(createServiceRow('згода-купівлю', 'Згода на дарування', basePrices.згода, false, 500, 'handshake'));
+                commonContainer.appendChild(createServiceRow('заява-розрахунок', 'Згода батьків на укладення правочину дитиною', basePrices.заяваРозрахунок, false, 500, 'child'));
+            } else {
+                commonContainer.appendChild(createServiceRow('згода-продаж', 'Згода на продаж', basePrices.згода, false, 500, 'signature'));
+                commonContainer.appendChild(createServiceRow('згода-купівлю', 'Згода на купівлю', basePrices.згода, false, 500, 'signature'));
+                commonContainer.appendChild(createServiceRow('заява-розрахунок', 'Заява про повний розрахунок', basePrices.заяваРозрахунок, false, 500, 'calculator'));
+            }
+            const otherTitle = document.createElement('h3');
+            otherTitle.className = 'section-title';
+            otherTitle.innerHTML = '<i class="fas fa-coins"></i> Інші платежі';
+            commonContainer.appendChild(otherTitle);
+            for (let i = 1; i <= 5; i++) {
+                commonContainer.appendChild(createCustomPaymentRow(i, basePrices.іншийПлатіж, false, 500));
+            }
+            enhanceAllNumericInputs(commonContainer);
+        }
+
+        // ---------- СПАДЩИНА ----------
+        function generateInheritanceUI() {
+            inheritanceFixedDiv.innerHTML = '';
+            inheritanceFixedDiv.appendChild(createServiceRow('inher_fixed_0', 'Заведення спадкової справи', 4000, false, 500, 'file-invoice'));
+            const otherServices = [
+                { name: "запит в БТІ", default: 500 },
+                { name: "запит в Пенсійний фонд", default: 500 },
+                { name: "запит в банк", default: 500 },
+                { name: "запит", default: 500 },
+                { name: "заява від спадкоємця", default: 500 },
+                { name: "додаткова заява", default: 500 }
+            ];
+            otherServices.forEach((svc, idx) => {
+                inheritanceFixedDiv.appendChild(createServiceRow(`inher_fixed_${idx+1}`, svc.name, svc.default, false, 100, 'file-invoice'));
+            });
+
+            inheritanceCustomDiv.innerHTML = '';
+            for (let i = 1; i <= 5; i++) {
+                inheritanceCustomDiv.appendChild(createCustomPaymentRow(`_${i}`, 500, false, 100));
+            }
+
+            inheritanceObjectsDiv.innerHTML = '';
+            inheritanceObjectCounter = 0;
+            addInheritanceObject(false);
+            enhanceAllNumericInputs(inheritanceDiv);
+        }
+
+        function addInheritanceObject(autoCheckCert = true) {
+            const objectId = 'obj_' + Date.now() + '_' + Math.random().toString(36).substr(2, 8);
+            const objectDiv = document.createElement('div');
+            objectDiv.className = 'inheritance-object';
+            objectDiv.dataset.objectId = objectId;
+            const extendedTypes = [
+                "квартира", "нежитлове приміщення", "кімната", "гараж", "будинок", "земля", "земля с/г",
+                "земля + будинок", "земля + гараж (або нп)", "земля с/г + садовий будинок", "інше нерухоме майно",
+                "недоотримана пенсія", "частка у спільному майні подружжя", "транспортний засіб",
+                "недоотримані кошти", "частка в статутному капіталі", "зброя", "банківські вклади", "рухоме майно"
+            ];
+            const typeOptions = extendedTypes.map(t => `<option value="${t}">${t}</option>`).join('');
+            objectDiv.innerHTML = `
+                <button type="button" class="remove-object-btn" data-id="${objectId}"><i class="fas fa-trash-alt"></i></button>
+                <div class="form-group">
+                    <label><i class="fas fa-comment"></i> Замітки / коментар (об'єкт спадщини)</label>
+                    <textarea class="object-comment" placeholder="Додаткові нотатки для цього об'єкта"></textarea>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-building"></i> Тип об'єкта спадщина</label>
+                    <select class="object-type-select">${typeOptions}</select>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-money-bill-wave"></i> Вартість (опціонально)</label>
+                    <input type="number" class="object-amount" value="" min="0" placeholder="Введіть суму">
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" class="object-duty" id="obj-duty-${objectId}">
+                    <label for="obj-duty-${objectId}" class="checkbox-label"><i class="fas fa-receipt"></i> 1% мито</label>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-percent"></i> Податки:</label>
+                    <div class="tax-buttons object-tax-buttons">
+                        <button type="button" class="tax-option active" data-tax="0">Без податків</button>
+                        <button type="button" class="tax-option" data-tax="5_5">5% ПДФО + 5% ВЗ</button>
+                        <button type="button" class="tax-option" data-tax="18_5">18% ПДФО + 5% ВЗ</button>
+                    </div>
+                </div>
+                <div id="certificates-${objectId}"></div>
+            `;
+            const certContainer = objectDiv.querySelector(`#certificates-${objectId}`);
+            const certs = [
+                { key: "cert1", label: "Свідоцтва про право на спадщину", defaultChecked: autoCheckCert, defaultQty: 1, defaultPrice: 8000, stepQty: 1, stepPrice: 1000 },
+                { key: "cert2", label: "Свідоцтва про право на частку у спільному майні подружжя", defaultChecked: false, defaultQty: 1, defaultPrice: 8000, stepQty: 1, stepPrice: 1000 },
+                { key: "cert3", label: "Свідоцтва на спадщину", defaultChecked: false, defaultQty: 1, defaultPrice: 8000, stepQty: 1, stepPrice: 1000 }
+            ];
+            certs.forEach(cert => {
+                const certDiv = document.createElement('div');
+                certDiv.className = 'certificate-row';
+                certDiv.innerHTML = `
+                    <div class="certificate-header">
+                        <input type="checkbox" class="cert-checkbox" data-cert="${cert.key}" ${cert.defaultChecked ? 'checked' : ''}>
+                        <strong>${cert.label}</strong>
+                    </div>
+                    <div class="certificate-controls">
+                        <div class="quantity-control">
+                            <span>Кількість:</span>
+                            <input type="number" class="cert-qty" value="${cert.defaultQty}" min="0" step="1" style="width: 60px;">
+                            <button type="button" class="btn-small qty-minus" data-step="${cert.stepQty}">−</button>
+                            <button type="button" class="btn-small qty-plus" data-step="${cert.stepQty}">+</button>
+                        </div>
+                        <div class="price-control">
+                            <span>Вартість (грн):</span>
+                            <input type="number" class="cert-price" value="${cert.defaultPrice}" min="0" step="1000" style="width: 90px;">
+                            <button type="button" class="btn-small price-minus" data-step="${cert.stepPrice}">−</button>
+                            <button type="button" class="btn-small price-plus" data-step="${cert.stepPrice}">+</button>
+                        </div>
+                    </div>
+                `;
+                certContainer.appendChild(certDiv);
+            });
+            inheritanceObjectsDiv.appendChild(objectDiv);
+            enhanceAllNumericInputs(objectDiv);
+
+            objectDiv.querySelector('.remove-object-btn').addEventListener('click', () => {
+                objectDiv.remove();
+                scheduleUpdate();
+            });
+            objectDiv.querySelectorAll('input, select, .tax-option').forEach(el => {
+                el.addEventListener('change', scheduleUpdate);
+                el.addEventListener('click', scheduleUpdate);
+            });
+            const taxBtns = objectDiv.querySelectorAll('.tax-option');
+            taxBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    taxBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    scheduleUpdate();
+                });
+            });
+
+            scheduleUpdate();
+        }
+
+        // ---------- РОЗРАХУНОК ----------
+        function computeTotalAndText() {
+            let total = 0;
+            let lines = [];
+            const items = [];   // для розподілу витрат
+            const infoLines = [];
+            const headerNote = noteTextarea.value.trim();
+            if (headerNote) lines.push(headerNote + '\n');
+
+            if (currentMode === 'sale' || currentMode === 'donation') {
+                const propertyType = propertyTypeSelect.value;
+                const properties = propertyType.includes('+') ? propertyType.split('+').map(p => p.trim()) : [propertyType];
+
+                properties.forEach(prop => {
+                    const propId = prop.replace(/[\s()/+-]/g, '-').toLowerCase();
+                    const mainAmountInput = document.getElementById(`amount-${propId}`);
+                    let mainAmount = mainAmountInput ? parseFloat(mainAmountInput.value) || 0 : 0;
+                    const section = document.querySelector(`.property-section[data-prop-id="${propId}"]`);
+
+                    const mainNoteInput = document.getElementById(`main-note-${propId}`);
+                    const mainNote = mainNoteInput ? mainNoteInput.value.trim() : '';
+
+                    const dodrozRows = section ? section.querySelectorAll('.dodroz-row') : [];
+                    const dodrozData = [];
+                    dodrozRows.forEach(row => {
+                        const amt = parseFloat(row.querySelector('.dodroz-amount-input')?.value) || 0;
+                        const note = row.querySelector('.dodroz-note-input')?.value.trim() || '';
+                        const duty = row.querySelector('#dodroz-duty-' + row.dataset.dodrozId)?.checked || false;
+                        const pension = row.querySelector('#dodroz-pension-' + row.dataset.dodrozId)?.checked || false;
+                        const taxBtn = row.querySelector('.tax-option.active');
+                        const taxVal = taxBtn ? taxBtn.dataset.tax : "0";
+                        dodrozData.push({ amount: amt, note, duty, pension, tax: taxVal });
+                    });
+
+                    if (mainAmount <= 0 && dodrozData.every(d => d.amount <= 0)) return;
+
+                    function processAmount(amount, note, dutyChecked, pensionChecked, taxValue, labelPrefix, keyBase, subLabel) {
+                        if (amount <= 0) return;
+                        const noteSuffix = note ? ` - ${note}` : '';
+                        const head = `${labelPrefix}: ${fmt(amount)} грн${noteSuffix}`;
+                        lines.push(head);
+                        infoLines.push(head);
+                        const common = { obj: prop, sub: subLabel, base: amount };
+                        if (dutyChecked) {
+                            const duty = amount * 0.01;
+                            const t = `1% мито - ${fmt(duty)}`;
+                            lines.push(t);
+                            total += duty;
+                            items.push({ ...common, key: keyBase + '|duty', cat: 'duty', title: '1% мито', amount: duty, text: t });
+                        }
+                        if (pensionChecked && currentMode === 'sale') {
+                            const pf = amount * 0.01;
+                            const pfComm = bankCommission(pf);
+                            const t = `1% збір до ПФ - ${fmt(pf)} + комісія банка - ${fmt(pfComm)}`;
+                            lines.push(t);
+                            total += pf + pfComm;
+                            items.push({ ...common, key: keyBase + '|pf', cat: 'pf', title: '1% збір до ПФ', note: `${fmt(pf)} + комісія ${fmt(pfComm)}`, amount: pf + pfComm, text: t });
+                        }
+                        if (taxValue !== '0') {
+                            const [pdfoRate, milRate] = taxValue.split('_').map(Number);
+                            const pdfo = amount * (pdfoRate / 100);
+                            const pdfoComm = bankCommission(pdfo);
+                            const t1 = `${pdfoRate}% ПДФО - ${fmt(pdfo)} + комісія банка - ${fmt(pdfoComm)}`;
+                            lines.push(t1);
+                            total += pdfo + pdfoComm;
+                            items.push({ ...common, key: keyBase + '|pdfo', cat: 'tax', title: `${pdfoRate}% ПДФО`, note: `${fmt(pdfo)} + комісія ${fmt(pdfoComm)}`, amount: pdfo + pdfoComm, text: t1 });
+                            const military = amount * (milRate / 100);
+                            const militaryComm = bankCommission(military);
+                            const t2 = `${milRate}% Військовий збір - ${fmt(military)} + комісія банка - ${fmt(militaryComm)}`;
+                            lines.push(t2);
+                            total += military + militaryComm;
+                            items.push({ ...common, key: keyBase + '|vz', cat: 'tax', title: `${milRate}% Військовий збір`, note: `${fmt(military)} + комісія ${fmt(militaryComm)}`, amount: military + militaryComm, text: t2 });
+                        }
+                    }
+
+                    const mainDuty = document.getElementById(`duty-${propId}`)?.checked || false;
+                    const mainPension = document.getElementById(`pension-${propId}`)?.checked || false;
+                    const mainTax = section?.dataset.selectedTax || "0";
+                    const labelBase = currentMode === 'donation' ? 'СУМА ДАРУНКУ ' + prop.toUpperCase() : 'СУМА ПРОДАЖУ ' + prop.toUpperCase();
+
+                    if (mainAmount > 0) {
+                        processAmount(mainAmount, mainNote || '', mainDuty, mainPension, mainTax, labelBase, propId + '|main', mainNote || '');
+                    }
+
+                    dodrozData.forEach((d, idx) => {
+                        const lbl = labelBase + (dodrozData.length > 1 ? ` (частка ${idx+1})` : '');
+                        processAmount(d.amount, d.note, d.duty, d.pension, d.tax, lbl, propId + '|d' + idx, d.note || `частка ${idx+1}`);
+                    });
+
+                    lines.push('');
+                });
+
+                document.querySelectorAll('#common-services-container input[data-type="service"]').forEach(chk => {
+                    if (chk.checked) {
+                        const val = parseFloat(document.getElementById(chk.dataset.target)?.value) || 0;
+                        const label = chk.closest('.form-group')?.querySelector('.checkbox-label')?.innerText.trim() || '';
+                        const t = `${label} – ${fmt(val)}`;
+                        lines.push(t);
+                        total += val;
+                        if (val > 0) items.push({ key: chk.id, cat: 'service', title: label, amount: val, text: t, sep: '–' });
+                    }
+                });
+                document.querySelectorAll('#common-services-container input[data-type="custom"]').forEach(chk => {
+                    if (chk.checked) {
+                        const name = document.getElementById(chk.dataset.targetName)?.value.trim() || 'Інший платіж';
+                        const val = parseFloat(document.getElementById(chk.dataset.targetValue)?.value) || 0;
+                        const t = `${name} - ${fmt(val)}`;
+                        lines.push(t);
+                        total += val;
+                        if (val > 0) items.push({ key: chk.id, cat: 'custom', title: name, amount: val, text: t, sep: '-' });
+                    }
+                });
+
+            } else if (currentMode === 'inheritance') {
+                document.querySelectorAll('#inheritanceFixedServices input[data-type="service"]').forEach(chk => {
+                    if (chk.checked) {
+                        const val = parseFloat(document.getElementById(chk.dataset.target)?.value) || 0;
+                        const label = chk.closest('.form-group')?.querySelector('.checkbox-label')?.innerText.trim() || '';
+                        lines.push(`${label} - ${fmt(val)}`);
+                        total += val;
+                    }
+                });
+                document.querySelectorAll('#inheritanceCustomPayments input[data-type="custom"]').forEach(chk => {
+                    if (chk.checked) {
+                        const name = document.getElementById(chk.dataset.targetName)?.value.trim() || 'Інший платіж';
+                        const val = parseFloat(document.getElementById(chk.dataset.targetValue)?.value) || 0;
+                        lines.push(`${name} - ${fmt(val)}`);
+                        total += val;
+                    }
+                });
+                document.querySelectorAll('.inheritance-object').forEach(obj => {
+                    const typeSelect = obj.querySelector('.object-type-select');
+                    const objectType = typeSelect ? typeSelect.value : "об'єкт";
+                    const amountInput = obj.querySelector('.object-amount');
+                    const amount = amountInput ? parseFloat(amountInput.value) || 0 : 0;
+                    const dutyCheck = obj.querySelector('.object-duty');
+                    const taxActive = obj.querySelector('.tax-option.active');
+                    const taxValue = taxActive ? taxActive.dataset.tax : "0";
+                    const comment = obj.querySelector('.object-comment')?.value.trim() || '';
+                    if (comment) lines.push(comment);
+                    if (amount > 0) {
+                        lines.push(`СУМА СПАДЩИНА ${objectType.toUpperCase()}: ${fmt(amount)} грн`);
+                        if (dutyCheck && dutyCheck.checked) {
+                            const duty = amount * 0.01;
+                            lines.push(`1% мито - ${fmt(duty)}`);
+                            total += duty;
+                        }
+                        if (taxValue !== '0') {
+                            const [pdfoRate, milRate] = taxValue.split('_').map(Number);
+                            const pdfo = amount * (pdfoRate / 100);
+                            const pdfoComm = bankCommission(pdfo);
+                            lines.push(`${pdfoRate}% ПДФО - ${fmt(pdfo)} + комісія банка - ${fmt(pdfoComm)}`);
+                            total += pdfo + pdfoComm;
+                            const military = amount * (milRate / 100);
+                            const militaryComm = bankCommission(military);
+                            lines.push(`${milRate}% Військовий збір - ${fmt(military)} + комісія банка - ${fmt(militaryComm)}`);
+                            total += military + militaryComm;
+                        }
+                    } else {
+                        lines.push(`СУМА СПАДЩИНА ${objectType.toUpperCase()}:`);
+                    }
+                    obj.querySelectorAll('.certificate-row').forEach(certRow => {
+                        const chk = certRow.querySelector('.cert-checkbox');
+                        if (chk && chk.checked) {
+                            const qty = parseFloat(certRow.querySelector('.cert-qty')?.value) || 0;
+                            const price = parseFloat(certRow.querySelector('.cert-price')?.value) || 0;
+                            const totalCert = qty * price;
+                            const label = certRow.querySelector('strong')?.innerText || 'Свідоцтво';
+                            lines.push(`${label} - ${qty} шт. по ${fmt(price)} = ${fmt(totalCert)}`);
+                            total += totalCert;
+                        }
+                    });
+                    lines.push('');
+                });
+            }
+
+            exactTotal = total;
+            const roundedTotal = Math.round(total / 50) * 50;
+            totalSpan.textContent = `${fmt(roundedTotal)} грн`;
+            const exactStr = fmt2(total);
+            exactSumSpan.textContent = exactStr;
+            if (exactSumSpanMobile) exactSumSpanMobile.textContent = exactStr;
+
+            calculationTextCache = lines.join('\n').trim();
+            splitData = { items, infoLines, total, roundedTotal, mode: currentMode };
+            if (splitOverlay && splitOverlay.classList.contains('open')) renderSplit();
+            updateSplitBtnVisibility();
+            window.dispatchEvent(new CustomEvent('calc:update', { detail: { text: getFullCalculationText(), rounded: roundedTotal, exact: total, mode: currentMode } }));
+        }
+
+        function scheduleUpdate() {
+            if (updateTimer) clearTimeout(updateTimer);
+            updateTimer = setTimeout(() => computeTotalAndText(), 120);
+        }
+
+        // ---------- КОПІЮВАННЯ ----------
+        function showNotif(text) {
+            copyNotifText.textContent = text || 'Розрахунок скопійовано в буфер обміну!';
+            copyNotification.classList.add('show');
+            setTimeout(() => copyNotification.classList.remove('show'), 2000);
+        }
+        function copyCalculation(textToCopy, msg) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(textToCopy).then(() => showNotif(msg)).catch(() => fallbackCopy(textToCopy, msg));
+            } else {
+                fallbackCopy(textToCopy, msg);
+            }
+        }
+        function fallbackCopy(text, msg) {
+            const ta = document.createElement('textarea');
+            ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+            document.body.appendChild(ta); ta.select();
+            try { document.execCommand('copy'); showNotif(msg); } catch(e) { alert('Не вдалося скопіювати'); }
+            document.body.removeChild(ta);
+        }
+
+        function getFullCalculationText() {
+            const finalTotal = totalSpan.textContent;
+            return calculationTextCache + `\n\nЗагальна сума: ${finalTotal}`;
+        }
+        function getExactCalculationText() {
+            const finalTotal = `${fmt2(exactTotal)} грн`;
+            return calculationTextCache + `\n\nЗагальна сума (точна): ${finalTotal}`;
+        }
+
+        // =========================================================
+        // ---------- РОЗПОДІЛ ВИТРАТ МІЖ СТОРОНАМИ ----------
+        // =========================================================
+        const splitBtn = document.getElementById('splitBtn');
+        const splitBody = document.getElementById('splitBody');
+        const splitCenterHead = document.getElementById('splitCenterHead');
+        const quickSeller = document.getElementById('quickSeller');
+        const quickBuyer = document.getElementById('quickBuyer');
+        const round50 = n => Math.round(n / 50) * 50;
+
+        function partyNames() {
+            return splitData.mode === 'donation'
+                ? { s: 'Дарувальник', b: 'Обдаровуваний', S: 'ДАРУВАЛЬНИК', B: 'ОБДАРОВУВАНИЙ' }
+                : { s: 'Продавець', b: 'Покупець', S: 'ПРОДАВЕЦЬ', B: 'ПОКУПЕЦЬ' };
+        }
+
+        function updateSplitBtnVisibility() {
+            if (splitBtn) splitBtn.hidden = (currentMode === 'inheritance');
+        }
+
+        // Частки: { s, b } або null (не розподілено)
+        function getShares(item) {
+            const st = splitState[item.key];
+            if (!st) return null;
+            let s;
+            if (st.mode === 'seller') s = item.amount;
+            else if (st.mode === 'buyer') s = 0;
+            else if (st.mode === 'half') s = item.amount / 2;
+            else s = Math.min(Math.max(st.s || 0, 0), item.amount);
+            return { s, b: item.amount - s };
+        }
+
+        function computeSplitTotals() {
+            let s = 0, b = 0, un = 0;
+            splitData.items.forEach(it => {
+                const sh = getShares(it);
+                if (!sh) un += it.amount; else { s += sh.s; b += sh.b; }
+            });
+            // Заокруглення як у загальній сумі (до 50 грн), щоб частки сходилися з загальною сумою
+            const total = splitData.roundedTotal;
+            let sR, bR;
+            if (un < 0.5) {
+                if (s < 0.5) { sR = 0; bR = total; }
+                else if (b < 0.5) { sR = total; bR = 0; }
+                else { sR = round50(s); bR = total - sR; }
+            } else {
+                sR = round50(s); bR = round50(b);
+            }
+            return { s, b, un, sR, bR, total };
+        }
+
+        function itemDisplayName(it) {
+            const multiObj = new Set(splitData.items.filter(i => i.obj).map(i => i.obj + '|' + (i.key.split('|')[1]))).size > 1;
+            let name = it.title;
+            if (it.obj && multiObj) name += ` (${it.obj}${it.sub ? ', ' + it.sub : ''})`;
+            return name;
+        }
+
+        function partyLine(it, share) {
+            if (Math.abs(share - it.amount) < 0.005) {
+                // повна сума — додаємо об'єкт, якщо об'єктів кілька
+                const name = itemDisplayName(it);
+                if (name === it.title) return it.text;
+                return it.text.startsWith(it.title) ? name + it.text.slice(it.title.length) : `${name} - ${fmt(it.amount)}`;
+            }
+            const half = Math.abs(share * 2 - it.amount) < 0.005;
+            const sep = it.sep || '-';
+            return `${itemDisplayName(it)} ${sep} ${fmt(share)} (${half ? '½' : 'частина'} від ${fmt(it.amount)})`;
+        }
+
+        function buildPartyBlock(side, withInfo) {
+            const n = partyNames();
+            const t = computeSplitTotals();
+            const out = [];
+            out.push(`${side === 's' ? n.S : n.B} сплачує:`);
+            if (withInfo && splitData.infoLines.length) { splitData.infoLines.forEach(l => out.push(l)); out.push(''); }
+            let any = false;
+            splitData.items.forEach(it => {
+                const sh = getShares(it);
+                if (!sh) return;
+                const v = side === 's' ? sh.s : sh.b;
+                if (v < 0.005) return;
+                out.push(partyLine(it, v));
+                any = true;
+            });
+            if (!any) out.push('— нічого не призначено —');
+            out.push('');
+            out.push(`Разом ${side === 's' ? n.s.toLowerCase() : n.b.toLowerCase()}: ${fmt(side === 's' ? t.sR : t.bR)} грн`);
+            return out.join('\n');
+        }
+
+        function buildCombinedText() {
+            const t = computeSplitTotals();
+            const parts = [getFullCalculationText(), '', '━━━━━━━━━━━━━━━━━━━━', 'РОЗПОДІЛ ВИТРАТ МІЖ СТОРОНАМИ', ''];
+            parts.push(buildPartyBlock('s', false));
+            parts.push('');
+            parts.push(buildPartyBlock('b', false));
+            if (t.un >= 0.5) { parts.push(''); parts.push(`Не розподілено: ${fmt(t.un)} грн`); }
+            return parts.join('\n');
+        }
+
+        // ---------- рендер ----------
+        function quickBtn(label, icon, onClick, extraClass) {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'quick-btn' + (extraClass ? ' ' + extraClass : '');
+            b.innerHTML = (icon ? `<i class="fas fa-${icon}"></i> ` : '') + label;
+            b.addEventListener('click', onClick);
+            return b;
+        }
+
+        function assignWhere(pred, mode) {
+            let n = 0;
+            splitData.items.forEach(it => { if (pred(it)) { if (mode) splitState[it.key] = { mode }; else delete splitState[it.key]; n++; } });
+            if (!n) showNotif('Таких витрат у розрахунку немає');
+            refreshSplitValues(true);
+        }
+
+        function buildQuickButtons() {
+            const items = splitData.items;
+            const objs = [...new Set(items.filter(i => i.cat === 'duty').map(i => i.obj + '|' + i.key.split('|')[1]))];
+            const dutyItems = items.filter(i => i.cat === 'duty');
+            [[quickSeller, 'seller'], [quickBuyer, 'buyer']].forEach(([box, side]) => {
+                box.innerHTML = '';
+                if (items.some(i => i.cat === 'tax')) box.appendChild(quickBtn('Податки (ПДФО + ВЗ)', 'percent', () => assignWhere(i => i.cat === 'tax', side)));
+                if (dutyItems.length) {
+                    box.appendChild(quickBtn(dutyItems.length > 1 ? '1% мито (усі об\'єкти)' : '1% мито', 'receipt', () => assignWhere(i => i.cat === 'duty', side)));
+                    if (dutyItems.length > 1) {
+                        dutyItems.forEach(d => {
+                            const lbl = `мито: ${d.obj}${d.sub ? ' (' + d.sub + ')' : ''}`;
+                            box.appendChild(quickBtn(lbl, null, () => assignWhere(i => i.key === d.key, side)));
+                        });
+                    }
+                }
+                if (items.some(i => i.cat === 'pf')) box.appendChild(quickBtn('1% збір до ПФ', 'piggy-bank', () => assignWhere(i => i.cat === 'pf', side)));
+                box.appendChild(quickBtn('Решту', 'arrow-' + (side === 'seller' ? 'left' : 'right'), () => assignWhere(i => !splitState[i.key], side)));
+                box.appendChild(quickBtn('Все', 'check-double', () => assignWhere(() => true, side)));
+            });
+
+            splitCenterHead.innerHTML = '';
+            splitData.infoLines.forEach(l => {
+                const d = document.createElement('div'); d.className = 'info-line'; d.textContent = l; splitCenterHead.appendChild(d);
+            });
+            const qb = document.createElement('div'); qb.className = 'quick-btns';
+            qb.appendChild(quickBtn('Решту порівну', 'balance-scale', () => assignWhere(i => !splitState[i.key], 'half')));
+            qb.appendChild(quickBtn('Все порівну', 'equals', () => assignWhere(() => true, 'half')));
+            qb.appendChild(quickBtn('Скинути', 'undo', () => assignWhere(() => true, null), 'clear'));
+            splitCenterHead.appendChild(qb);
+        }
+
+        function setFieldDisplay(input, v, assigned) {
+            if (document.activeElement === input) return;
+            if (!assigned || v < 0.005) { input.value = ''; input.classList.remove('filled'); }
+            else { input.value = NumberFormat.formatDisplay(String(Math.round(v * 100) / 100)); input.classList.add('filled'); }
+        }
+
+        function refreshRow(row) {
+            const it = splitData.items.find(i => i.key === row.dataset.key);
+            if (!it) return;
+            const sh = getShares(it);
+            const st = splitState[it.key];
+            setFieldDisplay(row.querySelector('.side-cell.seller input'), sh ? sh.s : 0, !!sh);
+            setFieldDisplay(row.querySelector('.side-cell.buyer input'), sh ? sh.b : 0, !!sh);
+            row.querySelector('.side-cell.seller .take-btn').classList.toggle('on', !!st && st.mode === 'seller');
+            row.querySelector('.side-cell.buyer .take-btn').classList.toggle('on', !!st && st.mode === 'buyer');
+            row.querySelector('.half-btn').classList.toggle('on', !!st && st.mode === 'half');
+            const card = row.querySelector('.item-card');
+            card.classList.toggle('assigned', !!sh);
+            card.classList.toggle('unassigned', !sh);
+            card.querySelector('.b-s').style.width = sh ? (sh.s / it.amount * 100) + '%' : '0';
+            card.querySelector('.b-b').style.width = sh ? (sh.b / it.amount * 100) + '%' : '0';
+        }
+
+        let lastSums = { s: null, b: null };
+        function refreshSummary(flash) {
+            const t = computeSplitTotals();
+            document.getElementById('sumSellerVal').textContent = fmt(t.sR) + ' грн';
+            document.getElementById('sumBuyerVal').textContent = fmt(t.bR) + ' грн';
+            document.getElementById('sumTotalVal').textContent = fmt(t.total) + ' грн';
+            const tot = splitData.total || 1;
+            document.getElementById('spSeller').style.width = (t.s / tot * 100) + '%';
+            document.getElementById('spBuyer').style.width = (t.b / tot * 100) + '%';
+            const un = document.getElementById('splitUnassigned');
+            if (!splitData.items.length) { un.textContent = ''; un.className = 'split-unassigned'; }
+            else if (t.un >= 0.5) { un.innerHTML = `<i class="fas fa-hourglass-half"></i> Ще не розподілено: <b>${fmt(t.un)} грн</b>`; un.className = 'split-unassigned'; }
+            else { un.innerHTML = '<i class="fas fa-check-circle"></i> Усі витрати розподілено'; un.className = 'split-unassigned done'; }
+            if (flash) {
+                if (lastSums.s !== null && lastSums.s !== t.sR) pulse('sumSeller');
+                if (lastSums.b !== null && lastSums.b !== t.bR) pulse('sumBuyer');
+            }
+            lastSums = { s: t.sR, b: t.bR };
+        }
+        function pulse(id) {
+            const el = document.getElementById(id);
+            el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+        }
+
+        function refreshSplitValues(flash) {
+            splitBody.querySelectorAll('.split-row').forEach(refreshRow);
+            refreshSummary(flash);
+        }
+
+        function renderSplit() {
+            const n = partyNames();
+            document.querySelectorAll('.party-s').forEach(e => e.textContent = n.s);
+            document.querySelectorAll('.party-b').forEach(e => e.textContent = n.b);
+            // прибираємо стан для витрат, яких уже немає
+            Object.keys(splitState).forEach(k => { if (!splitData.items.some(i => i.key === k)) delete splitState[k]; });
+
+            // якщо фокус у полі — не перебудовуємо, лише оновлюємо значення
+            const focused = document.activeElement && splitBody.contains(document.activeElement);
+            const sameKeys = splitBody.dataset.keys === splitData.items.map(i => i.key + ':' + i.amount).join(',');
+            if (focused && sameKeys) { refreshSplitValues(false); return; }
+
+            buildQuickButtons();
+            splitBody.innerHTML = '';
+            splitBody.dataset.keys = splitData.items.map(i => i.key + ':' + i.amount).join(',');
+            if (!splitData.items.length) {
+                splitBody.innerHTML = '<div class="split-empty"><i class="fas fa-info-circle"></i> Немає витрат для розподілу. Введіть суму або оберіть послуги в калькуляторі.</div>';
+                refreshSummary(false);
+                return;
+            }
+            let lastGroup = null;
+            splitData.items.forEach((it, idx) => {
+                const group = it.obj ? `Платежі за об'єкт: ${it.obj}${it.sub ? ' — ' + it.sub : ''}` : 'Нотаріальні послуги та інші платежі';
+                if (group !== lastGroup) {
+                    const g = document.createElement('div'); g.className = 'split-group-title'; g.textContent = group;
+                    splitBody.appendChild(g); lastGroup = group;
+                }
+                const row = document.createElement('div');
+                row.className = 'split-row';
+                row.dataset.key = it.key;
+                row.style.animationDelay = Math.min(idx * 25, 400) + 'ms';
+                row.innerHTML = `
+                    <div class="side-cell seller" data-side="seller">
+                        <button type="button" class="take-btn" title="Вся сума — ${n.s.toLowerCase()}"><i class="fas fa-arrow-left"></i></button>
+                        <input type="text" inputmode="decimal" autocomplete="off" placeholder="—" aria-label="${n.s}: сума">
+                    </div>
+                    <div class="item-card" draggable="true" title="Перетягніть ліворуч або праворуч">
+                        <div>
+                            <div class="ic-title"></div>
+                            <div class="ic-sub"></div>
+                        </div>
+                        <button type="button" class="half-btn" title="Поділити порівну між сторонами"><i class="fas fa-balance-scale"></i> порівну</button>
+                        <div class="ic-right">
+                            <div class="ic-amount">${fmt(it.amount)} грн</div>
+                        </div>
+                        <div class="ic-bar"><span class="b-s"></span><span class="b-b"></span></div>
+                    </div>
+                    <div class="side-cell buyer" data-side="buyer">
+                        <button type="button" class="take-btn" title="Вся сума — ${n.b.toLowerCase()}"><i class="fas fa-arrow-right"></i></button>
+                        <input type="text" inputmode="decimal" autocomplete="off" placeholder="—" aria-label="${n.b}: сума">
+                    </div>`;
+                row.querySelector('.ic-title').textContent = it.title;
+                row.querySelector('.ic-sub').textContent = it.note || '';
+                splitBody.appendChild(row);
+
+                const toggle = (mode) => {
+                    const st = splitState[it.key];
+                    if (st && st.mode === mode) delete splitState[it.key]; else splitState[it.key] = { mode };
+                    refreshRow(row); refreshSummary(true);
+                };
+                row.querySelector('.side-cell.seller .take-btn').addEventListener('click', () => toggle('seller'));
+                row.querySelector('.side-cell.buyer .take-btn').addEventListener('click', () => toggle('buyer'));
+                row.querySelector('.half-btn').addEventListener('click', () => toggle('half'));
+
+                ['seller', 'buyer'].forEach(side => {
+                    const inp = row.querySelector(`.side-cell.${side} input`);
+                    inp.addEventListener('input', () => {
+                        const disp = inp.value;
+                        const raw = NumberFormat.toRaw(disp);
+                        inp.value = raw === '' ? '' : NumberFormat.formatDisplay(raw);
+                        if (raw === '' || raw === '.') { delete splitState[it.key]; }
+                        else {
+                            let v = Math.min(parseFloat(raw) || 0, it.amount);
+                            if ((parseFloat(raw) || 0) > it.amount) inp.value = NumberFormat.formatDisplay(String(Math.round(it.amount * 100) / 100));
+                            splitState[it.key] = { mode: 'custom', s: side === 'seller' ? v : it.amount - v };
+                        }
+                        inp.classList.toggle('filled', raw !== '' && parseFloat(raw) > 0);
+                        // оновлюємо протилежне поле та підсумки
+                        const other = row.querySelector(`.side-cell.${side === 'seller' ? 'buyer' : 'seller'} input`);
+                        const sh = getShares(it);
+                        setFieldDisplay(other, sh ? (side === 'seller' ? sh.b : sh.s) : 0, !!sh);
+                        const card = row.querySelector('.item-card');
+                        card.querySelector('.b-s').style.width = sh ? (sh.s / it.amount * 100) + '%' : '0';
+                        card.querySelector('.b-b').style.width = sh ? (sh.b / it.amount * 100) + '%' : '0';
+                        card.classList.toggle('assigned', !!sh); card.classList.toggle('unassigned', !sh);
+                        row.querySelectorAll('.take-btn, .half-btn').forEach(b => b.classList.remove('on'));
+                        refreshSummary(true);
+                    });
+                    inp.addEventListener('blur', () => refreshRow(row));
+                    inp.addEventListener('keydown', e => { if (e.key === 'Enter') inp.blur(); });
+                });
+
+                // drag & drop: перетягнути картку до сторони
+                const card = row.querySelector('.item-card');
+                card.addEventListener('dragstart', e => { card.classList.add('dragging'); e.dataTransfer.setData('text/plain', it.key); e.dataTransfer.effectAllowed = 'move'; });
+                card.addEventListener('dragend', () => card.classList.remove('dragging'));
+            });
+            refreshSplitValues(false);
+        }
+
+        // drop-зони: будь-яка клітинка сторони або заголовок сторони
+        if (splitOverlay) {
+            splitOverlay.addEventListener('dragover', e => {
+                const zone = e.target.closest('.side-cell, .side-head');
+                splitOverlay.querySelectorAll('.drop-hover').forEach(z => z !== zone && z.classList.remove('drop-hover'));
+                if (zone) { e.preventDefault(); zone.classList.add('drop-hover'); }
+            });
+            splitOverlay.addEventListener('dragleave', e => {
+                const zone = e.target.closest('.side-cell, .side-head');
+                if (zone && !zone.contains(e.relatedTarget)) zone.classList.remove('drop-hover');
+            });
+            splitOverlay.addEventListener('drop', e => {
+                const zone = e.target.closest('.side-cell, .side-head');
+                splitOverlay.querySelectorAll('.drop-hover').forEach(z => z.classList.remove('drop-hover'));
+                if (!zone) return;
+                e.preventDefault();
+                const key = e.dataTransfer.getData('text/plain');
+                if (!splitData.items.some(i => i.key === key)) return;
+                splitState[key] = { mode: zone.classList.contains('seller') ? 'seller' : 'buyer' };
+                refreshSplitValues(true);
+            });
+        }
+
+        function openSplit() {
+            computeTotalAndText();
+            lastSums = { s: null, b: null };
+            splitBody.dataset.keys = '';
+            renderSplit();
+            splitOverlay.classList.add('open');
+        }
+        function closeSplit() { splitOverlay.classList.remove('open'); }
+
+        if (splitBtn) splitBtn.addEventListener('click', openSplit);
+        document.getElementById('splitCloseBtn').addEventListener('click', closeSplit);
+        splitOverlay.addEventListener('click', e => { if (e.target === splitOverlay) closeSplit(); });
+
+        document.getElementById('sumSeller').addEventListener('click', () => {
+            copyCalculation(buildPartyBlock('s', true), `Розрахунок для сторони «${partyNames().s}» скопійовано!`);
+        });
+        document.getElementById('sumBuyer').addEventListener('click', () => {
+            copyCalculation(buildPartyBlock('b', true), `Розрахунок для сторони «${partyNames().b}» скопійовано!`);
+        });
+        document.getElementById('sumTotal').addEventListener('click', () => {
+            copyCalculation(getFullCalculationText(), 'Загальний розрахунок скопійовано!');
+        });
+        function openTextPreview(text, title) {
+            previewModalBody.textContent = text;
+            document.getElementById('previewTitle').textContent = title || '';
+            previewOverlay.classList.add('open');
+        }
+        document.getElementById('sumCombined').addEventListener('click', () => {
+            openTextPreview(buildCombinedText(), 'Загальна сума + окремо для сторін');
+        });
+        document.getElementById('previewSeller').addEventListener('click', () => {
+            openTextPreview(buildPartyBlock('s', true), 'Розрахунок: ' + partyNames().s);
+        });
+        document.getElementById('previewBuyer').addEventListener('click', () => {
+            openTextPreview(buildPartyBlock('b', true), 'Розрахунок: ' + partyNames().b);
+        });
+
+        // ---------- РЕЖИМИ ----------
+        function setActiveMode(mode) {
+            currentMode = mode;
+            document.querySelectorAll('.mode-btn').forEach(btn => {
+                if (btn.dataset.mode === mode) btn.classList.add('active');
+                else btn.classList.remove('active');
+            });
+            if (mode === 'sale' || mode === 'donation') {
+                saleDonationDiv.style.display = 'block';
+                inheritanceDiv.style.display = 'none';
+                generatePropertySections(mode);
+                generateCommonServices(mode);
+            } else if (mode === 'inheritance') {
+                saleDonationDiv.style.display = 'none';
+                inheritanceDiv.style.display = 'block';
+                generateInheritanceUI();
+                inheritanceCollapsible.classList.remove('open');
+                inheritanceToggleBtn.classList.add('collapsed');
+                toggleIcon.className = 'fas fa-chevron-right';
+            }
+            scheduleUpdate();
+        }
+
+        // ---------- ПОДІЇ ----------
+        document.getElementById('modeSaleBtn').addEventListener('click', () => setActiveMode('sale'));
+        document.getElementById('modeDonationBtn').addEventListener('click', () => setActiveMode('donation'));
+        document.getElementById('modeInheritanceBtn').addEventListener('click', () => setActiveMode('inheritance'));
+
+        propertyTypeSelect.addEventListener('change', () => {
+            if (currentMode !== 'inheritance') {
+                generatePropertySections(currentMode);
+                generateCommonServices(currentMode);
+                scheduleUpdate();
+            }
+        });
+
+        addInheritanceBtn.addEventListener('click', () => addInheritanceObject(true));
+
+        form.addEventListener('input', (e) => {
+            if (e.target.closest('.tax-option')) return;
+            scheduleUpdate();
+        });
+
+        copyArea.addEventListener('click', () => copyCalculation(getFullCalculationText()));
+
+        function bindExact(el) { if (el) el.addEventListener('click', () => copyCalculation(getExactCalculationText())); }
+        bindExact(document.getElementById('exactSumBtn'));
+        bindExact(document.getElementById('exactSumBtnMobile'));
+
+        // Preview modal
+        const previewOverlay = document.getElementById('previewOverlay');
+        const previewModalBody = document.getElementById('previewModalBody');
+        const previewCloseBtn = document.getElementById('previewCloseBtn');
+
+        function openPreview() {
+            const fullText = getFullCalculationText();
+            previewModalBody.textContent = fullText || 'Немає даних для відображення.';
+            document.getElementById('previewTitle').textContent = '';
+            previewOverlay.classList.add('open');
+        }
+        document.getElementById('previewBtn').addEventListener('click', openPreview);
+        const mobPrev = document.getElementById('previewBtnMobile');
+        if (mobPrev) mobPrev.addEventListener('click', openPreview);
+
+        previewCloseBtn.addEventListener('click', () => previewOverlay.classList.remove('open'));
+        previewOverlay.addEventListener('click', (e) => {
+            if (e.target === previewOverlay) previewOverlay.classList.remove('open');
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key !== 'Escape') return;
+            if (previewOverlay.classList.contains('open')) {
+                previewOverlay.classList.remove('open');
+            } else if (splitOverlay.classList.contains('open')) {
+                closeSplit();
+            }
+        });
+
+        document.getElementById('previewCopyBtn').addEventListener('click', () => {
+            const text = previewModalBody.textContent;
+            if (text && text !== 'Немає даних для відображення.') copyCalculation(text);
+            else showNotif('Немає даних для копіювання');
+        });
+
+        inheritanceToggleBtn.addEventListener('click', () => {
+            const isOpen = inheritanceCollapsible.classList.contains('open');
+            if (isOpen) {
+                inheritanceCollapsible.classList.remove('open');
+                inheritanceToggleBtn.classList.add('collapsed');
+                toggleIcon.className = 'fas fa-chevron-right';
+            } else {
+                inheritanceCollapsible.classList.add('open');
+                inheritanceToggleBtn.classList.remove('collapsed');
+                toggleIcon.className = 'fas fa-chevron-down';
+            }
+        });
+
+        clearNoteBtn.addEventListener('click', () => {
+            noteBackup = noteTextarea.value;
+            noteTextarea.value = '';
+            scheduleUpdate();
+        });
+        undoNoteBtn.addEventListener('click', () => {
+            if (noteBackup !== undefined) {
+                noteTextarea.value = noteBackup;
+                scheduleUpdate();
+            }
+        });
+
+        // Ініціалізація
+        setActiveMode('sale');
+    })();
+    });
+</script>
+
+<script>
+/* заміна іконок Font Awesome на інший набір (працює і для елементів, створених пізніше) */
+(function () {
+    const MAP = {"arrow-left": "arrow-left-line", "arrow-right": "arrow-right-line", "balance-scale": "scales-3-line", "building": "building-4-line", "calculator": "calculator-line", "check-circle": "checkbox-circle-fill", "chevron-down": "arrow-down-s-line", "chevron-right": "arrow-right-s-line", "coins": "coins-line", "comment": "chat-3-line", "copy": "file-copy-line", "eye": "eye-line", "gift": "gift-line", "hand-holding-usd": "hand-coin-line", "hourglass-half": "hourglass-line", "info-circle": "information-line", "layer-group": "stack-line", "list-ul": "list-check", "money-bill-wave": "wallet-3-line", "moon": "moon-line", "pen-alt": "edit-2-line", "people-arrows": "arrow-left-right-line", "percent": "percent-line", "piggy-bank": "safe-2-line", "plus-circle": "add-circle-line", "receipt": "bill-line", "sun": "sun-line", "tag": "price-tag-3-line", "times": "close-line", "trash-alt": "delete-bin-6-line", "tree": "plant-line", "undo-alt": "arrow-go-back-line", "undo": "arrow-go-back-line", "user-check": "user-follow-line", "user-tag": "user-star-line", "file-signature": "quill-pen-line", "search-dollar": "search-eye-line", "file-alt": "file-text-line", "handshake": "shake-hands-line", "signature": "ball-pen-line", "child": "parent-line", "file-invoice": "file-list-3-line", "equals": "scales-3-line", "check-double": "check-double-line"}, KIND = 'ri';
+    function conv(el) {
+        const fa = [...el.classList].find(c => c.startsWith('fa-') && MAP[c.slice(3)]);
+        if (!fa) return;
+        const keep = [...el.classList].filter(c => !/^fa[srb]?$/.test(c) && !c.startsWith('fa-'));
+        const name = MAP[fa.slice(3)];
+        el.className = '';
+        if (KIND === 'bi') el.classList.add('bi', 'bi-' + name); else el.classList.add('ri-' + name);
+        keep.forEach(c => el.classList.add(c));
+    }
+    function scan(root) {
+        if (root.matches && root.matches('i[class*="fa-"]')) conv(root);
+        root.querySelectorAll && root.querySelectorAll('i[class*="fa-"]').forEach(conv);
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+        scan(document);
+        new MutationObserver(ms => ms.forEach(m => {
+            m.addedNodes.forEach(n => n.nodeType === 1 && scan(n));
+            if (m.type === 'attributes' && m.target.tagName === 'I') conv(m.target);
+        })).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+    });
+})();
+</script>
+
+<script>
+/* ===== DESIGN VARIANT — панель «Розрахунок наживо», індикатор режимів, хвилі ===== */
+(function () {
+    const fmt = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+    document.addEventListener('DOMContentLoaded', () => {
+        // ---- розкладка з бічною панеллю ----
+        const main = document.querySelector('.main-container');
+        const layout = document.createElement('div');
+        layout.className = 'app-layout';
+        main.parentNode.insertBefore(layout, main);
+        layout.appendChild(main);
+
+        const aside = document.createElement('aside');
+        aside.className = 'live-panel';
+        aside.innerHTML = `
+            <div class="lp-head"><span class="lp-dot"></span> Розрахунок наживо</div>
+            <div class="lp-total"><span id="lpTotal">0</span> <span class="lp-cur">грн</span></div>
+            <div class="lp-exact">точна сума: <span id="lpExact">0,00</span> грн</div>
+            <div class="lp-actions">
+                <button type="button" class="lp-btn primary" data-proxy="copy-area"><i class="fas fa-copy"></i> Скопіювати розрахунок</button>
+                <button type="button" class="lp-btn" data-proxy="previewBtn"><i class="fas fa-eye"></i> Перегляд</button>
+                <button type="button" class="lp-btn split" data-proxy="splitBtn"><i class="fas fa-people-arrows"></i> Розділити</button>
+            </div>
+            <div class="lp-text" id="lpText"></div>`;
+        layout.appendChild(aside);
+        aside.querySelectorAll('[data-proxy]').forEach(b =>
+            b.addEventListener('click', () => document.getElementById(b.dataset.proxy)?.click()));
+
+        const lpTotal = aside.querySelector('#lpTotal');
+        const lpTotalWrap = aside.querySelector('.lp-total');
+        const lpExact = aside.querySelector('#lpExact');
+        const lpText = aside.querySelector('#lpText');
+        const lpSplit = aside.querySelector('.lp-btn.split');
+        const chip = document.getElementById('copy-area');
+
+        let cur = 0, target = 0, raf;
+        function animateTo(t) {
+            const from = cur, start = performance.now(), dur = 600;
+            target = t;
+            cancelAnimationFrame(raf);
+            const step = now => {
+                const k = Math.min(1, (now - start) / dur);
+                const e = 1 - Math.pow(1 - k, 3);
+                cur = from + (t - from) * e;
+                lpTotal.textContent = fmt(cur);
+                if (k < 1) raf = requestAnimationFrame(step); else cur = t;
+            };
+            raf = requestAnimationFrame(step);
+        }
+        function bump(el) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
+
+        let lastText = null;
+        window.addEventListener('calc:update', e => {
+            const d = e.detail;
+            if (Math.round(d.rounded) !== Math.round(target)) {
+                animateTo(d.rounded);
+                bump(lpTotalWrap);
+                if (chip) bump(chip);
+            }
+            lpExact.textContent = Number(d.exact).toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+            lpSplit.hidden = d.mode === 'inheritance';
+            const body = (d.text || '').replace(/\n*Загальна сума:.*$/s, '').trim();
+            if (body === lastText) return;
+            lastText = body;
+            if (!body) {
+                lpText.innerHTML = '<div class="lp-empty"><i class="fas fa-calculator"></i>Введіть суму або оберіть послуги —<br>розрахунок з\'явиться тут</div>';
+                return;
+            }
+            let i = 0;
+            lpText.innerHTML = body.split('\n').map(line => {
+                const t = line.trim();
+                if (!t) return '';
+                const delay = `style="animation-delay:${Math.min(i++ * 18, 300)}ms"`;
+                if (/^СУМА /.test(t)) return `<div class="lp-headline" ${delay}>${esc(t)}</div>`;
+                const m = t.match(/^(.*?)\s[-–]\s(\d[\d\s]*)(.*)$/);
+                if (m) {
+                    const extra = m[3] ? `<small style="display:block;color:var(--text-soft);font-weight:500;text-align:right">${esc(m[3].replace(/^\s*\+\s*/, '+ '))}</small>` : '';
+                    return `<div class="lp-row" ${delay}><span>${esc(m[1])}</span><b>${esc(m[2].trim())}${extra}</b></div>`;
+                }
+                return `<div class="lp-note" ${delay}>${esc(t)}</div>`;
+            }).join('');
+        });
+
+        // ---- анімований індикатор режиму ----
+        const ms = document.querySelector('.mode-switch');
+        if (ms) {
+            const ind = document.createElement('span');
+            ind.className = 'mode-indicator';
+            ms.prepend(ind);
+            const place = () => {
+                const a = ms.querySelector('.mode-btn.active');
+                if (!a) return;
+                ind.style.setProperty('--ix', a.offsetLeft + 'px');
+                ind.style.setProperty('--iy', a.offsetTop + 'px');
+                ind.style.setProperty('--iw', a.offsetWidth + 'px');
+                ind.style.setProperty('--ih', a.offsetHeight + 'px');
+            };
+            ms.addEventListener('click', () => requestAnimationFrame(place));
+            window.addEventListener('resize', place);
+            ind.style.transition = 'none';
+            place();
+            requestAnimationFrame(() => requestAnimationFrame(() => { ind.style.transition = ''; }));
+            document.fonts && document.fonts.ready.then(place);
+        }
+
+        // ---- хвиля від натискання ----
+        document.addEventListener('pointerdown', e => {
+            const t = e.target.closest('.btn, .mode-btn, .tax-option, .lp-btn, .quick-btn, .half-btn, .add-object-btn, .btn-add-dodroz');
+            if (!t) return;
+            const r = t.getBoundingClientRect();
+            const size = Math.max(r.width, r.height);
+            const s = document.createElement('span');
+            s.className = 'ripple';
+            s.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX - r.left - size / 2}px;top:${e.clientY - r.top - size / 2}px`;
+            t.appendChild(s);
+            setTimeout(() => s.remove(), 650);
+        });
+    });
+})();
+</script>
+</body>
+</html>
