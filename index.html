@@ -996,6 +996,9 @@
             font-size: 0.86rem;
         }
 
+        .btn-party-preview.seller:hover { border-color: var(--seller); color: var(--seller); }
+        .btn-party-preview.buyer:hover { border-color: var(--buyer); color: var(--buyer); }
+        .preview-title { font-weight: 700; font-size: 0.95rem; display: flex; align-items: center; gap: 8px; margin-left: 12px; flex: 1; }
         .split-progress {
             margin: 6px 24px 4px;
             height: 10px;
@@ -1318,6 +1321,7 @@
     <div class="preview-modal">
         <div class="preview-modal-header">
             <button class="btn btn-primary" id="previewCopyBtn"><i class="fas fa-copy"></i> Скопіювати</button>
+            <span class="preview-title" id="previewTitle"></span>
             <button class="preview-close-btn" id="previewCloseBtn" aria-label="Закрити">&times;</button>
         </div>
         <div class="preview-modal-body" id="previewModalBody"></div>
@@ -1332,11 +1336,16 @@
             <button class="preview-close-btn" id="splitCloseBtn" aria-label="Закрити" style="background:transparent;border:none;font-size:1.6rem;color:var(--text-muted);cursor:pointer;">&times;</button>
         </div>
         <div class="split-summary">
+            <div>
             <button type="button" class="sum-card seller" id="sumSeller" title="Скопіювати розрахунок для сторони">
                 <div class="sc-label"><i class="fas fa-user-tag"></i> <span class="party-s">Продавець</span></div>
                 <div class="sc-value" id="sumSellerVal">0 грн</div>
                 <div class="sc-hint"><i class="fas fa-copy"></i> натисніть, щоб скопіювати</div>
             </button>
+            <button type="button" class="btn btn-ghost btn-combined btn-party-preview seller" id="previewSeller">
+                <i class="fas fa-eye"></i> Перегляд: <span class="party-s">Продавець</span>
+            </button>
+            </div>
             <div>
                 <button type="button" class="sum-card total" id="sumTotal" title="Скопіювати загальний розрахунок">
                     <div class="sc-label"><i class="fas fa-calculator"></i> Загальна сума</div>
@@ -1347,11 +1356,16 @@
                     <i class="fas fa-layer-group"></i> Загальна сума + окремо для сторін
                 </button>
             </div>
+            <div>
             <button type="button" class="sum-card buyer" id="sumBuyer" title="Скопіювати розрахунок для сторони">
                 <div class="sc-label"><i class="fas fa-user-check"></i> <span class="party-b">Покупець</span></div>
                 <div class="sc-value" id="sumBuyerVal">0 грн</div>
                 <div class="sc-hint"><i class="fas fa-copy"></i> натисніть, щоб скопіювати</div>
             </button>
+            <button type="button" class="btn btn-ghost btn-combined btn-party-preview buyer" id="previewBuyer">
+                <i class="fas fa-eye"></i> Перегляд: <span class="party-b">Покупець</span>
+            </button>
+            </div>
         </div>
         <div class="split-progress"><span class="sp-seller" id="spSeller" style="width:0"></span><span class="sp-rest"></span><span class="sp-buyer" id="spBuyer" style="width:0"></span></div>
         <div class="split-unassigned" id="splitUnassigned"></div>
@@ -2533,9 +2547,19 @@
         document.getElementById('sumTotal').addEventListener('click', () => {
             copyCalculation(getFullCalculationText(), 'Загальний розрахунок скопійовано!');
         });
-        document.getElementById('sumCombined').addEventListener('click', () => {
-            previewModalBody.textContent = buildCombinedText();
+        function openTextPreview(text, title) {
+            previewModalBody.textContent = text;
+            document.getElementById('previewTitle').textContent = title || '';
             previewOverlay.classList.add('open');
+        }
+        document.getElementById('sumCombined').addEventListener('click', () => {
+            openTextPreview(buildCombinedText(), 'Загальна сума + окремо для сторін');
+        });
+        document.getElementById('previewSeller').addEventListener('click', () => {
+            openTextPreview(buildPartyBlock('s', true), 'Розрахунок: ' + partyNames().s);
+        });
+        document.getElementById('previewBuyer').addEventListener('click', () => {
+            openTextPreview(buildPartyBlock('b', true), 'Розрахунок: ' + partyNames().b);
         });
 
         // ---------- РЕЖИМИ ----------
@@ -2595,6 +2619,7 @@
         function openPreview() {
             const fullText = getFullCalculationText();
             previewModalBody.textContent = fullText || 'Немає даних для відображення.';
+            document.getElementById('previewTitle').textContent = '';
             previewOverlay.classList.add('open');
         }
         document.getElementById('previewBtn').addEventListener('click', openPreview);
