@@ -1086,9 +1086,9 @@
 
         .item-card {
             display: grid;
-            grid-template-columns: 1fr auto;
+            grid-template-columns: 1fr auto 1fr;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
             background: var(--surface-2);
             border: 1.5px solid var(--border);
             border-radius: var(--radius);
@@ -1110,19 +1110,25 @@
         .item-card.assigned { border-style: solid; }
         .item-card.unassigned { border-style: dashed; }
         .half-btn {
-            border: 1.5px solid var(--border);
+            border: 2px solid color-mix(in oklab, var(--primary) 45%, var(--border));
             background: var(--surface);
             border-radius: var(--radius-pill);
-            padding: 4px 10px;
-            font-size: 0.74rem; font-weight: 700;
+            padding: 9px 20px;
+            min-width: 128px;
+            font-size: 0.9rem; font-weight: 700;
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            box-shadow: var(--shadow-sm);
             cursor: pointer;
             color: var(--primary);
             transition: all var(--transition);
             font-family: inherit;
             white-space: nowrap;
         }
+        .half-btn:hover { transform: translateY(-1px) scale(1.04); }
+        .half-btn:active { transform: scale(0.96); }
         .half-btn:hover, .half-btn.on { background: var(--primary); border-color: var(--primary); color: var(--primary-fg); }
         .ic-right { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+        .item-card .ic-amount { font-size: 1rem; }
 
         .split-group-title {
             font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px;
@@ -2443,9 +2449,9 @@
                             <div class="ic-title"></div>
                             <div class="ic-sub"></div>
                         </div>
+                        <button type="button" class="half-btn" title="Поділити порівну між сторонами"><i class="fas fa-balance-scale"></i> порівну</button>
                         <div class="ic-right">
                             <div class="ic-amount">${fmt(it.amount)} грн</div>
-                            <button type="button" class="half-btn" title="Поділити порівну"><i class="fas fa-balance-scale"></i> порівну</button>
                         </div>
                         <div class="ic-bar"><span class="b-s"></span><span class="b-b"></span></div>
                     </div>
