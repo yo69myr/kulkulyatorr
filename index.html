@@ -906,6 +906,232 @@
         .note-row textarea { flex: 1; }
 
         /* ==============================
+           SPLIT COSTS (РОЗПОДІЛ ВИТРАТ) — тільки для комп'ютера
+           ============================== */
+        :root {
+            --seller: #d97706;
+            --seller-soft: #fef3c7;
+            --buyer: #0d9488;
+            --buyer-soft: #ccfbf1;
+        }
+        [data-theme="dark"] {
+            --seller: #fbbf24;
+            --seller-soft: rgba(251, 191, 36, 0.14);
+            --buyer: #2dd4bf;
+            --buyer-soft: rgba(45, 212, 191, 0.14);
+        }
+        .btn-split {
+            background: linear-gradient(135deg, var(--seller), var(--buyer));
+            color: #fff;
+            box-shadow: 0 10px 24px -12px rgba(13, 148, 136, 0.6);
+        }
+        .btn-split:hover { transform: translateY(-1px); filter: brightness(1.06); }
+        .btn-split[hidden] { display: none; }
+
+        .split-overlay {
+            position: fixed; inset: 0;
+            background: rgba(10, 20, 35, 0.6);
+            backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+            z-index: 250;
+            display: none;
+            align-items: center; justify-content: center;
+            padding: 24px;
+        }
+        .split-overlay.open { display: flex; animation: fadeIn 0.25s ease; }
+        .split-modal {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            width: min(1280px, 100%);
+            max-height: calc(100vh - 48px);
+            display: flex; flex-direction: column;
+            box-shadow: 0 40px 90px rgba(0, 0, 0, 0.45);
+            animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            overflow: hidden;
+        }
+        .split-head {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 16px 24px;
+            border-bottom: 1px solid var(--border);
+            background: var(--surface-2);
+        }
+        .split-head h2 { font-size: 1.15rem; letter-spacing: 0.6px; }
+        .split-head h2 i { color: var(--primary); }
+
+        .split-summary {
+            display: grid;
+            grid-template-columns: 1fr 1.25fr 1fr;
+            gap: 14px;
+            padding: 16px 24px 10px;
+            align-items: start;
+        }
+        .sum-card {
+            border-radius: var(--radius-lg);
+            padding: 14px 18px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+            position: relative;
+            text-align: center;
+            font-variant-numeric: tabular-nums;
+            user-select: none;
+            width: 100%;
+            font-family: inherit;
+        }
+        .sum-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+        .sum-card:active { transform: scale(0.98); }
+        .sum-card .sc-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; opacity: 0.85; display: flex; align-items: center; justify-content: center; gap: 6px; }
+        .sum-card .sc-value { font-size: 1.7rem; font-weight: 800; line-height: 1.15; margin-top: 4px; }
+        .sum-card .sc-hint { font-size: 0.72rem; opacity: 0.7; margin-top: 2px; }
+        .sum-card.seller { background: var(--seller-soft); color: var(--seller); border-color: color-mix(in oklab, var(--seller) 35%, transparent); }
+        .sum-card.buyer { background: var(--buyer-soft); color: var(--buyer); border-color: color-mix(in oklab, var(--buyer) 35%, transparent); }
+        .sum-card.total { background: linear-gradient(135deg, var(--primary), var(--accent)); color: #fff; box-shadow: var(--shadow-primary); }
+        .sum-card.flash { animation: cardFlash 0.5s ease; }
+        @keyframes cardFlash { 0% { transform: scale(1); } 40% { transform: scale(1.04); } 100% { transform: scale(1); } }
+
+        .btn-combined {
+            margin-top: 8px; width: 100%;
+            border-radius: var(--radius);
+            padding: 10px 14px;
+            font-size: 0.86rem;
+        }
+
+        .split-progress {
+            margin: 6px 24px 4px;
+            height: 10px;
+            border-radius: var(--radius-pill);
+            background: var(--surface-3);
+            display: flex; overflow: hidden;
+        }
+        .split-progress .sp-seller { background: var(--seller); transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
+        .split-progress .sp-rest { flex: 1; }
+        .split-progress .sp-buyer { background: var(--buyer); transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
+        .split-unassigned {
+            text-align: center; font-size: 0.82rem; color: var(--text-muted);
+            padding: 4px 24px 8px; min-height: 26px;
+        }
+        .split-unassigned.done { color: var(--success); font-weight: 600; }
+
+        .split-cols-head {
+            display: grid;
+            grid-template-columns: 1fr 1.25fr 1fr;
+            gap: 14px;
+            padding: 8px 24px 12px;
+            border-bottom: 1px solid var(--border);
+        }
+        .side-head { border-radius: var(--radius); padding: 10px 12px; }
+        .side-head.seller { background: var(--seller-soft); }
+        .side-head.buyer { background: var(--buyer-soft); }
+        .side-head h3 { font-size: 0.95rem; margin-bottom: 8px; justify-content: center; }
+        .side-head.seller h3 { color: var(--seller); }
+        .side-head.buyer h3 { color: var(--buyer); }
+        .quick-btns { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+        .quick-btn {
+            border: 1.5px solid var(--border);
+            background: var(--surface);
+            color: var(--text);
+            border-radius: var(--radius-pill);
+            padding: 5px 11px;
+            font-size: 0.76rem; font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition);
+            font-family: inherit;
+            white-space: nowrap;
+        }
+        .seller .quick-btn:hover { border-color: var(--seller); color: var(--seller); }
+        .buyer .quick-btn:hover { border-color: var(--buyer); color: var(--buyer); }
+        .quick-btn.clear:hover { border-color: var(--danger); color: var(--danger); }
+        .center-head { display: flex; flex-direction: column; gap: 6px; align-items: center; justify-content: center; }
+        .center-head .info-line { font-size: 0.82rem; font-weight: 700; color: var(--text); text-align: center; }
+        .center-head .quick-btns .quick-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+        .split-body { overflow-y: auto; padding: 10px 24px 24px; flex: 1; }
+        .split-row {
+            display: grid;
+            grid-template-columns: 1fr 1.25fr 1fr;
+            gap: 14px;
+            align-items: center;
+            padding: 6px 0;
+            animation: fadeInUp 0.3s ease both;
+        }
+        .split-row + .split-row { border-top: 1px dashed var(--border); }
+        .side-cell { display: flex; align-items: center; gap: 8px; border-radius: var(--radius); padding: 4px; transition: background-color var(--transition); }
+        .side-cell.seller { flex-direction: row-reverse; }
+        .side-cell.drop-hover.seller { background: var(--seller-soft); outline: 2px dashed var(--seller); }
+        .side-cell.drop-hover.buyer { background: var(--buyer-soft); outline: 2px dashed var(--buyer); }
+        .side-cell input {
+            flex: 1; min-width: 0;
+            text-align: center; font-weight: 700;
+            padding: 9px 12px;
+            border-radius: var(--radius-pill);
+        }
+        .side-cell.seller input.filled { border-color: var(--seller); background: var(--seller-soft); color: var(--seller); }
+        .side-cell.buyer input.filled { border-color: var(--buyer); background: var(--buyer-soft); color: var(--buyer); }
+        .take-btn {
+            flex-shrink: 0;
+            width: 38px; height: 38px;
+            border-radius: 12px;
+            border: 1.5px solid var(--border);
+            background: var(--surface-2);
+            cursor: pointer;
+            transition: all var(--transition);
+            display: grid; place-items: center;
+            color: var(--text-muted);
+        }
+        .side-cell.seller .take-btn:hover, .side-cell.seller .take-btn.on { background: var(--seller); border-color: var(--seller); color: #fff; }
+        .side-cell.buyer .take-btn:hover, .side-cell.buyer .take-btn.on { background: var(--buyer); border-color: var(--buyer); color: #fff; }
+
+        .item-card {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-items: center;
+            gap: 10px;
+            background: var(--surface-2);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius);
+            padding: 8px 10px 8px 14px;
+            cursor: grab;
+            transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        .item-card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-sm); }
+        .item-card.dragging { opacity: 0.5; cursor: grabbing; }
+        .item-card .ic-title { font-size: 0.86rem; font-weight: 600; line-height: 1.3; }
+        .item-card .ic-sub { font-size: 0.72rem; color: var(--text-muted); }
+        .item-card .ic-amount { font-weight: 800; font-variant-numeric: tabular-nums; font-size: 0.95rem; text-align: right; }
+        .item-card .ic-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; display: flex; }
+        .item-card .ic-bar span { transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+        .item-card .ic-bar .b-s { background: var(--seller); }
+        .item-card .ic-bar .b-b { background: var(--buyer); margin-left: auto; }
+        .item-card.assigned { border-style: solid; }
+        .item-card.unassigned { border-style: dashed; }
+        .half-btn {
+            border: 1.5px solid var(--border);
+            background: var(--surface);
+            border-radius: var(--radius-pill);
+            padding: 4px 10px;
+            font-size: 0.74rem; font-weight: 700;
+            cursor: pointer;
+            color: var(--primary);
+            transition: all var(--transition);
+            font-family: inherit;
+            white-space: nowrap;
+        }
+        .half-btn:hover, .half-btn.on { background: var(--primary); border-color: var(--primary); color: var(--primary-fg); }
+        .ic-right { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+
+        .split-group-title {
+            font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px;
+            color: var(--text-soft); text-align: center; padding: 14px 0 4px;
+        }
+        .split-empty { text-align: center; color: var(--text-muted); padding: 40px 0; }
+
+        @media (max-width: 900px) {
+            .btn-split, .split-overlay { display: none !important; }
+        }
+
+        /* ==============================
            RESPONSIVE
            ============================== */
         @media (max-width: 900px) {
@@ -995,6 +1221,9 @@
             </button>
             <button class="btn btn-primary" id="previewBtn" title="Попередній перегляд розрахунку">
                 <i class="fas fa-eye"></i> Попередній перегляд
+            </button>
+            <button class="btn btn-split" id="splitBtn" title="Розподілити витрати між сторонами">
+                <i class="fas fa-people-arrows"></i> Розділити витрати
             </button>
         </div>
 
@@ -1092,6 +1321,52 @@
             <button class="preview-close-btn" id="previewCloseBtn" aria-label="Закрити">&times;</button>
         </div>
         <div class="preview-modal-body" id="previewModalBody"></div>
+    </div>
+</div>
+
+<!-- Split Costs Modal (тільки комп'ютер) -->
+<div class="split-overlay" id="splitOverlay">
+    <div class="split-modal" role="dialog" aria-modal="true" aria-labelledby="splitTitle">
+        <div class="split-head">
+            <h2 id="splitTitle"><i class="fas fa-people-arrows"></i> РОЗПОДІЛ ВИТРАТ</h2>
+            <button class="preview-close-btn" id="splitCloseBtn" aria-label="Закрити" style="background:transparent;border:none;font-size:1.6rem;color:var(--text-muted);cursor:pointer;">&times;</button>
+        </div>
+        <div class="split-summary">
+            <button type="button" class="sum-card seller" id="sumSeller" title="Скопіювати розрахунок для сторони">
+                <div class="sc-label"><i class="fas fa-user-tag"></i> <span class="party-s">Продавець</span></div>
+                <div class="sc-value" id="sumSellerVal">0 грн</div>
+                <div class="sc-hint"><i class="fas fa-copy"></i> натисніть, щоб скопіювати</div>
+            </button>
+            <div>
+                <button type="button" class="sum-card total" id="sumTotal" title="Скопіювати загальний розрахунок">
+                    <div class="sc-label"><i class="fas fa-calculator"></i> Загальна сума</div>
+                    <div class="sc-value" id="sumTotalVal">0 грн</div>
+                    <div class="sc-hint"><i class="fas fa-copy"></i> натисніть, щоб скопіювати</div>
+                </button>
+                <button type="button" class="btn btn-ghost btn-combined" id="sumCombined">
+                    <i class="fas fa-layer-group"></i> Загальна сума + окремо для сторін
+                </button>
+            </div>
+            <button type="button" class="sum-card buyer" id="sumBuyer" title="Скопіювати розрахунок для сторони">
+                <div class="sc-label"><i class="fas fa-user-check"></i> <span class="party-b">Покупець</span></div>
+                <div class="sc-value" id="sumBuyerVal">0 грн</div>
+                <div class="sc-hint"><i class="fas fa-copy"></i> натисніть, щоб скопіювати</div>
+            </button>
+        </div>
+        <div class="split-progress"><span class="sp-seller" id="spSeller" style="width:0"></span><span class="sp-rest"></span><span class="sp-buyer" id="spBuyer" style="width:0"></span></div>
+        <div class="split-unassigned" id="splitUnassigned"></div>
+        <div class="split-cols-head">
+            <div class="side-head seller">
+                <h3><i class="fas fa-user-tag"></i> <span class="party-s">Продавець</span></h3>
+                <div class="quick-btns" id="quickSeller"></div>
+            </div>
+            <div class="center-head" id="splitCenterHead"></div>
+            <div class="side-head buyer">
+                <h3><i class="fas fa-user-check"></i> <span class="party-b">Покупець</span></h3>
+                <div class="quick-btns" id="quickBuyer"></div>
+            </div>
+        </div>
+        <div class="split-body" id="splitBody"></div>
     </div>
 </div>
 
@@ -1229,6 +1504,9 @@
         let exactTotal = 0;
         let inheritanceObjectCounter = 0;
         let noteBackup = "";
+        let splitData = { items: [], infoLines: [], total: 0, roundedTotal: 0, mode: 'sale' };
+        const splitState = {};   // key -> { mode: 'seller'|'buyer'|'half'|'custom', s: число (частка продавця) }
+        const splitOverlay = document.getElementById('splitOverlay');
 
         const form = document.getElementById('calculator-form');
         const totalSpan = document.getElementById('total-rounded');
@@ -1688,6 +1966,8 @@
         function computeTotalAndText() {
             let total = 0;
             let lines = [];
+            const items = [];   // для розподілу витрат
+            const infoLines = [];
             const headerNote = noteTextarea.value.trim();
             if (headerNote) lines.push(headerNote + '\n');
 
@@ -1718,31 +1998,42 @@
 
                     if (mainAmount <= 0 && dodrozData.every(d => d.amount <= 0)) return;
 
-                    function processAmount(amount, note, dutyChecked, pensionChecked, taxValue, labelPrefix) {
+                    function processAmount(amount, note, dutyChecked, pensionChecked, taxValue, labelPrefix, keyBase, subLabel) {
                         if (amount <= 0) return;
                         const noteSuffix = note ? ` - ${note}` : '';
-                        lines.push(`${labelPrefix}: ${fmt(amount)} грн${noteSuffix}`);
+                        const head = `${labelPrefix}: ${fmt(amount)} грн${noteSuffix}`;
+                        lines.push(head);
+                        infoLines.push(head);
+                        const common = { obj: prop, sub: subLabel, base: amount };
                         if (dutyChecked) {
                             const duty = amount * 0.01;
-                            lines.push(`1% мито - ${fmt(duty)}`);
+                            const t = `1% мито - ${fmt(duty)}`;
+                            lines.push(t);
                             total += duty;
+                            items.push({ ...common, key: keyBase + '|duty', cat: 'duty', title: '1% мито', amount: duty, text: t });
                         }
                         if (pensionChecked && currentMode === 'sale') {
                             const pf = amount * 0.01;
                             const pfComm = bankCommission(pf);
-                            lines.push(`1% збір до ПФ - ${fmt(pf)} + комісія банка - ${fmt(pfComm)}`);
+                            const t = `1% збір до ПФ - ${fmt(pf)} + комісія банка - ${fmt(pfComm)}`;
+                            lines.push(t);
                             total += pf + pfComm;
+                            items.push({ ...common, key: keyBase + '|pf', cat: 'pf', title: '1% збір до ПФ', note: `${fmt(pf)} + комісія ${fmt(pfComm)}`, amount: pf + pfComm, text: t });
                         }
                         if (taxValue !== '0') {
                             const [pdfoRate, milRate] = taxValue.split('_').map(Number);
                             const pdfo = amount * (pdfoRate / 100);
                             const pdfoComm = bankCommission(pdfo);
-                            lines.push(`${pdfoRate}% ПДФО - ${fmt(pdfo)} + комісія банка - ${fmt(pdfoComm)}`);
+                            const t1 = `${pdfoRate}% ПДФО - ${fmt(pdfo)} + комісія банка - ${fmt(pdfoComm)}`;
+                            lines.push(t1);
                             total += pdfo + pdfoComm;
+                            items.push({ ...common, key: keyBase + '|pdfo', cat: 'tax', title: `${pdfoRate}% ПДФО`, note: `${fmt(pdfo)} + комісія ${fmt(pdfoComm)}`, amount: pdfo + pdfoComm, text: t1 });
                             const military = amount * (milRate / 100);
                             const militaryComm = bankCommission(military);
-                            lines.push(`${milRate}% Військовий збір - ${fmt(military)} + комісія банка - ${fmt(militaryComm)}`);
+                            const t2 = `${milRate}% Військовий збір - ${fmt(military)} + комісія банка - ${fmt(militaryComm)}`;
+                            lines.push(t2);
                             total += military + militaryComm;
+                            items.push({ ...common, key: keyBase + '|vz', cat: 'tax', title: `${milRate}% Військовий збір`, note: `${fmt(military)} + комісія ${fmt(militaryComm)}`, amount: military + militaryComm, text: t2 });
                         }
                     }
 
@@ -1752,12 +2043,12 @@
                     const labelBase = currentMode === 'donation' ? 'СУМА ДАРУНКУ ' + prop.toUpperCase() : 'СУМА ПРОДАЖУ ' + prop.toUpperCase();
 
                     if (mainAmount > 0) {
-                        processAmount(mainAmount, mainNote || '', mainDuty, mainPension, mainTax, labelBase);
+                        processAmount(mainAmount, mainNote || '', mainDuty, mainPension, mainTax, labelBase, propId + '|main', mainNote || '');
                     }
 
                     dodrozData.forEach((d, idx) => {
                         const lbl = labelBase + (dodrozData.length > 1 ? ` (частка ${idx+1})` : '');
-                        processAmount(d.amount, d.note, d.duty, d.pension, d.tax, lbl);
+                        processAmount(d.amount, d.note, d.duty, d.pension, d.tax, lbl, propId + '|d' + idx, d.note || `частка ${idx+1}`);
                     });
 
                     lines.push('');
@@ -1767,16 +2058,20 @@
                     if (chk.checked) {
                         const val = parseFloat(document.getElementById(chk.dataset.target)?.value) || 0;
                         const label = chk.closest('.form-group')?.querySelector('.checkbox-label')?.innerText.trim() || '';
-                        lines.push(`${label} – ${fmt(val)}`);
+                        const t = `${label} – ${fmt(val)}`;
+                        lines.push(t);
                         total += val;
+                        if (val > 0) items.push({ key: chk.id, cat: 'service', title: label, amount: val, text: t, sep: '–' });
                     }
                 });
                 document.querySelectorAll('#common-services-container input[data-type="custom"]').forEach(chk => {
                     if (chk.checked) {
                         const name = document.getElementById(chk.dataset.targetName)?.value.trim() || 'Інший платіж';
                         const val = parseFloat(document.getElementById(chk.dataset.targetValue)?.value) || 0;
-                        lines.push(`${name} - ${fmt(val)}`);
+                        const t = `${name} - ${fmt(val)}`;
+                        lines.push(t);
                         total += val;
+                        if (val > 0) items.push({ key: chk.id, cat: 'custom', title: name, amount: val, text: t, sep: '-' });
                     }
                 });
 
@@ -1851,6 +2146,9 @@
             if (exactSumSpanMobile) exactSumSpanMobile.textContent = exactStr;
 
             calculationTextCache = lines.join('\n').trim();
+            splitData = { items, infoLines, total, roundedTotal, mode: currentMode };
+            if (splitOverlay && splitOverlay.classList.contains('open')) renderSplit();
+            updateSplitBtnVisibility();
         }
 
         function scheduleUpdate() {
@@ -1864,18 +2162,18 @@
             copyNotification.classList.add('show');
             setTimeout(() => copyNotification.classList.remove('show'), 2000);
         }
-        function copyCalculation(textToCopy) {
+        function copyCalculation(textToCopy, msg) {
             if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(textToCopy).then(() => showNotif()).catch(() => fallbackCopy(textToCopy));
+                navigator.clipboard.writeText(textToCopy).then(() => showNotif(msg)).catch(() => fallbackCopy(textToCopy, msg));
             } else {
-                fallbackCopy(textToCopy);
+                fallbackCopy(textToCopy, msg);
             }
         }
-        function fallbackCopy(text) {
+        function fallbackCopy(text, msg) {
             const ta = document.createElement('textarea');
             ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
             document.body.appendChild(ta); ta.select();
-            try { document.execCommand('copy'); showNotif(); } catch(e) { alert('Не вдалося скопіювати'); }
+            try { document.execCommand('copy'); showNotif(msg); } catch(e) { alert('Не вдалося скопіювати'); }
             document.body.removeChild(ta);
         }
 
@@ -1887,6 +2185,358 @@
             const finalTotal = `${fmt2(exactTotal)} грн`;
             return calculationTextCache + `\n\nЗагальна сума (точна): ${finalTotal}`;
         }
+
+        // =========================================================
+        // ---------- РОЗПОДІЛ ВИТРАТ МІЖ СТОРОНАМИ ----------
+        // =========================================================
+        const splitBtn = document.getElementById('splitBtn');
+        const splitBody = document.getElementById('splitBody');
+        const splitCenterHead = document.getElementById('splitCenterHead');
+        const quickSeller = document.getElementById('quickSeller');
+        const quickBuyer = document.getElementById('quickBuyer');
+        const round50 = n => Math.round(n / 50) * 50;
+
+        function partyNames() {
+            return splitData.mode === 'donation'
+                ? { s: 'Дарувальник', b: 'Обдаровуваний', S: 'ДАРУВАЛЬНИК', B: 'ОБДАРОВУВАНИЙ' }
+                : { s: 'Продавець', b: 'Покупець', S: 'ПРОДАВЕЦЬ', B: 'ПОКУПЕЦЬ' };
+        }
+
+        function updateSplitBtnVisibility() {
+            if (splitBtn) splitBtn.hidden = (currentMode === 'inheritance');
+        }
+
+        // Частки: { s, b } або null (не розподілено)
+        function getShares(item) {
+            const st = splitState[item.key];
+            if (!st) return null;
+            let s;
+            if (st.mode === 'seller') s = item.amount;
+            else if (st.mode === 'buyer') s = 0;
+            else if (st.mode === 'half') s = item.amount / 2;
+            else s = Math.min(Math.max(st.s || 0, 0), item.amount);
+            return { s, b: item.amount - s };
+        }
+
+        function computeSplitTotals() {
+            let s = 0, b = 0, un = 0;
+            splitData.items.forEach(it => {
+                const sh = getShares(it);
+                if (!sh) un += it.amount; else { s += sh.s; b += sh.b; }
+            });
+            // Заокруглення як у загальній сумі (до 50 грн), щоб частки сходилися з загальною сумою
+            const total = splitData.roundedTotal;
+            let sR, bR;
+            if (un < 0.5) {
+                if (s < 0.5) { sR = 0; bR = total; }
+                else if (b < 0.5) { sR = total; bR = 0; }
+                else { sR = round50(s); bR = total - sR; }
+            } else {
+                sR = round50(s); bR = round50(b);
+            }
+            return { s, b, un, sR, bR, total };
+        }
+
+        function itemDisplayName(it) {
+            const multiObj = new Set(splitData.items.filter(i => i.obj).map(i => i.obj + '|' + (i.key.split('|')[1]))).size > 1;
+            let name = it.title;
+            if (it.obj && multiObj) name += ` (${it.obj}${it.sub ? ', ' + it.sub : ''})`;
+            return name;
+        }
+
+        function partyLine(it, share) {
+            if (Math.abs(share - it.amount) < 0.005) {
+                // повна сума — додаємо об'єкт, якщо об'єктів кілька
+                const name = itemDisplayName(it);
+                if (name === it.title) return it.text;
+                return it.text.startsWith(it.title) ? name + it.text.slice(it.title.length) : `${name} - ${fmt(it.amount)}`;
+            }
+            const half = Math.abs(share * 2 - it.amount) < 0.005;
+            const sep = it.sep || '-';
+            return `${itemDisplayName(it)} ${sep} ${fmt(share)} (${half ? '½' : 'частина'} від ${fmt(it.amount)})`;
+        }
+
+        function buildPartyBlock(side, withInfo) {
+            const n = partyNames();
+            const t = computeSplitTotals();
+            const out = [];
+            out.push(`${side === 's' ? n.S : n.B} сплачує:`);
+            if (withInfo && splitData.infoLines.length) { splitData.infoLines.forEach(l => out.push(l)); out.push(''); }
+            let any = false;
+            splitData.items.forEach(it => {
+                const sh = getShares(it);
+                if (!sh) return;
+                const v = side === 's' ? sh.s : sh.b;
+                if (v < 0.005) return;
+                out.push(partyLine(it, v));
+                any = true;
+            });
+            if (!any) out.push('— нічого не призначено —');
+            out.push('');
+            out.push(`Разом ${side === 's' ? n.s.toLowerCase() : n.b.toLowerCase()}: ${fmt(side === 's' ? t.sR : t.bR)} грн`);
+            return out.join('\n');
+        }
+
+        function buildCombinedText() {
+            const t = computeSplitTotals();
+            const parts = [getFullCalculationText(), '', '━━━━━━━━━━━━━━━━━━━━', 'РОЗПОДІЛ ВИТРАТ МІЖ СТОРОНАМИ', ''];
+            parts.push(buildPartyBlock('s', false));
+            parts.push('');
+            parts.push(buildPartyBlock('b', false));
+            if (t.un >= 0.5) { parts.push(''); parts.push(`Не розподілено: ${fmt(t.un)} грн`); }
+            return parts.join('\n');
+        }
+
+        // ---------- рендер ----------
+        function quickBtn(label, icon, onClick, extraClass) {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'quick-btn' + (extraClass ? ' ' + extraClass : '');
+            b.innerHTML = (icon ? `<i class="fas fa-${icon}"></i> ` : '') + label;
+            b.addEventListener('click', onClick);
+            return b;
+        }
+
+        function assignWhere(pred, mode) {
+            let n = 0;
+            splitData.items.forEach(it => { if (pred(it)) { if (mode) splitState[it.key] = { mode }; else delete splitState[it.key]; n++; } });
+            if (!n) showNotif('Таких витрат у розрахунку немає');
+            refreshSplitValues(true);
+        }
+
+        function buildQuickButtons() {
+            const items = splitData.items;
+            const objs = [...new Set(items.filter(i => i.cat === 'duty').map(i => i.obj + '|' + i.key.split('|')[1]))];
+            const dutyItems = items.filter(i => i.cat === 'duty');
+            [[quickSeller, 'seller'], [quickBuyer, 'buyer']].forEach(([box, side]) => {
+                box.innerHTML = '';
+                if (items.some(i => i.cat === 'tax')) box.appendChild(quickBtn('Податки (ПДФО + ВЗ)', 'percent', () => assignWhere(i => i.cat === 'tax', side)));
+                if (dutyItems.length) {
+                    box.appendChild(quickBtn(dutyItems.length > 1 ? '1% мито (усі об\'єкти)' : '1% мито', 'receipt', () => assignWhere(i => i.cat === 'duty', side)));
+                    if (dutyItems.length > 1) {
+                        dutyItems.forEach(d => {
+                            const lbl = `мито: ${d.obj}${d.sub ? ' (' + d.sub + ')' : ''}`;
+                            box.appendChild(quickBtn(lbl, null, () => assignWhere(i => i.key === d.key, side)));
+                        });
+                    }
+                }
+                if (items.some(i => i.cat === 'pf')) box.appendChild(quickBtn('1% збір до ПФ', 'piggy-bank', () => assignWhere(i => i.cat === 'pf', side)));
+                box.appendChild(quickBtn('Решту', 'arrow-' + (side === 'seller' ? 'left' : 'right'), () => assignWhere(i => !splitState[i.key], side)));
+                box.appendChild(quickBtn('Все', 'check-double', () => assignWhere(() => true, side)));
+            });
+
+            splitCenterHead.innerHTML = '';
+            splitData.infoLines.forEach(l => {
+                const d = document.createElement('div'); d.className = 'info-line'; d.textContent = l; splitCenterHead.appendChild(d);
+            });
+            const qb = document.createElement('div'); qb.className = 'quick-btns';
+            qb.appendChild(quickBtn('Решту порівну', 'balance-scale', () => assignWhere(i => !splitState[i.key], 'half')));
+            qb.appendChild(quickBtn('Все порівну', 'equals', () => assignWhere(() => true, 'half')));
+            qb.appendChild(quickBtn('Скинути', 'undo', () => assignWhere(() => true, null), 'clear'));
+            splitCenterHead.appendChild(qb);
+        }
+
+        function setFieldDisplay(input, v, assigned) {
+            if (document.activeElement === input) return;
+            if (!assigned || v < 0.005) { input.value = ''; input.classList.remove('filled'); }
+            else { input.value = NumberFormat.formatDisplay(String(Math.round(v * 100) / 100)); input.classList.add('filled'); }
+        }
+
+        function refreshRow(row) {
+            const it = splitData.items.find(i => i.key === row.dataset.key);
+            if (!it) return;
+            const sh = getShares(it);
+            const st = splitState[it.key];
+            setFieldDisplay(row.querySelector('.side-cell.seller input'), sh ? sh.s : 0, !!sh);
+            setFieldDisplay(row.querySelector('.side-cell.buyer input'), sh ? sh.b : 0, !!sh);
+            row.querySelector('.side-cell.seller .take-btn').classList.toggle('on', !!st && st.mode === 'seller');
+            row.querySelector('.side-cell.buyer .take-btn').classList.toggle('on', !!st && st.mode === 'buyer');
+            row.querySelector('.half-btn').classList.toggle('on', !!st && st.mode === 'half');
+            const card = row.querySelector('.item-card');
+            card.classList.toggle('assigned', !!sh);
+            card.classList.toggle('unassigned', !sh);
+            card.querySelector('.b-s').style.width = sh ? (sh.s / it.amount * 100) + '%' : '0';
+            card.querySelector('.b-b').style.width = sh ? (sh.b / it.amount * 100) + '%' : '0';
+        }
+
+        let lastSums = { s: null, b: null };
+        function refreshSummary(flash) {
+            const t = computeSplitTotals();
+            document.getElementById('sumSellerVal').textContent = fmt(t.sR) + ' грн';
+            document.getElementById('sumBuyerVal').textContent = fmt(t.bR) + ' грн';
+            document.getElementById('sumTotalVal').textContent = fmt(t.total) + ' грн';
+            const tot = splitData.total || 1;
+            document.getElementById('spSeller').style.width = (t.s / tot * 100) + '%';
+            document.getElementById('spBuyer').style.width = (t.b / tot * 100) + '%';
+            const un = document.getElementById('splitUnassigned');
+            if (!splitData.items.length) { un.textContent = ''; un.className = 'split-unassigned'; }
+            else if (t.un >= 0.5) { un.innerHTML = `<i class="fas fa-hourglass-half"></i> Ще не розподілено: <b>${fmt(t.un)} грн</b>`; un.className = 'split-unassigned'; }
+            else { un.innerHTML = '<i class="fas fa-check-circle"></i> Усі витрати розподілено'; un.className = 'split-unassigned done'; }
+            if (flash) {
+                if (lastSums.s !== null && lastSums.s !== t.sR) pulse('sumSeller');
+                if (lastSums.b !== null && lastSums.b !== t.bR) pulse('sumBuyer');
+            }
+            lastSums = { s: t.sR, b: t.bR };
+        }
+        function pulse(id) {
+            const el = document.getElementById(id);
+            el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+        }
+
+        function refreshSplitValues(flash) {
+            splitBody.querySelectorAll('.split-row').forEach(refreshRow);
+            refreshSummary(flash);
+        }
+
+        function renderSplit() {
+            const n = partyNames();
+            document.querySelectorAll('.party-s').forEach(e => e.textContent = n.s);
+            document.querySelectorAll('.party-b').forEach(e => e.textContent = n.b);
+            // прибираємо стан для витрат, яких уже немає
+            Object.keys(splitState).forEach(k => { if (!splitData.items.some(i => i.key === k)) delete splitState[k]; });
+
+            // якщо фокус у полі — не перебудовуємо, лише оновлюємо значення
+            const focused = document.activeElement && splitBody.contains(document.activeElement);
+            const sameKeys = splitBody.dataset.keys === splitData.items.map(i => i.key + ':' + i.amount).join(',');
+            if (focused && sameKeys) { refreshSplitValues(false); return; }
+
+            buildQuickButtons();
+            splitBody.innerHTML = '';
+            splitBody.dataset.keys = splitData.items.map(i => i.key + ':' + i.amount).join(',');
+            if (!splitData.items.length) {
+                splitBody.innerHTML = '<div class="split-empty"><i class="fas fa-info-circle"></i> Немає витрат для розподілу. Введіть суму або оберіть послуги в калькуляторі.</div>';
+                refreshSummary(false);
+                return;
+            }
+            let lastGroup = null;
+            splitData.items.forEach((it, idx) => {
+                const group = it.obj ? `Платежі за об'єкт: ${it.obj}${it.sub ? ' — ' + it.sub : ''}` : 'Нотаріальні послуги та інші платежі';
+                if (group !== lastGroup) {
+                    const g = document.createElement('div'); g.className = 'split-group-title'; g.textContent = group;
+                    splitBody.appendChild(g); lastGroup = group;
+                }
+                const row = document.createElement('div');
+                row.className = 'split-row';
+                row.dataset.key = it.key;
+                row.style.animationDelay = Math.min(idx * 25, 400) + 'ms';
+                row.innerHTML = `
+                    <div class="side-cell seller" data-side="seller">
+                        <button type="button" class="take-btn" title="Вся сума — ${n.s.toLowerCase()}"><i class="fas fa-arrow-left"></i></button>
+                        <input type="text" inputmode="decimal" autocomplete="off" placeholder="—" aria-label="${n.s}: сума">
+                    </div>
+                    <div class="item-card" draggable="true" title="Перетягніть ліворуч або праворуч">
+                        <div>
+                            <div class="ic-title"></div>
+                            <div class="ic-sub"></div>
+                        </div>
+                        <div class="ic-right">
+                            <div class="ic-amount">${fmt(it.amount)} грн</div>
+                            <button type="button" class="half-btn" title="Поділити порівну"><i class="fas fa-balance-scale"></i> порівну</button>
+                        </div>
+                        <div class="ic-bar"><span class="b-s"></span><span class="b-b"></span></div>
+                    </div>
+                    <div class="side-cell buyer" data-side="buyer">
+                        <button type="button" class="take-btn" title="Вся сума — ${n.b.toLowerCase()}"><i class="fas fa-arrow-right"></i></button>
+                        <input type="text" inputmode="decimal" autocomplete="off" placeholder="—" aria-label="${n.b}: сума">
+                    </div>`;
+                row.querySelector('.ic-title').textContent = it.title;
+                row.querySelector('.ic-sub').textContent = it.note || '';
+                splitBody.appendChild(row);
+
+                const toggle = (mode) => {
+                    const st = splitState[it.key];
+                    if (st && st.mode === mode) delete splitState[it.key]; else splitState[it.key] = { mode };
+                    refreshRow(row); refreshSummary(true);
+                };
+                row.querySelector('.side-cell.seller .take-btn').addEventListener('click', () => toggle('seller'));
+                row.querySelector('.side-cell.buyer .take-btn').addEventListener('click', () => toggle('buyer'));
+                row.querySelector('.half-btn').addEventListener('click', () => toggle('half'));
+
+                ['seller', 'buyer'].forEach(side => {
+                    const inp = row.querySelector(`.side-cell.${side} input`);
+                    inp.addEventListener('input', () => {
+                        const disp = inp.value;
+                        const raw = NumberFormat.toRaw(disp);
+                        inp.value = raw === '' ? '' : NumberFormat.formatDisplay(raw);
+                        if (raw === '' || raw === '.') { delete splitState[it.key]; }
+                        else {
+                            let v = Math.min(parseFloat(raw) || 0, it.amount);
+                            if ((parseFloat(raw) || 0) > it.amount) inp.value = NumberFormat.formatDisplay(String(Math.round(it.amount * 100) / 100));
+                            splitState[it.key] = { mode: 'custom', s: side === 'seller' ? v : it.amount - v };
+                        }
+                        inp.classList.toggle('filled', raw !== '' && parseFloat(raw) > 0);
+                        // оновлюємо протилежне поле та підсумки
+                        const other = row.querySelector(`.side-cell.${side === 'seller' ? 'buyer' : 'seller'} input`);
+                        const sh = getShares(it);
+                        setFieldDisplay(other, sh ? (side === 'seller' ? sh.b : sh.s) : 0, !!sh);
+                        const card = row.querySelector('.item-card');
+                        card.querySelector('.b-s').style.width = sh ? (sh.s / it.amount * 100) + '%' : '0';
+                        card.querySelector('.b-b').style.width = sh ? (sh.b / it.amount * 100) + '%' : '0';
+                        card.classList.toggle('assigned', !!sh); card.classList.toggle('unassigned', !sh);
+                        row.querySelectorAll('.take-btn, .half-btn').forEach(b => b.classList.remove('on'));
+                        refreshSummary(true);
+                    });
+                    inp.addEventListener('blur', () => refreshRow(row));
+                    inp.addEventListener('keydown', e => { if (e.key === 'Enter') inp.blur(); });
+                });
+
+                // drag & drop: перетягнути картку до сторони
+                const card = row.querySelector('.item-card');
+                card.addEventListener('dragstart', e => { card.classList.add('dragging'); e.dataTransfer.setData('text/plain', it.key); e.dataTransfer.effectAllowed = 'move'; });
+                card.addEventListener('dragend', () => card.classList.remove('dragging'));
+            });
+            refreshSplitValues(false);
+        }
+
+        // drop-зони: будь-яка клітинка сторони або заголовок сторони
+        if (splitOverlay) {
+            splitOverlay.addEventListener('dragover', e => {
+                const zone = e.target.closest('.side-cell, .side-head');
+                splitOverlay.querySelectorAll('.drop-hover').forEach(z => z !== zone && z.classList.remove('drop-hover'));
+                if (zone) { e.preventDefault(); zone.classList.add('drop-hover'); }
+            });
+            splitOverlay.addEventListener('dragleave', e => {
+                const zone = e.target.closest('.side-cell, .side-head');
+                if (zone && !zone.contains(e.relatedTarget)) zone.classList.remove('drop-hover');
+            });
+            splitOverlay.addEventListener('drop', e => {
+                const zone = e.target.closest('.side-cell, .side-head');
+                splitOverlay.querySelectorAll('.drop-hover').forEach(z => z.classList.remove('drop-hover'));
+                if (!zone) return;
+                e.preventDefault();
+                const key = e.dataTransfer.getData('text/plain');
+                if (!splitData.items.some(i => i.key === key)) return;
+                splitState[key] = { mode: zone.classList.contains('seller') ? 'seller' : 'buyer' };
+                refreshSplitValues(true);
+            });
+        }
+
+        function openSplit() {
+            computeTotalAndText();
+            lastSums = { s: null, b: null };
+            splitBody.dataset.keys = '';
+            renderSplit();
+            splitOverlay.classList.add('open');
+        }
+        function closeSplit() { splitOverlay.classList.remove('open'); }
+
+        if (splitBtn) splitBtn.addEventListener('click', openSplit);
+        document.getElementById('splitCloseBtn').addEventListener('click', closeSplit);
+        splitOverlay.addEventListener('click', e => { if (e.target === splitOverlay) closeSplit(); });
+
+        document.getElementById('sumSeller').addEventListener('click', () => {
+            copyCalculation(buildPartyBlock('s', true), `Розрахунок для сторони «${partyNames().s}» скопійовано!`);
+        });
+        document.getElementById('sumBuyer').addEventListener('click', () => {
+            copyCalculation(buildPartyBlock('b', true), `Розрахунок для сторони «${partyNames().b}» скопійовано!`);
+        });
+        document.getElementById('sumTotal').addEventListener('click', () => {
+            copyCalculation(getFullCalculationText(), 'Загальний розрахунок скопійовано!');
+        });
+        document.getElementById('sumCombined').addEventListener('click', () => {
+            previewModalBody.textContent = buildCombinedText();
+            previewOverlay.classList.add('open');
+        });
 
         // ---------- РЕЖИМИ ----------
         function setActiveMode(mode) {
@@ -1956,8 +2606,11 @@
             if (e.target === previewOverlay) previewOverlay.classList.remove('open');
         });
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && previewOverlay.classList.contains('open')) {
+            if (e.key !== 'Escape') return;
+            if (previewOverlay.classList.contains('open')) {
                 previewOverlay.classList.remove('open');
+            } else if (splitOverlay.classList.contains('open')) {
+                closeSplit();
             }
         });
 
