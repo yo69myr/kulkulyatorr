@@ -1216,7 +1216,736 @@
                 transition-duration: 0.01ms !important;
             }
         }
+
+        /* =====================================================
+           ТЕМИ ОФОРМЛЕННЯ (згенеровано)
+           ===================================================== */
+
+        /* ==============================
+           ВИБІР ТЕМИ ОФОРМЛЕННЯ (затиснути кнопку теми — тільки комп'ютер)
+           ============================== */
+        .live-panel, .mode-indicator { display: none; }
+        @property --hold { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
+        .theme-toggle::after {
+            content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 3px;
+            background: conic-gradient(var(--primary) var(--hold), transparent 0);
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            -webkit-mask-composite: xor; mask-composite: exclude;
+            opacity: 0; pointer-events: none;
+        }
+        .theme-toggle.holding::after { opacity: 1; animation: holdFill 1.2s linear forwards; }
+        .theme-toggle.holding { transform: scale(0.92); }
+        @keyframes holdFill { from { --hold: 0%; } to { --hold: 100%; } }
+
+        html.design-switching *, html.design-switching *::before, html.design-switching *::after {
+            transition: background-color 0.45s ease, color 0.45s ease, border-color 0.45s ease, box-shadow 0.45s ease !important;
+        }
+
+        .dp-overlay {
+            position: fixed; inset: 0; z-index: 400;
+            background: rgba(10, 14, 25, 0.55);
+            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+            display: none; align-items: center; justify-content: center; padding: 24px;
+        }
+        .dp-overlay.open { display: flex; animation: fadeIn 0.25s ease; }
+        .dp-modal {
+            width: min(980px, 100%);
+            background: var(--surface-solid, var(--surface));
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 26px;
+            box-shadow: 0 40px 90px rgba(0, 0, 0, 0.45);
+            padding: 26px 28px 24px;
+            animation: slideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .dp-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+        .dp-head h2 { font-size: 1.3rem; display: flex; align-items: center; gap: 10px; }
+        .dp-head p { color: var(--text-muted); font-size: 0.88rem; margin-top: 4px; }
+        .dp-close { background: transparent; border: none; font-size: 1.7rem; line-height: 1; color: var(--text-muted); cursor: pointer; padding: 4px 10px; border-radius: 10px; }
+        .dp-close:hover { background: var(--danger-soft); color: var(--danger); }
+        .dp-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+        .dp-card {
+            position: relative; text-align: left; cursor: pointer;
+            border: 2px solid var(--border); border-radius: 20px;
+            background: var(--surface-2); color: var(--text);
+            padding: 10px 10px 14px; font: inherit;
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s, box-shadow 0.3s;
+            animation: dpIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+        .dp-card:nth-child(2) { animation-delay: 0.05s; } .dp-card:nth-child(3) { animation-delay: 0.1s; } .dp-card:nth-child(4) { animation-delay: 0.15s; }
+        @keyframes dpIn { from { opacity: 0; transform: translateY(14px) scale(0.97); } to { opacity: 1; transform: none; } }
+        .dp-card:hover { transform: translateY(-4px); box-shadow: 0 18px 36px -18px rgba(0, 0, 0, 0.35); border-color: var(--border-strong); }
+        .dp-card.active { border-color: var(--primary); box-shadow: 0 0 0 4px color-mix(in oklab, var(--primary) 18%, transparent); }
+        .dp-check {
+            position: absolute; top: 18px; right: 18px; z-index: 2;
+            width: 26px; height: 26px; border-radius: 50%;
+            background: var(--primary); color: var(--primary-fg);
+            display: grid; place-items: center; font-size: 0.8rem; font-weight: 800;
+            transform: scale(0); transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .dp-card.active .dp-check { transform: scale(1); }
+        /* міні-макет теми */
+        .dp-prev { border-radius: 14px; overflow: hidden; height: 132px; background: var(--p-bg); position: relative; border: 1px solid rgba(127, 127, 127, 0.18); }
+        .dp-prev .pv-bar { height: 22px; background: var(--p-surface); display: flex; align-items: center; gap: 5px; padding: 0 8px; border-bottom: 1px solid rgba(127, 127, 127, 0.15); }
+        .dp-prev .pv-logo { width: 12px; height: 12px; border-radius: 4px; background: linear-gradient(135deg, var(--p-a), var(--p-b)); }
+        .dp-prev .pv-line { height: 5px; border-radius: 3px; background: var(--p-text); opacity: 0.35; }
+        .dp-prev .pv-chip { margin-left: auto; height: 12px; width: 34px; border-radius: 6px; background: linear-gradient(135deg, var(--p-a), var(--p-b)); }
+        .dp-prev .pv-body { display: grid; grid-template-columns: 1.6fr 1fr; gap: 7px; padding: 8px; }
+        .dp-prev .pv-card { background: var(--p-surface); border-radius: 8px; padding: 7px; display: flex; flex-direction: column; gap: 5px; height: 92px; }
+        .dp-prev .pv-tabs { display: flex; gap: 3px; }
+        .dp-prev .pv-tabs span { flex: 1; height: 8px; border-radius: 4px; background: var(--p-text); opacity: 0.12; }
+        .dp-prev .pv-tabs span:first-child { background: var(--p-a); opacity: 1; }
+        .dp-prev .pv-num { font-family: var(--p-font); font-weight: 700; font-size: 0.95rem; color: var(--p-a); line-height: 1; }
+        .dp-name { font-weight: 800; font-size: 1rem; margin: 12px 4px 2px; }
+        .dp-desc { font-size: 0.78rem; color: var(--text-muted); margin: 0 4px; line-height: 1.4; }
+        .dp-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border); flex-wrap: wrap; }
+        .dp-hint { font-size: 0.8rem; color: var(--text-muted); display: flex; align-items: center; gap: 8px; }
+        .dp-seg { display: inline-flex; background: var(--surface-3); border-radius: 999px; padding: 4px; gap: 4px; }
+        .dp-seg button { border: none; background: transparent; color: var(--text-muted); font: inherit; font-weight: 700; font-size: 0.85rem; padding: 8px 16px; border-radius: 999px; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; transition: all 0.25s; }
+        .dp-seg button.on { background: var(--surface-solid, var(--surface)); color: var(--text); box-shadow: var(--shadow-sm); }
+        @media (max-width: 900px) { .dp-overlay { display: none !important; } }
+
+
+        /* ==============================
+           DESIGN VARIANT — СПІЛЬНЕ: панель «наживо», індикатор режимів, хвилі
+           ============================== */
+        :where(html[data-design]:not([data-design="standard"])) .app-layout {
+            max-width: 1440px;
+            margin: 32px auto;
+            padding: 0 24px;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 380px;
+            gap: 28px;
+            align-items: start;
+        }
+        :where(html[data-design]:not([data-design="standard"])) .app-layout > .main-container { margin: 0; max-width: none; }
+        :where(html[data-design]:not([data-design="standard"])) .live-panel {
+            position: sticky;
+            top: 100px;
+            background: var(--surface-solid, var(--surface));
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-lg);
+            padding: 22px 22px 18px;
+            display: flex; flex-direction: column; gap: 12px;
+            max-height: calc(100vh - 124px);
+            animation: lpIn 0.6s 0.15s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+        @keyframes lpIn { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+        :where(html[data-design]:not([data-design="standard"])) .lp-head { display: flex; align-items: center; gap: 8px; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: var(--text-muted); }
+        :where(html[data-design]:not([data-design="standard"])) .lp-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); box-shadow: 0 0 0 0 color-mix(in oklab, var(--success) 60%, transparent); animation: lpPulse 2s infinite; }
+        @keyframes lpPulse { 0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--success) 55%, transparent); } 70% { box-shadow: 0 0 0 9px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+        :where(html[data-design]:not([data-design="standard"])) .lp-total { font-size: 2.5rem; font-weight: 800; line-height: 1.05; font-variant-numeric: tabular-nums; color: var(--text); letter-spacing: -0.5px; }
+        :where(html[data-design]:not([data-design="standard"])) .lp-total .lp-cur { font-size: 1.1rem; font-weight: 700; color: var(--text-muted); }
+        :where(html[data-design]:not([data-design="standard"])) .lp-total.bump { animation: lpBump 0.45s ease; }
+        @keyframes lpBump { 40% { transform: scale(1.04); } }
+        :where(html[data-design]:not([data-design="standard"])) .lp-exact { font-size: 0.8rem; color: var(--text-muted); margin-top: -6px; font-variant-numeric: tabular-nums; }
+        :where(html[data-design]:not([data-design="standard"])) .lp-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        :where(html[data-design]:not([data-design="standard"])) .lp-btn {
+            position: relative; overflow: hidden;
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            padding: 11px 12px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            background: var(--surface-2);
+            color: var(--text);
+            font: inherit; font-size: 0.86rem; font-weight: 700;
+            cursor: pointer;
+            transition: transform var(--transition), background-color var(--transition), border-color var(--transition), box-shadow var(--transition);
+        }
+        :where(html[data-design]:not([data-design="standard"])) .lp-btn:hover { transform: translateY(-1px); border-color: var(--border-strong); box-shadow: var(--shadow-sm); }
+        :where(html[data-design]:not([data-design="standard"])) .lp-btn.primary { grid-column: 1 / -1; background: var(--primary); border-color: var(--primary); color: var(--primary-fg); box-shadow: var(--shadow-primary); }
+        :where(html[data-design]:not([data-design="standard"])) .lp-btn.split[hidden] { display: none; }
+        :where(html[data-design]:not([data-design="standard"])) .lp-text { overflow-y: auto; border-top: 1px solid var(--border); padding-top: 10px; margin-right: -8px; padding-right: 8px; font-size: 0.84rem; }
+        :where(html[data-design]:not([data-design="standard"])) .lp-empty { color: var(--text-soft); text-align: center; padding: 28px 8px; line-height: 1.6; }
+        :where(html[data-design]:not([data-design="standard"])) .lp-empty i { display: block; font-size: 1.8rem; margin-bottom: 8px; opacity: 0.6; }
+        :where(html[data-design]:not([data-design="standard"])) .lp-row { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: 5px 0; border-bottom: 1px dashed var(--border); animation: lpRow 0.35s ease both; }
+        :where(html[data-design]:not([data-design="standard"])) .lp-row span:first-child { color: var(--text-muted); }
+        :where(html[data-design]:not([data-design="standard"])) .lp-row b { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--text); }
+        :where(html[data-design]:not([data-design="standard"])) .lp-headline { font-weight: 800; color: var(--primary); padding: 10px 0 4px; font-size: 0.8rem; letter-spacing: 0.3px; animation: lpRow 0.35s ease both; }
+        :where(html[data-design]:not([data-design="standard"])) .lp-note { color: var(--text); font-style: italic; padding: 4px 0 6px; white-space: pre-wrap; }
+        @keyframes lpRow { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+        /* анімований індикатор режиму */
+        :where(html[data-design]:not([data-design="standard"])) .mode-switch { position: relative; }
+        :where(html[data-design]:not([data-design="standard"])) .mode-switch .mode-btn { position: relative; z-index: 1; overflow: hidden; }
+        :where(html[data-design]:not([data-design="standard"])) .mode-switch .mode-btn.active { background: transparent !important; box-shadow: none !important; }
+        :where(html[data-design]:not([data-design="standard"])) .mode-indicator {
+            position: absolute; left: 0; top: 0; z-index: 0;
+            width: var(--iw, 0); height: var(--ih, 0);
+            transform: translate(var(--ix, 0), var(--iy, 0));
+            border-radius: var(--radius-pill);
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            box-shadow: var(--shadow-primary);
+            transition: transform 0.5s cubic-bezier(0.65, 0, 0.2, 1.2), width 0.5s cubic-bezier(0.65, 0, 0.2, 1.2);
+            pointer-events: none;
+        }
+
+        /* хвиля від натискання */
+        :where(html[data-design]:not([data-design="standard"])) .btn, :where(html[data-design]:not([data-design="standard"])) .tax-option, :where(html[data-design]:not([data-design="standard"])) .quick-btn, :where(html[data-design]:not([data-design="standard"])) .half-btn, :where(html[data-design]:not([data-design="standard"])) .add-object-btn, :where(html[data-design]:not([data-design="standard"])) .btn-add-dodroz { position: relative; overflow: hidden; }
+        :where(html[data-design]:not([data-design="standard"])) .ripple {
+            position: absolute; border-radius: 50%;
+            background: currentColor; opacity: 0.22;
+            transform: scale(0); pointer-events: none;
+            animation: rippleAnim 0.6s ease-out forwards;
+        }
+        @keyframes rippleAnim { to { transform: scale(2.4); opacity: 0; } }
+
+        :where(html[data-design]:not([data-design="standard"])) .total-chip.bump { animation: lpBump 0.45s ease; }
+
+        @media (max-width: 1180px) {
+            :where(html[data-design]:not([data-design="standard"])) .app-layout { display: block; padding: 0; margin: 0; }
+            :where(html[data-design]:not([data-design="standard"])) .app-layout > .main-container { margin: 32px auto; max-width: 1100px; }
+            :where(html[data-design]:not([data-design="standard"])) .live-panel { display: none; }
+        
+        }
+        @media (max-width: 640px) {
+            :where(html[data-design]:not([data-design="standard"])) .app-layout > .main-container { margin: 16px 12px; }
+        
+        }
+
+        /* ширша шапка під нову розкладку */
+        :where(html[data-design]:not([data-design="standard"])) .header-inner { max-width: 1440px; }
+        /* поле і кнопки −/+ в один рядок */
+        :where(html[data-design]:not([data-design="standard"])) .input-group { flex-wrap: nowrap; }
+        :where(html[data-design]:not([data-design="standard"])) .input-group > input { flex: 1; min-width: 0; width: auto; }
+        /* послуги — компактні картки у дві колонки */
+        @media (min-width: 900px) {
+            :where(html[data-design]:not([data-design="standard"])) #common-services-container, :where(html[data-design]:not([data-design="standard"])) #inheritanceFixedServices, :where(html[data-design]:not([data-design="standard"])) #inheritanceCustomPayments {
+                display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px;
+            }
+            :where(html[data-design]:not([data-design="standard"])) #common-services-container > h3 { grid-column: 1 / -1; }
+        
+        }
+        :where(html[data-design]:not([data-design="standard"])) #common-services-container > .form-group, :where(html[data-design]:not([data-design="standard"])) #inheritanceFixedServices > .form-group, :where(html[data-design]:not([data-design="standard"])) #inheritanceCustomPayments > .form-group {
+            margin: 0;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 12px 14px;
+            transition: border-color var(--transition), box-shadow var(--transition), opacity var(--transition);
+        }
+        :where(html[data-design]:not([data-design="standard"])) #common-services-container > .form-group:has(input[type="checkbox"]:checked), :where(html[data-design]:not([data-design="standard"])) #inheritanceFixedServices > .form-group:has(input[type="checkbox"]:checked), :where(html[data-design]:not([data-design="standard"])) #inheritanceCustomPayments > .form-group:has(input[type="checkbox"]:checked) {
+            border-color: color-mix(in oklab, var(--primary) 45%, var(--border));
+            box-shadow: 0 0 0 3px color-mix(in oklab, var(--primary) 10%, transparent);
+        }
+        :where(html[data-design]:not([data-design="standard"])) #common-services-container > .form-group:not(:has(input[type="checkbox"]:checked)) .input-group, :where(html[data-design]:not([data-design="standard"])) #inheritanceFixedServices > .form-group:not(:has(input[type="checkbox"]:checked)) .input-group, :where(html[data-design]:not([data-design="standard"])) #inheritanceCustomPayments > .form-group:not(:has(input[type="checkbox"]:checked)) .input-group { opacity: 0.55; }
+        :where(html[data-design]:not([data-design="standard"])) #common-services-container .checkbox-group, :where(html[data-design]:not([data-design="standard"])) #inheritanceFixedServices .checkbox-group, :where(html[data-design]:not([data-design="standard"])) #inheritanceCustomPayments .checkbox-group { margin-bottom: 10px; }
+        :where(html[data-design]:not([data-design="standard"])) #common-services-container .input-group input, :where(html[data-design]:not([data-design="standard"])) #inheritanceFixedServices .input-group input, :where(html[data-design]:not([data-design="standard"])) #inheritanceCustomPayments .input-group input { padding: 9px 14px; }
+        @media (max-width: 640px) {
+            :where(html[data-design]:not([data-design="standard"])) .total-chip .total-value { white-space: nowrap; }
+        
+        }
+
+        :where(html[data-design]:not([data-design="standard"])) .mode-indicator { display: block; }
+
+
+        /* ==============================
+           ВАРІАНТ 1 — «АВРОРА»: скло, фіолетовий градієнт, Manrope
+           ============================== */
+        html[data-design="aurora"] {
+            --primary: #5b4bdb; --primary-hover: #4a3bc4; --primary-soft: #eeebff; --primary-fg: #ffffff;
+            --accent: #b45cf6;
+            --bg: #f3f1fb; --bg-gradient: none;
+            --surface: rgba(255, 255, 255, 0.74); --surface-solid: #ffffff;
+            --surface-2: rgba(247, 246, 255, 0.85); --surface-3: #efecfd;
+            --border: rgba(91, 75, 219, 0.13); --border-strong: rgba(91, 75, 219, 0.3);
+            --text: #1b1840; --text-muted: #5d5a80; --text-soft: #8b88ad;
+            --shadow-lg: 0 30px 60px -30px rgba(60, 40, 160, 0.35);
+            --shadow-primary: 0 12px 28px -12px rgba(91, 75, 219, 0.6);
+            --radius: 16px; --radius-lg: 22px; --radius-xl: 30px;
+        }
+        html[data-design="aurora"][data-theme="dark"] {
+            --primary: #a9a3ff; --primary-hover: #c0bcff; --primary-soft: rgba(169, 163, 255, 0.14); --primary-fg: #120f2e;
+            --accent: #e879f9;
+            --bg: #0c0a1d;
+            --surface: rgba(26, 22, 56, 0.72); --surface-solid: #18153a;
+            --surface-2: rgba(36, 31, 76, 0.72); --surface-3: #2c2660;
+            --border: rgba(169, 163, 255, 0.14); --border-strong: rgba(169, 163, 255, 0.3);
+            --text: #eeedff; --text-muted: #aca9d8; --text-soft: #8683b8;
+            --shadow-primary: 0 12px 30px -12px rgba(169, 163, 255, 0.5);
+        }
+        html[data-design="aurora"] body { font-family: 'Manrope', 'Segoe UI', system-ui, sans-serif; background: var(--bg); }
+        /* живі кольорові плями на фоні */
+        html[data-design="aurora"] body::before, html[data-design="aurora"] body::after {
+            content: ''; position: fixed; z-index: -1; pointer-events: none;
+            width: 46vmax; height: 46vmax; border-radius: 50%;
+            filter: blur(80px); opacity: 0.55;
+            animation: auroraFloat 22s ease-in-out infinite alternate;
+        }
+        html[data-design="aurora"] body::before { background: radial-gradient(circle, #8b7bff 0%, transparent 65%); top: -18vmax; left: -12vmax; }
+        html[data-design="aurora"] body::after { background: radial-gradient(circle, #f0a4ff 0%, transparent 65%); bottom: -20vmax; right: -14vmax; animation-delay: -9s; }
+        html[data-design="aurora"][data-theme="dark"] body::before { background: radial-gradient(circle, #4b3bd0 0%, transparent 65%); opacity: 0.5; }
+        html[data-design="aurora"][data-theme="dark"] body::after { background: radial-gradient(circle, #9b2fb8 0%, transparent 65%); opacity: 0.4; }
+        @keyframes auroraFloat {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(8vmax, 6vmax) scale(1.12); }
+            100% { transform: translate(-4vmax, 10vmax) scale(0.95); }
+        }
+        html[data-design="aurora"] .main-header { background: color-mix(in oklab, var(--surface-solid) 70%, transparent); }
+        html[data-design="aurora"] .header-title .logo { border-radius: 14px; background: linear-gradient(135deg, #5b4bdb, #b45cf6 60%, #f472b6); }
+        html[data-design="aurora"] .main-container, html[data-design="aurora"] .live-panel {
+            background: var(--surface);
+            backdrop-filter: blur(22px) saturate(160%); -webkit-backdrop-filter: blur(22px) saturate(160%);
+            border-color: rgba(255, 255, 255, 0.55);
+        }
+        html[data-design="aurora"][data-theme="dark"] .main-container, html[data-design="aurora"][data-theme="dark"] .live-panel { border-color: var(--border); }
+        html[data-design="aurora"] .total-chip { background: linear-gradient(135deg, #5b4bdb, #b45cf6); border-radius: 18px; }
+        html[data-design="aurora"] .btn-primary { background: linear-gradient(135deg, var(--primary), var(--accent)); }
+        html[data-design="aurora"] .mode-switch { background: color-mix(in oklab, var(--surface-solid) 60%, transparent); }
+        html[data-design="aurora"] .mode-btn { font-weight: 700; }
+        html[data-design="aurora"] h3.section-title { border-top: none; padding-top: 6px; font-size: 1.1rem; letter-spacing: -0.2px; }
+        html[data-design="aurora"] h3.section-title i, html[data-design="aurora"] label i, html[data-design="aurora"] .checkbox-label i {
+            display: inline-grid; place-items: center;
+            width: 30px; height: 30px; border-radius: 10px;
+            background: var(--primary-soft); color: var(--primary); font-size: 0.85rem;
+        }
+        html[data-design="aurora"] .property-section, html[data-design="aurora"] .inheritance-object { background: var(--surface-2); border-radius: 24px; }
+        html[data-design="aurora"] .property-section:hover, html[data-design="aurora"] .inheritance-object:hover { transform: translateY(-2px); }
+        html[data-design="aurora"] .property-section, html[data-design="aurora"] .inheritance-object { transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s, border-color 0.35s; }
+        html[data-design="aurora"] input[type="text"], html[data-design="aurora"] input[type="number"], html[data-design="aurora"] select, html[data-design="aurora"] textarea { background-color: var(--surface-solid); border-radius: 14px; }
+        /* власні чекбокси */
+        html[data-design="aurora"] input[type="checkbox"] {
+            appearance: none; -webkit-appearance: none;
+            width: 22px; height: 22px; border-radius: 7px;
+            border: 2px solid var(--border-strong); background: var(--surface-solid);
+            display: inline-grid; place-items: center;
+            transition: background 0.25s, border-color 0.25s, transform 0.15s;
+        }
+        html[data-design="aurora"] input[type="checkbox"]::after {
+            content: ''; width: 6px; height: 11px; margin-top: -2px;
+            border: solid #fff; border-width: 0 2.5px 2.5px 0;
+            transform: rotate(45deg) scale(0); transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        html[data-design="aurora"] input[type="checkbox"]:checked { background: linear-gradient(135deg, var(--primary), var(--accent)); border-color: transparent; }
+        html[data-design="aurora"] input[type="checkbox"]:checked::after { transform: rotate(45deg) scale(1); }
+        html[data-design="aurora"] input[type="checkbox"]:active { transform: scale(0.88); }
+        html[data-design="aurora"] .tax-option.active { background: linear-gradient(135deg, var(--primary), var(--accent)); border-color: transparent; }
+        html[data-design="aurora"] .lp-total { background: linear-gradient(135deg, var(--primary), var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        html[data-design="aurora"] .lp-btn.primary { background: linear-gradient(135deg, var(--primary), var(--accent)); border: none; }
+        html[data-design="aurora"] .split-modal, html[data-design="aurora"] .preview-modal { background: var(--surface-solid); }
+
+
+        /* ==============================
+           ВАРІАНТ 2 — «КЛАСИКА»: папір, чорнило, золото; Playfair + IBM Plex
+           ============================== */
+        html[data-design="classic"] {
+            --primary: #1f2a44; --primary-hover: #131b30; --primary-soft: #ebe5d6; --primary-fg: #fbf8f1;
+            --accent: #b08d57; --gold: #b08d57;
+            --bg: #f4efe4; --bg-gradient: none;
+            --surface: #fffdf8; --surface-2: #faf6ec; --surface-3: #f1ead9;
+            --border: #e6dcc6; --border-strong: #d3c4a3;
+            --text: #1f2a44; --text-muted: #5f6577; --text-soft: #8a8d99;
+            --shadow-md: 0 6px 18px -8px rgba(60, 45, 20, 0.18);
+            --shadow-lg: 0 24px 48px -24px rgba(60, 45, 20, 0.35);
+            --shadow-primary: 0 8px 20px -10px rgba(31, 42, 68, 0.5);
+            --radius-sm: 6px; --radius: 10px; --radius-lg: 14px; --radius-xl: 18px; --radius-pill: 10px;
+        }
+        html[data-design="classic"][data-theme="dark"] {
+            --primary: #dcbb82; --primary-hover: #e9cc98; --primary-soft: rgba(220, 187, 130, 0.13); --primary-fg: #161b26;
+            --accent: #dcbb82; --gold: #dcbb82;
+            --bg: #11151e; --surface: #181d29; --surface-2: #1e2433; --surface-3: #262d40;
+            --border: #2c3346; --border-strong: #3d4660;
+            --text: #f0eadd; --text-muted: #b8b0a0; --text-soft: #8d8778;
+            --shadow-primary: 0 8px 20px -10px rgba(220, 187, 130, 0.35);
+        }
+        html[data-design="classic"] body {
+            font-family: 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
+            background-color: var(--bg);
+            background-image: radial-gradient(color-mix(in oklab, var(--text) 6%, transparent) 1px, transparent 1px);
+            background-size: 5px 5px;
+        }
+        html[data-design="classic"] h2, html[data-design="classic"] h3, html[data-design="classic"] .mode-btn, html[data-design="classic"] .total-chip .total-value, html[data-design="classic"] .lp-total, html[data-design="classic"] .header-title .title-text strong, html[data-design="classic"] .split-head h2, html[data-design="classic"] .sum-card .sc-value {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+        html[data-design="classic"] .main-header { border-bottom: 1px solid var(--border); box-shadow: none; }
+        html[data-design="classic"] .main-header::after { content: ''; position: absolute; left: 0; right: 0; bottom: -4px; height: 3px; border-top: 1px solid var(--gold); border-bottom: 1px solid var(--gold); opacity: 0.5; }
+        html[data-design="classic"] .header-title .logo { background: var(--primary); color: var(--gold); border-radius: 50%; border: 2px solid var(--gold); box-shadow: none; }
+        html[data-design="classic"][data-theme="dark"] .header-title .logo { background: #161b26; }
+        html[data-design="classic"] .header-title .title-text strong { font-size: 1.15rem; font-weight: 700; }
+        html[data-design="classic"] .total-chip { background: var(--primary); color: var(--primary-fg); border-radius: 12px; border: 1px solid var(--gold); box-shadow: var(--shadow-primary); }
+        html[data-design="classic"] .total-chip .total-value { font-weight: 700; }
+        html[data-design="classic"] .btn-primary { background: var(--primary); }
+        html[data-design="classic"] .main-container { border-radius: var(--radius-xl); border-top: 4px solid var(--gold); }
+        /* режими як вкладки */
+        html[data-design="classic"] .mode-switch { background: transparent; border: none; border-bottom: 1px solid var(--border); border-radius: 0; padding: 0; gap: 0; }
+        html[data-design="classic"] .mode-btn { border-radius: 0; font-size: 1.12rem; font-weight: 600; padding: 14px; color: var(--text-muted); }
+        html[data-design="classic"] .mode-btn.active { color: var(--text) !important; }
+        html[data-design="classic"] .mode-btn:hover:not(.active) { background: var(--surface-2); }
+        html[data-design="classic"] .mode-indicator { height: 3px !important; border-radius: 3px; background: var(--gold); box-shadow: none; transform: translate(var(--ix, 0), calc(var(--iy, 0px) + var(--ih, 0px) - 2px)); }
+        html[data-design="classic"] h3.section-title { font-size: 1.25rem; font-weight: 600; font-style: italic; color: var(--text); border-top: none; position: relative; padding-bottom: 14px; }
+        html[data-design="classic"] h3.section-title::after { content: ''; position: absolute; left: 0; bottom: 4px; width: 56px; height: 2px; background: var(--gold); }
+        html[data-design="classic"] h3.section-title i { color: var(--gold); font-style: normal; }
+        html[data-design="classic"] .property-header-row h3 { font-size: 1.2rem; }
+        html[data-design="classic"] label i, html[data-design="classic"] .checkbox-label i { color: var(--gold); }
+        html[data-design="classic"] .property-section, html[data-design="classic"] .inheritance-object { background: var(--surface); border-left: 3px solid var(--gold); border-radius: var(--radius); }
+        html[data-design="classic"] input[type="text"], html[data-design="classic"] input[type="number"], html[data-design="classic"] select, html[data-design="classic"] textarea { border-radius: 8px; border-width: 1px; background-color: var(--surface); }
+        html[data-design="classic"] input:focus, html[data-design="classic"] select:focus, html[data-design="classic"] textarea:focus { box-shadow: 0 0 0 3px color-mix(in oklab, var(--gold) 30%, transparent); border-color: var(--gold); }
+        html[data-design="classic"] input[type="checkbox"] {
+            appearance: none; -webkit-appearance: none;
+            width: 20px; height: 20px; border-radius: 4px; border: 1.5px solid var(--border-strong);
+            background: var(--surface); display: inline-grid; place-items: center; transition: all 0.2s;
+        }
+        html[data-design="classic"] input[type="checkbox"]::after { content: ''; width: 5px; height: 10px; margin-top: -2px; border: solid var(--primary-fg); border-width: 0 2px 2px 0; transform: rotate(45deg) scale(0); transition: transform 0.2s; }
+        html[data-design="classic"] input[type="checkbox"]:checked { background: var(--primary); border-color: var(--primary); }
+        html[data-design="classic"] input[type="checkbox"]:checked::after { transform: rotate(45deg) scale(1); }
+        html[data-design="classic"] .tax-option { border-radius: 8px; font-weight: 500; }
+        html[data-design="classic"] .tax-option.active { background: var(--primary); border-color: var(--primary); }
+        html[data-design="classic"] .btn-small { border-radius: 8px; }
+        html[data-design="classic"] .add-object-btn, html[data-design="classic"] .btn-add-dodroz { border-radius: var(--radius); color: var(--text); border-color: var(--gold); }
+        /* панель як квитанція */
+        html[data-design="classic"] .live-panel {
+            border-radius: 6px 6px 0 0; border-top: 4px solid var(--gold);
+            box-shadow: var(--shadow-lg);
+            -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 18px 100%;
+            mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 18px 100%;
+            padding-bottom: 30px;
+        }
+        html[data-design="classic"] .lp-head { color: var(--gold); font-family: 'Playfair Display', serif; font-size: 0.95rem; text-transform: none; letter-spacing: 0.3px; font-style: italic; justify-content: center; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+        html[data-design="classic"] .lp-dot { display: none; }
+        html[data-design="classic"] .lp-total { text-align: center; font-weight: 700; }
+        html[data-design="classic"] .lp-exact { text-align: center; }
+        html[data-design="classic"] .lp-row { border-bottom: 1px dotted var(--border-strong); }
+        html[data-design="classic"] .lp-headline { color: var(--text); font-family: 'Playfair Display', serif; font-size: 0.92rem; text-align: center; border-bottom: 1px solid var(--border); }
+        html[data-design="classic"] .lp-btn { border-radius: 8px; }
+        html[data-design="classic"] .sum-card, html[data-design="classic"] .split-modal, html[data-design="classic"] .preview-modal { border-radius: 12px; }
+
+
+        /* ==============================
+           ВАРІАНТ 3 — «НІЧНИЙ PRO»: темний, лайм-неон, Unbounded + Onest
+           ============================== */
+        html[data-design="night"] {
+            --primary: #4d7c0f; --primary-hover: #3f6212; --primary-soft: #ecfccb; --primary-fg: #ffffff;
+            --accent: #7c3aed;
+            --bg: #f4f5f2; --bg-gradient: none;
+            --surface: #ffffff; --surface-2: #f8f9f6; --surface-3: #eef0ea;
+            --border: #e3e6dd; --border-strong: #cfd4c6;
+            --text: #111311; --text-muted: #5b6157; --text-soft: #8a9085;
+            --shadow-primary: 0 10px 26px -12px rgba(77, 124, 15, 0.55);
+            --radius: 12px; --radius-lg: 16px; --radius-xl: 20px; --radius-pill: 12px;
+        }
+        html[data-design="night"][data-theme="dark"] {
+            --primary: #c6f432; --primary-hover: #d8ff5c; --primary-soft: rgba(198, 244, 50, 0.1); --primary-fg: #0a0b0d;
+            --accent: #a78bfa;
+            --bg: #08090b;
+            --surface: #111316; --surface-2: #16191d; --surface-3: #1e2227;
+            --border: #22262c; --border-strong: #343a44;
+            --text: #f2f4f6; --text-muted: #9aa3ae; --text-soft: #6b7480;
+            --shadow-lg: 0 30px 60px -30px rgba(0, 0, 0, 0.8);
+            --shadow-primary: 0 0 0 1px rgba(198, 244, 50, 0.35), 0 12px 32px -12px rgba(198, 244, 50, 0.45);
+        }
+        html[data-design="night"] body {
+            font-family: 'Onest', 'Segoe UI', system-ui, sans-serif;
+            background-color: var(--bg);
+            background-image:
+                linear-gradient(color-mix(in oklab, var(--text) 4%, transparent) 1px, transparent 1px),
+                linear-gradient(90deg, color-mix(in oklab, var(--text) 4%, transparent) 1px, transparent 1px);
+            background-size: 36px 36px;
+        }
+        html[data-design="night"][data-theme="dark"] body {
+            background-image:
+                radial-gradient(ellipse 60% 40% at 70% -10%, rgba(198, 244, 50, 0.09), transparent 70%),
+                radial-gradient(ellipse 50% 40% at 0% 100%, rgba(167, 139, 250, 0.09), transparent 70%),
+                linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+            background-size: auto, auto, 36px 36px, 36px 36px;
+        }
+        html[data-design="night"] h2, html[data-design="night"] h3, html[data-design="night"] .total-chip .total-value, html[data-design="night"] .lp-total, html[data-design="night"] .header-title .title-text strong, html[data-design="night"] .sum-card .sc-value, html[data-design="night"] .mode-btn {
+            font-family: 'Unbounded', 'Onest', sans-serif; letter-spacing: -0.3px;
+        }
+        html[data-design="night"] .header-title .title-text strong { font-size: 0.95rem; font-weight: 600; }
+        html[data-design="night"] .header-title .logo { background: var(--primary); color: var(--primary-fg); border-radius: 12px; }
+        html[data-design="night"] .total-chip { background: var(--primary); color: var(--primary-fg); border-radius: 14px; }
+        html[data-design="night"] .total-chip .total-value { font-size: 1.35rem; font-weight: 600; }
+        html[data-design="night"] .btn-primary { background: var(--primary); color: var(--primary-fg); }
+        html[data-design="night"] .main-container { border-radius: var(--radius-xl); }
+        html[data-design="night"] .mode-switch { border-radius: 16px; padding: 5px; }
+        html[data-design="night"] .mode-btn { border-radius: 12px; font-size: 0.82rem; font-weight: 500; }
+        html[data-design="night"] .mode-indicator { border-radius: 12px; background: var(--primary); }
+        html[data-design="night"] .mode-switch .mode-btn.active { color: var(--primary-fg) !important; }
+        html[data-design="night"] h3.section-title { font-size: 0.85rem; font-weight: 500; text-transform: uppercase; letter-spacing: 1.2px; color: var(--text-muted); border-top: 1px dashed var(--border-strong); }
+        html[data-design="night"] h3.section-title i { color: var(--primary); }
+        html[data-design="night"] .property-header-row h3 { font-size: 0.95rem; font-weight: 500; }
+        html[data-design="night"] label i, html[data-design="night"] .checkbox-label i { color: var(--primary); }
+        html[data-design="night"] .property-section, html[data-design="night"] .inheritance-object { background: var(--surface-2); border-radius: var(--radius-lg); position: relative; overflow: hidden; }
+        html[data-design="night"] .property-section::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: linear-gradient(var(--primary), var(--accent)); }
+        html[data-design="night"] input[type="text"], html[data-design="night"] input[type="number"], html[data-design="night"] select, html[data-design="night"] textarea { border-radius: 10px; border-width: 1px; background-color: var(--surface); }
+        html[data-design="night"] input:focus, html[data-design="night"] select:focus, html[data-design="night"] textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px color-mix(in oklab, var(--primary) 22%, transparent), 0 0 18px -4px color-mix(in oklab, var(--primary) 50%, transparent); }
+        /* чекбокси-перемикачі */
+        html[data-design="night"] input[type="checkbox"] {
+            appearance: none; -webkit-appearance: none;
+            width: 40px; height: 23px; border-radius: 999px;
+            background: var(--surface-3); border: 1px solid var(--border-strong);
+            position: relative; transition: background 0.3s, border-color 0.3s;
+        }
+        html[data-design="night"] input[type="checkbox"]::after {
+            content: ''; position: absolute; top: 2px; left: 2px;
+            width: 17px; height: 17px; border-radius: 50%;
+            background: var(--text-soft);
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s;
+        }
+        html[data-design="night"] input[type="checkbox"]:checked { background: var(--primary); border-color: var(--primary); }
+        html[data-design="night"] input[type="checkbox"]:checked::after { transform: translateX(17px); background: var(--primary-fg); }
+        html[data-design="night"] .tax-option { border-radius: 10px; border-width: 1px; }
+        html[data-design="night"] .tax-option.active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
+        html[data-design="night"] .btn-small { border-radius: 10px; }
+        html[data-design="night"] .add-object-btn, html[data-design="night"] .btn-add-dodroz { border-radius: var(--radius); }
+        /* панель-термінал */
+        html[data-design="night"] .live-panel { border-radius: 16px; padding-top: 46px; position: sticky; }
+        html[data-design="night"] .live-panel::before {
+            content: ''; position: absolute; top: 16px; left: 18px; width: 11px; height: 11px; border-radius: 50%;
+            background: #ff5f57; box-shadow: 18px 0 0 #febc2e, 36px 0 0 #28c840;
+        }
+        html[data-design="night"] .lp-head { position: absolute; top: 12px; right: 18px; }
+        html[data-design="night"] .lp-total { font-weight: 600; font-size: 2.2rem; color: var(--primary); }
+        html[data-design="night"][data-theme="dark"] .lp-total { text-shadow: 0 0 24px rgba(198, 244, 50, 0.35); }
+        html[data-design="night"] .lp-row span:first-child { font-size: 0.8rem; }
+        html[data-design="night"] .lp-row b { font-family: 'Unbounded', sans-serif; font-weight: 500; font-size: 0.78rem; }
+        html[data-design="night"] .lp-headline { color: var(--accent); }
+        html[data-design="night"] .lp-btn { border-radius: 10px; }
+        html[data-design="night"] .sum-card { border-radius: 14px; }
+        @media (max-width: 640px) {
+            html[data-design="night"] .total-chip .total-value { font-size: 0.98rem; }
+            html[data-design="night"] .header-title .title-text strong { font-size: 0.78rem; }
+        
+        }
+
     </style>
+
+<script>
+/* =========================================================
+   ТЕМИ ОФОРМЛЕННЯ: Стандартна / Аврора / Класика / Нічний Pro
+   Клік по кнопці теми — світла/темна. Затиснути ~1 с (або правий клік) — вибір оформлення (тільки комп'ютер).
+   Вибір зберігається в браузері (localStorage 'design').
+   ========================================================= */
+(function () {
+    const DESIGNS = {"standard": {"name": "Стандартна", "desc": "Поточний вигляд сайту: синій, спокійний.", "fonts": null, "icons": null, "sw": ["#1e5b8a", "#3b82c4", "#eef3f9", "#ffffff", "#16283d"], "font": "'Inter',sans-serif"}, "aurora": {"name": "Аврора", "desc": "Скло, фіолетовий градієнт, живий фон.", "fonts": "https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap", "icons": null, "sw": ["#5b4bdb", "#b45cf6", "#efeafd", "#ffffff", "#1b1840"], "font": "'Manrope',sans-serif"}, "classic": {"name": "Класика", "desc": "Папір, чорнило та золото. Солідно.", "fonts": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap", "icons": {"kind": "bi", "href": "https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css", "map": {"arrow-left": "arrow-left", "arrow-right": "arrow-right", "balance-scale": "layout-split", "building": "building", "calculator": "calculator", "check-circle": "check-circle-fill", "chevron-down": "chevron-down", "chevron-right": "chevron-right", "coins": "coin", "comment": "chat-left-text", "copy": "copy", "eye": "eye", "gift": "gift", "hand-holding-usd": "cash-coin", "hourglass-half": "hourglass-split", "info-circle": "info-circle", "layer-group": "layers", "list-ul": "list-ul", "money-bill-wave": "cash-stack", "moon": "moon-stars", "pen-alt": "pencil-square", "people-arrows": "arrow-left-right", "percent": "percent", "piggy-bank": "piggy-bank", "plus-circle": "plus-circle", "receipt": "receipt", "sun": "sun", "tag": "tag", "times": "x-lg", "trash-alt": "trash3", "tree": "tree", "undo-alt": "arrow-counterclockwise", "undo": "arrow-counterclockwise", "user-check": "person-check", "user-tag": "person-badge", "file-signature": "pen", "search-dollar": "search", "file-alt": "file-earmark-text", "handshake": "people-fill", "signature": "vector-pen", "child": "emoji-smile", "file-invoice": "file-earmark-ruled", "equals": "layout-split", "check-double": "check2-all", "palette": "palette", "sign-out-alt": "box-arrow-right", "lock": "lock", "question-circle": "question-circle", "user-plus": "person-plus", "mouse-pointer": "cursor", "clipboard": "clipboard", "lightbulb": "lightbulb", "mobile-alt": "phone", "file-invoice-dollar": "receipt", "book-open": "book"}}, "sw": ["#1f2a44", "#b08d57", "#f4efe4", "#fffdf8", "#1f2a44"], "font": "'Playfair Display',serif"}, "night": {"name": "Нічний Pro", "desc": "Темний, неоновий лайм, сучасні шрифти.", "dark": true, "fonts": "https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@400;500;600;700&display=swap", "icons": {"kind": "ri", "href": "https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css", "map": {"arrow-left": "arrow-left-line", "arrow-right": "arrow-right-line", "balance-scale": "scales-3-line", "building": "building-4-line", "calculator": "calculator-line", "check-circle": "checkbox-circle-fill", "chevron-down": "arrow-down-s-line", "chevron-right": "arrow-right-s-line", "coins": "coins-line", "comment": "chat-3-line", "copy": "file-copy-line", "eye": "eye-line", "gift": "gift-line", "hand-holding-usd": "hand-coin-line", "hourglass-half": "hourglass-line", "info-circle": "information-line", "layer-group": "stack-line", "list-ul": "list-check", "money-bill-wave": "wallet-3-line", "moon": "moon-line", "pen-alt": "edit-2-line", "people-arrows": "arrow-left-right-line", "percent": "percent-line", "piggy-bank": "safe-2-line", "plus-circle": "add-circle-line", "receipt": "bill-line", "sun": "sun-line", "tag": "price-tag-3-line", "times": "close-line", "trash-alt": "delete-bin-6-line", "tree": "plant-line", "undo-alt": "arrow-go-back-line", "undo": "arrow-go-back-line", "user-check": "user-follow-line", "user-tag": "user-star-line", "file-signature": "quill-pen-line", "search-dollar": "search-eye-line", "file-alt": "file-text-line", "handshake": "shake-hands-line", "signature": "ball-pen-line", "child": "parent-line", "file-invoice": "file-list-3-line", "equals": "scales-3-line", "check-double": "check-double-line", "palette": "palette-line", "sign-out-alt": "logout-box-r-line", "lock": "lock-line", "question-circle": "question-line", "user-plus": "user-add-line", "mouse-pointer": "cursor-line", "clipboard": "clipboard-line", "lightbulb": "lightbulb-line", "mobile-alt": "smartphone-line", "file-invoice-dollar": "bill-line", "book-open": "book-open-line"}}, "sw": ["#c6f432", "#a78bfa", "#08090b", "#16191d", "#f2f4f6"], "font": "'Unbounded',sans-serif"}};
+    const KEY = 'design';
+    const root = document.documentElement;
+    const getDesign = () => { const d = localStorage.getItem(KEY); return DESIGNS[d] ? d : 'standard'; };
+    function ensureLink(href) {
+        if (!href || document.querySelector(`link[href="${href}"]`)) return;
+        const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = href; document.head.appendChild(l);
+    }
+    let current = getDesign();
+    root.setAttribute('data-design', current);
+    ensureLink(DESIGNS[current].fonts);
+    if (DESIGNS[current].icons) ensureLink(DESIGNS[current].icons.href);
+
+    // ---------- іконки: Font Awesome → інший набір (оборотно) ----------
+    let iconMap = null, iconKind = null;
+    function conv(el) {
+        if (!iconMap) return;
+        const fa = [...el.classList].find(c => c.startsWith('fa-') && iconMap[c.slice(3)]);
+        if (!fa) return;
+        const orig = el.className;
+        const keep = [...el.classList].filter(c => !/^fa[srb]?$/.test(c) && !c.startsWith('fa-'));
+        const n = iconMap[fa.slice(3)];
+        el.className = (iconKind === 'bi' ? 'bi bi-' + n : 'ri-' + n) + (keep.length ? ' ' + keep.join(' ') : '');
+        el.dataset.fa = orig;
+    }
+    const scan = r => { if (r.matches && r.matches('i[class*="fa-"]')) conv(r); r.querySelectorAll && r.querySelectorAll('i[class*="fa-"]').forEach(conv); };
+    function setIcons(d) {
+        iconMap = null;
+        document.querySelectorAll('i[data-fa]').forEach(el => { const c = el.dataset.fa; delete el.dataset.fa; el.className = c; });
+        const ic = DESIGNS[d].icons;
+        if (ic) { iconMap = ic.map; iconKind = ic.kind; scan(document); }
+    }
+
+    let afterApply = [];
+    function applyDesign(d, opts) {
+        opts = opts || {};
+        if (!DESIGNS[d]) d = 'standard';
+        const D = DESIGNS[d];
+        ensureLink(D.fonts);
+        if (D.icons) ensureLink(D.icons.href);
+        if (opts.animate) {
+            root.classList.add('design-switching');
+            clearTimeout(applyDesign._t);
+            applyDesign._t = setTimeout(() => root.classList.remove('design-switching'), 550);
+        }
+        current = d;
+        root.setAttribute('data-design', d);
+        localStorage.setItem(KEY, d);
+        if (D.dark && opts.fromPicker) setTheme('dark');
+        setIcons(d);
+        afterApply.forEach(f => f());
+        const mc = document.querySelector('meta[name="theme-color"]');
+        if (mc) mc.setAttribute('content', D.sw[0]);
+    }
+    function setTheme(t) {
+        root.setAttribute('data-theme', t);
+        localStorage.setItem('theme', t);
+        syncSeg();
+    }
+    let syncSeg = () => {};
+
+    document.addEventListener('DOMContentLoaded', () => {
+        setIcons(current);
+        new MutationObserver(ms => ms.forEach(m => {
+            m.addedNodes.forEach(n => n.nodeType === 1 && scan(n));
+            if (m.type === 'attributes' && m.target.tagName === 'I') conv(m.target);
+        })).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+
+        // ---------- вікно вибору ----------
+        const ov = document.createElement('div');
+        ov.className = 'dp-overlay';
+        ov.innerHTML = `
+            <div class="dp-modal" role="dialog" aria-modal="true" aria-label="Тема оформлення">
+                <div class="dp-head">
+                    <div>
+                        <h2><i class="fas fa-palette"></i> Тема оформлення</h2>
+                        <p>Натисніть на тему, щоб застосувати. Сайт запам'ятає ваш вибір.</p>
+                    </div>
+                    <button type="button" class="dp-close" aria-label="Закрити">&times;</button>
+                </div>
+                <div class="dp-grid">${Object.entries(DESIGNS).map(([k, D]) => `
+                    <button type="button" class="dp-card" data-design="${k}">
+                        <span class="dp-check">✓</span>
+                        <div class="dp-prev" style="--p-a:${D.sw[0]};--p-b:${D.sw[1]};--p-bg:${D.sw[2]};--p-surface:${D.sw[3]};--p-text:${D.sw[4]};--p-font:${D.font}">
+                            <div class="pv-bar"><span class="pv-logo"></span><span class="pv-line" style="width:38px"></span><span class="pv-chip"></span></div>
+                            <div class="pv-body">
+                                <div class="pv-card"><div class="pv-tabs"><span></span><span></span><span></span></div><span class="pv-line" style="width:80%"></span><span class="pv-line" style="width:60%"></span><span class="pv-line" style="width:70%"></span></div>
+                                <div class="pv-card"><span class="pv-num">316 250</span><span class="pv-line" style="width:70%"></span><span class="pv-line" style="width:50%"></span></div>
+                            </div>
+                        </div>
+                        <div class="dp-name">${D.name}</div>
+                        <div class="dp-desc">${D.desc}</div>
+                    </button>`).join('')}
+                </div>
+                <div class="dp-foot">
+                    <span class="dp-hint"><i class="fas fa-info-circle"></i> Звичайне натискання на кнопку теми перемикає світлу / темну.</span>
+                    <div class="dp-seg">
+                        <button type="button" data-t="light"><i class="fas fa-sun"></i> Світла</button>
+                        <button type="button" data-t="dark"><i class="fas fa-moon"></i> Темна</button>
+                    </div>
+                </div>
+            </div>`;
+        document.body.appendChild(ov);
+        const markActive = () => ov.querySelectorAll('.dp-card').forEach(c => c.classList.toggle('active', c.dataset.design === current));
+        syncSeg = () => ov.querySelectorAll('.dp-seg button').forEach(b => b.classList.toggle('on', b.dataset.t === root.getAttribute('data-theme')));
+        afterApply.push(markActive);
+        ov.querySelectorAll('.dp-card').forEach(c => c.addEventListener('click', () => applyDesign(c.dataset.design, { animate: true, fromPicker: true })));
+        ov.querySelectorAll('.dp-seg button').forEach(b => b.addEventListener('click', () => {
+            root.classList.add('design-switching');
+            setTimeout(() => root.classList.remove('design-switching'), 550);
+            setTheme(b.dataset.t);
+        }));
+        const close = () => ov.classList.remove('open');
+        ov.querySelector('.dp-close').addEventListener('click', close);
+        ov.addEventListener('click', e => { if (e.target === ov) close(); });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape' && ov.classList.contains('open')) { e.stopImmediatePropagation(); close(); } }, true);
+        function openPicker() {
+            Object.values(DESIGNS).forEach(D => ensureLink(D.fonts));   // шрифти для прев'ю
+            markActive(); syncSeg();
+            ov.classList.add('open');
+        }
+
+        // ---------- кнопка теми: клік / затискання ----------
+        const t = document.getElementById('themeToggle');
+        if (t) {
+            const desktop = () => matchMedia('(min-width: 901px)').matches;
+            t.title = 'Натисніть — світла / темна тема. Затисніть — вибір оформлення';
+            let timer, longFired = false;
+            t.addEventListener('pointerdown', e => {
+                if (!desktop() || e.button !== 0) return;
+                longFired = false;
+                t.classList.add('holding');
+                timer = setTimeout(() => { longFired = true; t.classList.remove('holding'); openPicker(); }, 1200);
+            });
+            const cancel = () => { clearTimeout(timer); t.classList.remove('holding'); };
+            ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => t.addEventListener(ev, cancel));
+            document.addEventListener('click', e => {
+                if (longFired && e.target.closest('#themeToggle')) { e.stopImmediatePropagation(); e.preventDefault(); longFired = false; }
+                else if (e.target.closest('#themeToggle')) setTimeout(syncSeg);
+            }, true);
+            t.addEventListener('contextmenu', e => { if (!desktop()) return; e.preventDefault(); cancel(); openPicker(); });
+        }
+
+        // ---------- панель «Розрахунок наживо», індикатор режимів, хвилі (для нових тем) ----------
+        const fmt = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+        const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+        const main = document.querySelector('.main-container');
+        if (main) {
+            const layout = document.createElement('div');
+            layout.className = 'app-layout';
+            main.parentNode.insertBefore(layout, main);
+            layout.appendChild(main);
+            const aside = document.createElement('aside');
+            aside.className = 'live-panel';
+            aside.innerHTML = `
+                <div class="lp-head"><span class="lp-dot"></span> Розрахунок наживо</div>
+                <div class="lp-total"><span class="lp-total-num">0</span> <span class="lp-cur">грн</span></div>
+                <div class="lp-exact">точна сума: <span class="lp-exact-num">0,00</span> грн</div>
+                <div class="lp-actions">
+                    <button type="button" class="lp-btn primary" data-proxy="copy-area"><i class="fas fa-copy"></i> Скопіювати розрахунок</button>
+                    <button type="button" class="lp-btn" data-proxy="previewBtn"><i class="fas fa-eye"></i> Перегляд</button>
+                    <button type="button" class="lp-btn split" data-proxy="splitBtn"><i class="fas fa-people-arrows"></i> Розділити</button>
+                </div>
+                <div class="lp-text"></div>`;
+            layout.appendChild(aside);
+            aside.querySelectorAll('[data-proxy]').forEach(b => b.addEventListener('click', () => document.getElementById(b.dataset.proxy)?.click()));
+            const lpTotal = aside.querySelector('.lp-total-num'), lpWrap = aside.querySelector('.lp-total');
+            const lpExact = aside.querySelector('.lp-exact-num'), lpText = aside.querySelector('.lp-text'), lpSplit = aside.querySelector('.lp-btn.split');
+            const chip = document.getElementById('copy-area');
+            let cur = 0, target = 0, raf, lastText = null;
+            const bump = el => { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); };
+            function animateTo(tg) {
+                const from = cur, start = performance.now(), dur = 600; target = tg; cancelAnimationFrame(raf);
+                const step = now => { const k = Math.min(1, (now - start) / dur), e = 1 - Math.pow(1 - k, 3); cur = from + (tg - from) * e; lpTotal.textContent = fmt(cur); if (k < 1) raf = requestAnimationFrame(step); else cur = tg; };
+                raf = requestAnimationFrame(step);
+            }
+            window.addEventListener('calc:update', e => {
+                const d = e.detail;
+                if (Math.round(d.rounded) !== Math.round(target)) { animateTo(d.rounded); if (current !== 'standard') { bump(lpWrap); if (chip) bump(chip); } }
+                lpExact.textContent = Number(d.exact).toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+                lpSplit.hidden = d.mode === 'inheritance';
+                const body = (d.text || '').replace(/\n*Загальна сума:.*$/s, '').trim();
+                if (body === lastText) return;
+                lastText = body;
+                if (!body) { lpText.innerHTML = '<div class="lp-empty"><i class="fas fa-calculator"></i>Введіть суму або оберіть послуги —<br>розрахунок з\'явиться тут</div>'; return; }
+                let i = 0;
+                lpText.innerHTML = body.split('\n').map(line => {
+                    const tx = line.trim(); if (!tx) return '';
+                    const delay = `style="animation-delay:${Math.min(i++ * 18, 300)}ms"`;
+                    if (/^СУМА /.test(tx)) return `<div class="lp-headline" ${delay}>${esc(tx)}</div>`;
+                    const m = tx.match(/^(.*?)\s[-–]\s(\d[\d\s]*)(.*)$/);
+                    if (m) {
+                        const extra = m[3] ? `<small style="display:block;color:var(--text-soft);font-weight:500;text-align:right">${esc(m[3].replace(/^\s*\+\s*/, '+ '))}</small>` : '';
+                        return `<div class="lp-row" ${delay}><span>${esc(m[1])}</span><b>${esc(m[2].trim())}${extra}</b></div>`;
+                    }
+                    return `<div class="lp-note" ${delay}>${esc(tx)}</div>`;
+                }).join('');
+            });
+        }
+        const ms = document.querySelector('.mode-switch');
+        if (ms) {
+            const ind = document.createElement('span');
+            ind.className = 'mode-indicator';
+            ms.prepend(ind);
+            const place = () => {
+                const a = ms.querySelector('.mode-btn.active'); if (!a) return;
+                ind.style.setProperty('--ix', a.offsetLeft + 'px'); ind.style.setProperty('--iy', a.offsetTop + 'px');
+                ind.style.setProperty('--iw', a.offsetWidth + 'px'); ind.style.setProperty('--ih', a.offsetHeight + 'px');
+            };
+            ms.addEventListener('click', () => requestAnimationFrame(place));
+            window.addEventListener('resize', place);
+            afterApply.push(() => requestAnimationFrame(place));
+            new ResizeObserver(place).observe(ms);
+            document.fonts && document.fonts.ready.then(place);
+        }
+        document.addEventListener('pointerdown', e => {
+            if (current === 'standard') return;
+            const tg = e.target.closest('.btn, .mode-btn, .tax-option, .lp-btn, .quick-btn, .half-btn, .add-object-btn, .btn-add-dodroz');
+            if (!tg) return;
+            const r = tg.getBoundingClientRect(), size = Math.max(r.width, r.height), s = document.createElement('span');
+            s.className = 'ripple';
+            s.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX - r.left - size / 2}px;top:${e.clientY - r.top - size / 2}px`;
+            tg.appendChild(s); setTimeout(() => s.remove(), 650);
+        });
+    });
+})();
+</script>
 </head>
 <body>
 
@@ -2175,6 +2904,7 @@
             splitData = { items, infoLines, total, roundedTotal, mode: currentMode };
             if (splitOverlay && splitOverlay.classList.contains('open')) renderSplit();
             updateSplitBtnVisibility();
+            window.dispatchEvent(new CustomEvent('calc:update', { detail: { text: getFullCalculationText(), rounded: roundedTotal, exact: total, mode: currentMode } }));
         }
 
         function scheduleUpdate() {
